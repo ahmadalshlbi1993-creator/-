@@ -1,207 +1,1114 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الصفقة سوريا - المنصة المتكاملة</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        body { font-family: Tahoma, Arial, sans-serif; background-color: #f4f6f8; margin: 0; padding: 0; color: #333; }
-        header { background-color: #198754; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        header h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; }
-        .header-buttons { display: flex; gap: 10px; }
-        .header-buttons button { background: white; color: #198754; border: none; padding: 8px 14px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 14px; }
-        .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
-        
-        /* التبويبات والشاشات */
-        .section { display: none; }
-        .section.active { display: block; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الصفقة السورية — منصة الإعلانات والصفقات</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --primary: #0f5132;
+      --primary-dark: #0a3822;
+      --primary-light: #e7f3ec;
+      --accent: #198754;
+      --text: #16201a;
+      --muted: #5c6b62;
+      --border: #dce5df;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --warning: #9a5b00;
+      --warning-bg: #fffaeb;
+      --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
+      --radius: 14px;
+    }
 
-        /* الشاشة الرئيسية والفلاتر */
-        .filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .filters select, .filters input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; flex: 1; min-width: 140px; }
-        .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-        .ad-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); transition: transform 0.2s; display: flex; flex-direction: column; cursor: pointer; }
-        .ad-card:hover { transform: translateY(-4px); }
-        .ad-image { width: 100%; height: 180px; object-fit: cover; background-color: #e9ecef; }
-        .ad-content { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .ad-title { font-size: 17px; font-weight: bold; margin: 0 0 8px 0; color: #111; }
-        .ad-price { font-size: 16px; font-weight: bold; color: #198754; margin-bottom: 8px; }
-        .ad-meta { font-size: 13px; color: #666; display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 8px; margin-top: 10px; }
-        
-        /* نماذج الإدخال (تسجيل الدخول وإضافة الإعلانات) */
-        .card { background: white; max-width: 500px; margin: 20px auto; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-top: 5px solid #198754; }
-        .card h2 { color: #198754; text-align: center; margin-top: 0; }
-        label { display: block; margin-top: 12px; font-weight: bold; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
-        textarea { resize: vertical; height: 90px; }
-        .btn-main { width: 100%; padding: 12px; background: #198754; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 15px; font-weight: bold; }
-        .btn-main:hover { background: #146c43; }
-        .btn-secondary { background: #6c757d; }
-        .btn-secondary:hover { background: #5c636a; }
-        .btn-toggle { background: #0d6efd; margin-top: 8px; }
-        .btn-toggle:hover { background: #0b5ed7; }
-        .msg { text-align: center; margin-top: 12px; font-weight: bold; font-size: 14px; }
-        .status-msg { text-align: center; padding: 40px; font-size: 16px; color: #666; }
-    </style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #157347;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecdca;
+    }
+
+    .btn-success-soft {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #b7dfc8;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-media {
+      width: 100%;
+      height: 205px;
+      background: #e9efec;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-video {
+      width: 100%;
+      max-height: 230px;
+      background: #000;
+      display: block;
+    }
+
+    .post-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-type {
+      background: #eef4ff;
+      color: #1d4ed8;
+    }
+
+    .post-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .post-price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .post-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: pre-line;
+    }
+
+    .post-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-banner {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .status-ok {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #b7dfc8;
+    }
+
+    .status-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+
+    .status-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fedf89;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .full-col {
+      grid-column: 1 / -1;
+    }
+
+    .thread-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .thread-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+  </style>
 </head>
 <body>
-
-    <header>
-        <h1>🟩⬜⬛ الصفقة سوريا</h1>
-        <div class="header-buttons">
-            <button onclick="showSection('home-section')">الرئيسية</button>
-            <button id="nav-post-btn" onclick="checkAuthAndPost()">➕ أضف إعلاناً</button>
-            <button id="nav-auth-btn" onclick="showAuthModal()">تسجيل الدخول</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div>
+          <h1 class="brand-title">الصفقة السورية</h1>
+          <div class="brand-sub">إعلانات وعقارات وسيارات وخدمات مباشرة</div>
         </div>
-    </header>
-
-    <div class="container">
-
-        <!-- 1. واجهة الرئيسية وعرض الإعلانات -->
-        <div id="home-section" class="section active">
-            <div class="filters">
-                <input type="text" id="search-input" placeholder="ابحث عن سيارة، عقار، جوال..." oninput="filterAds()">
-                <select id="city-filter" onchange="filterAds()">
-                    <option value="">كل المحافظات</option>
-                    <option value="دمشق">دمشق</option>
-                    <option value="ريف دمشق">ريف دمشق</option>
-                    <option value="حلب">حلب</option>
-                    <option value="حمص">حمص</option>
-                    <option value="اللاذقية">اللاذقية</option>
-                    <option value="طرطوس">طرطوس</option>
-                    <option value="حماة">حماة</option>
-                    <option value="إدلب">إدلب</option>
-                    <option value="درعا">درعا</option>
-                    <option value="السويداء">السويداء</option>
-                </select>
-            </div>
-            <div id="status-message" class="status-msg">جاري تحميل الإعلانات...</div>
-            <div id="ads-container" class="ads-grid"></div>
-        </div>
-
-        <!-- 2. واجهة تسجيل الدخول / إنشاء حساب -->
-        <div id="auth-section" class="section">
-            <div class="card">
-                <h2 id="auth-title">🟩 تسجيل الدخول</h2>
-                <input type="email" id="auth-email" placeholder="البريد الإلكتروني">
-                <input type="password" id="auth-password" placeholder="كلمة المرور">
-                <button class="btn-main" id="auth-submit-btn" onclick="handleAuth()">دخول</button>
-                <button class="btn-main btn-toggle" onclick="toggleAuthMode()">إنشاء حساب جديد</button>
-                <button class="btn-main btn-secondary" onclick="showSection('home-section')">العودة للرئيسية</button>
-                <p id="auth-msg" class="msg"></p>
-            </div>
-        </div>
-
-        <!-- 3. واجهة إضافة إعلان -->
-        <div id="post-section" class="section">
-            <div class="card">
-                <h2>➕ أضف إعلان جديد</h2>
-                <form id="ad-form" onsubmit="submitAd(event)">
-                    <label>عنوان الإعلان</label>
-                    <input type="text" id="ad-title" required placeholder="مثال: شقة للبيع في دمشق">
-
-                    <label>القسم</label>
-                    <select id="ad-category" required>
-                        <option value="عقارات">عقارات</option>
-                        <option value="سيارات">سيارات</option>
-                        <option value="جوالات وإلكترونيات">جوالات وإلكترونيات</option>
-                        <option value="وظائف وأعمال">وظائف وأعمال</option>
-                        <option value="أثاث ومنزل">أثاث ومنزل</option>
-                        <option value="أخرى">أخرى</option>
-                    </select>
-
-                    <label>المحافظة</label>
-                    <select id="ad-city" required>
-                        <option value="دمشق">دمشق</option>
-                        <option value="ريف دمشق">ريف دمشق</option>
-                        <option value="حلب">حلب</option>
-                        <option value="حمص">حمص</option>
-                        <option value="اللاذقية">اللاذقية</option>
-                        <option value="طرطوس">طرطوس</option>
-                        <option value="حماة">حماة</option>
-                        <option value="إدلب">إدلب</option>
-                        <option value="درعا">درعا</option>
-                        <option value="السويداء">السويداء</option>
-                    </select>
-
-                    <label>السعر (ل.س)</label>
-                    <input type="number" id="ad-price" required placeholder="مثال: 50000000">
-
-                    <label>رابط الصورة</label>
-                    <input type="url" id="ad-image" placeholder="https://example.com/image.jpg">
-
-                    <label>التفاصيل ووصف الإعلان</label>
-                    <textarea id="ad-desc" placeholder="اكتب تفاصيل السلعة وطريقة التواصل..."></textarea>
-
-                    <button type="submit" class="btn-main">نشر الإعلان</button>
-                    <button type="button" class="btn-main btn-secondary" onclick="showSection('home-section')">العودة للرئيسية</button>
-                </form>
-                <p id="post-msg" class="msg"></p>
-            </div>
-        </div>
-
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-primary" id="openAddPostBtn">+ أضف إعلاناً</button>
+        <button type="button" class="btn btn-light" id="openAdminBtn">مركز التحكم ⚙️</button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        const SUPABASE_URL = 'https://hcwkgtpnymxvqoqopltc.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_FXuLIBO3oVHe-aoohbkd_w_QhOvnuzE';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <main class="container">
+    <div id="globalNotice"></div>
 
-        } = await supabaseClient
-            renderAds(filtered);
+    <section class="panel">
+      <div class="filters-grid">
+        <div>
+          <label for="filterGov">المحافظة</label>
+          <select id="filterGov">
+            <option value="">كل المحافظات</option>
+            <option value="دمشق">دمشق</option>
+            <option value="ريف دمشق">ريف دمشق</option>
+            <option value="حلب">حلب</option>
+            <option value="حمص">حمص</option>
+            <option value="حماة">حماة</option>
+            <option value="اللاذقية">اللاذقية</option>
+            <option value="طرطوس">طرطوس</option>
+            <option value="إدلب">إدلب</option>
+            <option value="درعا">درعا</option>
+            <option value="السويداء">السويداء</option>
+            <option value="القنيطرة">القنيطرة</option>
+            <option value="دير الزور">دير الزور</option>
+            <option value="الرقة">الرقة</option>
+            <option value="الحسكة">الحسكة</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterCat">القسم</label>
+          <select id="filterCat">
+            <option value="">كل الأقسام</option>
+            <option value="عقارات">عقارات</option>
+            <option value="سيارات">سيارات</option>
+            <option value="موبايلات وإلكترونيات">موبايلات وإلكترونيات</option>
+            <option value="أثاث ومنزل">أثاث ومنزل</option>
+            <option value="خدمات ومعارض">خدمات ومعارض</option>
+            <option value="فرص عمل">فرص عمل</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterSearch">بحث بالكلمات</label>
+          <input type="search" id="filterSearch" placeholder="ابحث عن سيارة، شقة، جوال..." />
+        </div>
+
+        <div style="display:flex;align-items:flex-end;">
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn" style="width:100%;justify-content:center;">إعادة ضبط الفلاتر</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="postsContainer" class="posts-grid">
+      <div class="empty-state full-col">جاري تحميل الإعلانات...</div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة إعلان -->
+  <div class="modal-backdrop" id="addPostModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">إضافة إعلان جديد</h2>
+        <button type="button" class="btn btn-outline" data-close="addPostModal">إغلاق ✕</button>
+      </div>
+
+      <div id="shamCashBanner" class="status-banner status-warn" style="display:none;">
+        رسوم النشر عبر شام كاش مفعّلة حالياً من الإدارة. يرجى إرفاق رقم عملية التحويل في الوصف أو التواصل مع الإدارة.
+      </div>
+
+      <form id="addPostForm" class="form-grid">
+        <div>
+          <label for="postType">نوع الإعلان</label>
+          <select id="postType">
+            <option value="normal">إعلان عادي</option>
+            <option value="featured">إعلان مميز / معرض</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="postGov">المحافظة *</label>
+          <select id="postGov" required>
+            <option value="">اختر المحافظة</option>
+            <option value="دمشق">دمشق</option>
+            <option value="ريف دمشق">ريف دمشق</option>
+            <option value="حلب">حلب</option>
+            <option value="حمص">حمص</option>
+            <option value="حماة">حماة</option>
+            <option value="اللاذقية">اللاذقية</option>
+            <option value="طرطوس">طرطوس</option>
+            <option value="إدلب">إدلب</option>
+            <option value="درعا">درعا</option>
+            <option value="السويداء">السويداء</option>
+            <option value="القنيطرة">القنيطرة</option>
+            <option value="دير الزور">دير الزور</option>
+            <option value="الرقة">الرقة</option>
+            <option value="الحسكة">الحسكة</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="postCat">القسم *</label>
+          <select id="postCat" required>
+            <option value="">اختر القسم</option>
+            <option value="عقارات">عقارات</option>
+            <option value="سيارات">سيارات</option>
+            <option value="موبايلات وإلكترونيات">موبايلات وإلكترونيات</option>
+            <option value="أثاث ومنزل">أثاث ومنزل</option>
+            <option value="خدمات ومعارض">خدمات ومعارض</option>
+            <option value="فرص عمل">فرص عمل</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="postPrice">السعر (USD أو حسب الاتفاق)</label>
+          <input type="text" id="postPrice" placeholder="مثال: 15000$ أو 250$" />
+        </div>
+
+        <div class="full-col">
+          <label for="postTitle">عنوان الإعلان *</label>
+          <input type="text" id="postTitle" required placeholder="اكتب عنواناً واضحاً ومختصراً" />
+        </div>
+
+        <div class="full-col">
+          <label for="postDesc">تفاصيل الإعلان *</label>
+          <textarea id="postDesc" required placeholder="اكتب المواصفات، الحالة، والمنطقة..."></textarea>
+        </div>
+
+        <div>
+          <label for="postLocation">الحي / المنطقة</label>
+          <input type="text" id="postLocation" placeholder="مثال: المزة، حي الوعر، الفرقان..." />
+        </div>
+
+        <div>
+          <label for="postWhatsapp">رقم واتساب للتواصل</label>
+          <input type="text" id="postWhatsapp" placeholder="مثال: 9639XXXXXXXX" />
+        </div>
+
+        <div>
+          <label for="postImageFile">صورة الإعلان (اختياري)</label>
+          <input type="file" id="postImageFile" accept="image/*" />
+        </div>
+
+        <div>
+          <label for="postVideoFile">فيديو الإعلان (اختياري)</label>
+          <input type="file" id="postVideoFile" accept="video/*" />
+        </div>
+
+        <div class="full-col" style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px;">
+          <button type="button" class="btn btn-outline" data-close="addPostModal">إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="submitPostBtn">إرسال للمراجعة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة التعليقات والرسائل -->
+  <div class="modal-backdrop" id="detailsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailsTitle">تفاصيل الإعلان</h2>
+        <button type="button" class="btn btn-outline" data-close="detailsModal">إغلاق ✕</button>
+      </div>
+
+      <div id="detailsContent"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+
+      <h3>التعليقات والرسائل</h3>
+      <div id="commentsThread" class="thread-box"></div>
+
+      <form id="addCommentForm" class="form-grid">
+        <div>
+          <label for="commentAuthor">الاسم</label>
+          <input type="text" id="commentAuthor" placeholder="اسمك (اختياري)" />
+        </div>
+        <div>
+          <label for="commentType">النوع</label>
+          <select id="commentType">
+            <option value="تعليق">تعليق عام</option>
+            <option value="رسالة خاصة للمعلن">رسالة للمعلن</option>
+          </select>
+        </div>
+        <div class="full-col">
+          <label for="commentText">النص *</label>
+          <textarea id="commentText" required placeholder="اكتب تعليقك أو رسالتك هنا..."></textarea>
+        </div>
+        <div class="full-col" style="display:flex;justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary">إرسال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة مركز التحكم -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title">مركز التحكم ⚙️</h2>
+        <button type="button" class="btn btn-outline" data-close="adminModal">إغلاق ✕</button>
+      </div>
+
+      <div id="adminAuthView">
+        <p class="post-meta">أدخل رمز الإدارة للدخول إلى لوحة التحكم وإدارة الإعلانات.</p>
+        <div class="form-grid">
+          <div>
+            <label for="adminCodeInput">رمز الإدارة</label>
+            <input type="password" id="adminCodeInput" placeholder="أدخل الرمز" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn btn-primary" id="adminLoginBtn" style="width:100%;justify-content:center;">دخول الإدارة</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminPanelView" style="display:none;">
+        <div id="cloudStatusBox" class="status-banner status-warn">جاري فحص الاتصال بالسحابة...</div>
+
+        <div class="switch-row">
+          <div>
+            <strong>تفعيل رسوم شام كاش</strong>
+            <div class="post-meta">عند الإيقاف يكون النشر مجانياً بشكل افتراضي.</div>
+          </div>
+          <input type="checkbox" id="shamCashToggle" style="width:22px;height:22px;cursor:pointer;" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="btn btn-outline" id="refreshCloudBtn">تحديث البيانات من السحابة</button>
+          <button type="button" class="btn btn-danger" id="adminLogoutBtn">تسجيل خروج الإدارة</button>
+        </div>
+
+        <h3>طلبات النشر بانتظار الموافقة</h3>
+        <div id="pendingPostsList"></div>
+
+        <h3>الإعلانات المنشورة</h3>
+        <div id="approvedPostsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://hcwkgtpnymxvqoqopltc.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imhjd2tndHBueW14dnFvcW9wbHRjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5NzUyNjEsImV4cCI6MjA5MjU1MTI2MX0.rU9a05i1c8u85m31V5nY_F5W3b1p7Y2_n3X9n3X9n3X";
+    const ADMIN_ACCESS_CODE = "1993";
+    const MEDIA_BUCKET = "media";
+
+    let sbClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.error("Supabase init error:", err);
+    }
+
+    let allPosts = [];
+    let activePostId = null;
+    let isAdminLoggedIn = false;
+    let shamCashEnabled = false;
+    let lastCloudError = "";
+
+    const postsContainer = document.getElementById("postsContainer");
+    const globalNotice = document.getElementById("globalNotice");
+
+    function setNotice(message, type = "info") {
+      if (!message) {
+        globalNotice.innerHTML = "";
+        return;
+      }
+      const cls = type === "error" ? "status-err" : type === "warn" ? "status-warn" : "status-ok";
+      globalNotice.innerHTML = `<div class="status-banner ${cls}">${escapeHtml(message)}</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    async function loadPostsFromCloud() {
+      if (!sbClient) {
+        lastCloudError = "تعذر تهيئة عميل Supabase";
+        setNotice("تعذر المزامنة مع السحابة حالياً (" + lastCloudError + ")", "warn");
+        renderPublicPosts();
+        updateAdminCloudStatus();
+        return;
+      }
+
+      try {
+        const { data, error } = await sbClient
+          .from("posts")
+          .select("*")
+          .order("id", { ascending: false });
+
+        if (error) {
+          lastCloudError = error.message || "خطأ في قراءة جدول posts";
+          setNotice("تعذر المزامنة مع السحابة حالياً (" + lastCloudError + ")", "warn");
+          updateAdminCloudStatus();
+          return;
         }
 
-        async function submitAd(e) {
-            e.preventDefault();
-            const msgEl = document.getElementById('post-msg');
-
-            const { data: { user } } = await supabaseClient.auth.getUser();
-            if (!user) {
-                msgEl.style.color = 'red';
-                msgEl.innerText = 'انتهت الجلسة، يرجى تسجيل الدخول مجدداً.';
-                return;
-            }
-
-            const title = document.getElementById('ad-title').value;
-            const category = document.getElementById('ad-category').value;
-            const city = document.getElementById('ad-city').value;
-            const price = parseFloat(document.getElementById('ad-price').value);
-            const imageUrl = document.getElementById('ad-image').value;
-            const description = document.getElementById('ad-desc').value;
-
-            const imagesArray = imageUrl ? [imageUrl] : [];
-
-            const { error } = await supabaseClient.from('ads').insert([
-                {
-                    title,
-                    category,
-                    city,
-                    price,
-                    currency: 'ل.س',
-                    images: imagesArray,
-                    description,
-                    user_id: user.id,
-                    status: 'active'
-                }
-            ]);
-
-            if (error) {
-                msgEl.style.color = 'red';
-                msgEl.innerText = 'خطأ أثناء النشر: ' + error.message;
-            } else {
-                msgEl.style.color = 'green';
-                msgEl.innerText = 'تم نشر إعلانك بنجاح!';
-                setTimeout(() => {
-                    document.getElementById('ad-form').reset();
-                    showSection('home-section');
-                }, 1200);
-            }
+        lastCloudError = "";
+        allPosts = Array.isArray(data) ? data.map(normalizePost) : [];
+        setNotice("");
+        renderPublicPosts();
+        if (isAdminLoggedIn) {
+          renderAdminLists();
         }
+        updateAdminCloudStatus();
+      } catch (err) {
+        lastCloudError = err.message || "خطأ غير متوقع في الاتصال";
+        setNotice("تعذر المزامنة مع السحابة حالياً (" + lastCloudError + ")", "warn");
+        updateAdminCloudStatus();
+      }
+    }
 
-        // تشغيل أولي
-        checkUserSession();
-        fetchAds();
-    </script>
+    function normalizePost(row) {
+      return {
+        ...row,
+        approved: Boolean(row.approved),
+        comments: Array.isArray(row.comments) ? row.comments : [],
+        messages: Array.isArray(row.messages) ? row.messages : []
+      };
+    }
+
+    function updateAdminCloudStatus() {
+      const box = document.getElementById("cloudStatusBox");
+      if (!box) return;
+      if (sbClient && !lastCloudError) {
+        box.className = "status-banner status-ok";
+        box.textContent = "متصل بالسحابة بنجاح (Supabase)";
+      } else {
+        box.className = "status-banner status-warn";
+        box.textContent = "تعذر المزامنة مع السحابة حالياً" + (lastCloudError ? ` (${lastCloudError})` : "");
+      }
+    }
+
+    function renderPublicPosts() {
+      const govVal = document.getElementById("filterGov").value.trim();
+      const catVal = document.getElementById("filterCat").value.trim();
+      const qVal = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+      const approved = allPosts.filter((p) => {
+        if (!p.approved) return false;
+        if (govVal && p.gov !== govVal) return false;
+        if (catVal && p.cat !== catVal) return false;
+        if (qVal) {
+          const hay = `${p.title || ""} ${p.description || ""} ${p.location_label || ""} ${p.gov || ""} ${p.cat || ""}`.toLowerCase();
+          if (!hay.includes(qVal)) return false;
+        }
+        return true;
+      });
+
+      if (!approved.length) {
+        postsContainer.innerHTML = `<div class="empty-state full-col">لا توجد إعلانات مطابقة للفلاتر الحالية حالياً.</div>`;
+        return;
+      }
+
+      postsContainer.innerHTML = approved.map((post) => {
+        const mediaHtml = post.video_url
+          ? `<video class="post-video" controls preload="metadata" src="${escapeHtml(post.video_url)}"></video>`
+          : post.image_url
+            ? `<img class="post-media" src="${escapeHtml(post.image_url)}" alt="${escapeHtml(post.title)}" loading="lazy" />`
+            : "";
+
+        const waClean = String(post.whatsapp || "").replace(/[^\d]/g, "");
+        const waBtn = waClean
+          ? `<a class="btn btn-success-soft" href="https://wa.me/${encodeURIComponent(waClean)}" target="_blank" rel="noopener noreferrer">واتساب</a>`
+          : "";
+
+        return `
+          <article class="post-card">
+            ${mediaHtml}
+            <div class="post-body">
+              <div class="badges">
+                <span class="badge">${escapeHtml(post.gov)}</span>
+                <span class="badge">${escapeHtml(post.cat)}</span>
+                ${post.post_type === "featured" ? `<span class="badge badge-type">مميز</span>` : ""}
+              </div>
+              <h3 class="post-title">${escapeHtml(post.title)}</h3>
+              ${post.price ? `<div class="post-price">${escapeHtml(post.price)}</div>` : ""}
+              <p class="post-desc">${escapeHtml(post.description)}</p>
+              <div class="post-meta">
+                ${post.location_label ? `📍 ${escapeHtml(post.location_label)}` : ""}
+              </div>
+              <div class="post-actions">
+                <button type="button" class="btn btn-outline" onclick="openPostDetails(${Number(post.id)})">التعليقات والرسائل (${(post.comments?.length || 0) + (post.messages?.length || 0)})</button>
+                ${waBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function uploadFileToMediaBucket(file, folderName) {
+      if (!file) return "";
+      if (!sbClient) throw new Error("عميل Supabase غير جاهز لرفع الملفات");
+
+      const ext = (file.name.split(".").pop() || "bin").replace(/[^a-zA-Z0-9]/g, "").toLowerCase() || "bin";
+      const filePath = `${folderName}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error: uploadError } = await sbClient
+        .storage
+        .from(MEDIA_BUCKET)
+        .upload(filePath, file, { cacheControl: "3600", upsert: false });
+
+      if (uploadError) {
+        throw new Error(uploadError.message || "فشل رفع الملف إلى حاوية media");
+      }
+
+      const { data: pubData } = sbClient
+        .storage
+        .from(MEDIA_BUCKET)
+        .getPublicUrl(filePath);
+
+      return pubData?.publicUrl || "";
+    }
+
+    document.getElementById("openAddPostBtn").addEventListener("click", () => {
+      document.getElementById("shamCashBanner").style.display = shamCashEnabled ? "block" : "none";
+      openModal("addPostModal");
+    });
+
+    document.getElementById("addPostForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sbClient) {
+        alert("تعذر الاتصال بالسحابة حالياً. يرجى التحقق من إعدادات Supabase.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitPostBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+
+      try {
+        const imgFile = document.getElementById("postImageFile").files[0] || null;
+        const vidFile = document.getElementById("postVideoFile").files[0] || null;
+
+        const imageUrl = await uploadFileToMediaBucket(imgFile, "images");
+        const videoUrl = await uploadFileToMediaBucket(vidFile, "videos");
+
+        const newPost = {
+          id: Date.now(),
+          post_type: document.getElementById("postType").value || "normal",
+          gov: document.getElementById("postGov").value.trim(),
+          cat: document.getElementById("postCat").value.trim(),
+          title: document.getElementById("postTitle").value.trim(),
+          description: document.getElementById("postDesc").value.trim(),
+          location_label: document.getElementById("postLocation").value.trim(),
+          coords: "",
+          price: document.getElementById("postPrice").value.trim(),
+          whatsapp: document.getElementById("postWhatsapp").value.trim(),
+          image_url: imageUrl,
+          video_url: videoUrl,
+          approved: false,
+          comments: [],
+          messages: []
+        };
+
+        const { error } = await sbClient.from("posts").insert([newPost]);
+        if (error) throw new Error(error.message || "تعذر حفظ الإعلان في قاعدة البيانات");
+
+        e.target.reset();
+        closeModal("addPostModal");
+        await loadPostsFromCloud();
+        alert("تم إرسال إعلانك بنجاح وهو الآن بانتظار موافقة الإدارة.");
+      } catch (err) {
+        alert("حدث خطأ أثناء إرسال الإعلان: " + (err.message || err));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال للمراجعة";
+      }
+    });
+
+    window.openPostDetails = function(postId) {
+      const post = allPosts.find((p) => Number(p.id) === Number(postId));
+      if (!post) return;
+      activePostId = Number(post.id);
+
+      document.getElementById("detailsTitle").textContent = post.title || "تفاصيل الإعلان";
+      document.getElementById("detailsContent").innerHTML = `
+        <div class="badges" style="margin-bottom:8px;">
+          <span class="badge">${escapeHtml(post.gov)}</span>
+          <span class="badge">${escapeHtml(post.cat)}</span>
+        </div>
+        ${post.price ? `<div class="post-price" style="margin-bottom:8px;">${escapeHtml(post.price)}</div>` : ""}
+        <p class="post-desc" style="margin-bottom:8px;">${escapeHtml(post.description)}</p>
+        ${post.location_label ? `<div class="post-meta">📍 ${escapeHtml(post.location_label)}</div>` : ""}
+      `;
+
+      renderCommentsThread(post);
+      openModal("detailsModal");
+    };
+
+    function renderCommentsThread(post) {
+      const threadEl = document.getElementById("commentsThread");
+      const comments = (post.comments || []).map((c) => ({ ...c, kind: "تعليق" }));
+      const messages = (post.messages || []).map((m) => ({ ...m, kind: "رسالة للمعلن" }));
+      const combined = [...comments, ...messages].sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
+
+      if (!combined.length) {
+        threadEl.innerHTML = `<div class="post-meta">لا توجد تعليقات أو رسائل بعد.</div>`;
+        return;
+      }
+
+      threadEl.innerHTML = combined.map((item) => `
+        <div class="thread-item">
+          <strong>${escapeHtml(item.author || "زائر")}</strong>
+          <span class="badge" style="margin-right:6px;">${escapeHtml(item.type || item.kind)}</span>
+          <div style="margin-top:4px;">${escapeHtml(item.text || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("addCommentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sbClient || activePostId === null) return;
+
+      const post = allPosts.find((p) => Number(p.id) === Number(activePostId));
+      if (!post) return;
+
+      const author = document.getElementById("commentAuthor").value.trim() || "زائر";
+      const type = document.getElementById("commentType").value;
+      const text = document.getElementById("commentText").value.trim();
+      if (!text) return;
+
+      const entry = {
+        id: Date.now(),
+        author,
+        type,
+        text,
+        created_at: new Date().toISOString()
+      };
+
+      const nextComments = type === "تعليق" ? [...(post.comments || []), entry] : [...(post.comments || [])];
+      const nextMessages = type !== "تعليق" ? [...(post.messages || []), entry] : [...(post.messages || [])];
+
+      const { error } = await sbClient
+        .from("posts")
+        .update({ comments: nextComments, messages: nextMessages })
+        .eq("id", activePostId);
+
+      if (error) {
+        alert("تعذر إرسال التعليق: " + error.message);
+        return;
+      }
+
+      document.getElementById("commentText").value = "";
+      await loadPostsFromCloud();
+      const updated = allPosts.find((p) => Number(p.id) === Number(activePostId));
+      if (updated) renderCommentsThread(updated);
+    });
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminAuthView").style.display = isAdminLoggedIn ? "none" : "block";
+      document.getElementById("adminPanelView").style.display = isAdminLoggedIn ? "block" : "none";
+      updateAdminCloudStatus();
+      if (isAdminLoggedIn) renderAdminLists();
+      openModal("adminModal");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+      const code = document.getElementById("adminCodeInput").value.trim();
+      if (code !== ADMIN_ACCESS_CODE) {
+        alert("رمز الإدارة غير صحيح.");
+        return;
+      }
+      isAdminLoggedIn = true;
+      document.getElementById("adminCodeInput").value = "";
+      document.getElementById("adminAuthView").style.display = "none";
+      document.getElementById("adminPanelView").style.display = "block";
+      await loadPostsFromCloud();
+      renderAdminLists();
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdminLoggedIn = false;
+      document.getElementById("adminAuthView").style.display = "block";
+      document.getElementById("adminPanelView").style.display = "none";
+    });
+
+    document.getElementById("shamCashToggle").addEventListener("change", (e) => {
+      shamCashEnabled = Boolean(e.target.checked);
+    });
+
+    document.getElementById("refreshCloudBtn").addEventListener("click", async () => {
+      await loadPostsFromCloud();
+      renderAdminLists();
+    });
+
+    function renderAdminLists() {
+      const pendingEl = document.getElementById("pendingPostsList");
+      const approvedEl = document.getElementById("approvedPostsList");
+
+      const pending = allPosts.filter((p) => !p.approved);
+      const approved = allPosts.filter((p) => p.approved);
+
+      pendingEl.innerHTML = pending.length
+        ? pending.map((p) => `
+          <div class="admin-item">
+            <strong>${escapeHtml(p.title)}</strong> (${escapeHtml(p.gov)} - ${escapeHtml(p.cat)})
+            <p class="post-desc">${escapeHtml(p.description)}</p>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button type="button" class="btn btn-primary" onclick="approvePost(${Number(p.id)})">اعتماد ونشر</button>
+              <button type="button" class="btn btn-danger" onclick="deletePost(${Number(p.id)})">حذف</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="post-meta" style="margin-bottom:12px;">لا توجد طلبات بانتظار الموافقة.</div>`;
+
+      approvedEl.innerHTML = approved.length
+        ? approved.map((p) => `
+          <div class="admin-item">
+            <strong>${escapeHtml(p.title)}</strong> (${escapeHtml(p.gov)} - ${escapeHtml(p.cat)})
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button type="button" class="btn btn-outline" onclick="unapprovePost(${Number(p.id)})">إخفاء للمراجعة</button>
+              <button type="button" class="btn btn-danger" onclick="deletePost(${Number(p.id)})">حذف</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="post-meta">لا توجد إعلانات منشورة حالياً.</div>`;
+    }
+
+    window.approvePost = async function(id) {
+      if (!sbClient) return;
+      const { error } = await sbClient.from("posts").update({ approved: true }).eq("id", id);
+      if (error) {
+        alert("تعذر اعتماد الإعلان: " + error.message);
+        return;
+      }
+      await loadPostsFromCloud();
+    };
+
+    window.unapprovePost = async function(id) {
+      if (!sbClient) return;
+      const { error } = await sbClient.from("posts").update({ approved: false }).eq("id", id);
+      if (error) {
+        alert("تعذر إخفاء الإعلان: " + error.message);
+        return;
+      }
+      await loadPostsFromCloud();
+    };
+
+    window.deletePost = async function(id) {
+      if (!sbClient) return;
+      if (!confirm("هل أنت متأكد من حذف هذا الإعلان نهائياً؟")) return;
+      const { error } = await sbClient.from("posts").delete().eq("id", id);
+      if (error) {
+        alert("تعذر حذف الإعلان: " + error.message);
+        return;
+      }
+      await loadPostsFromCloud();
+    };
+
+    document.getElementById("filterGov").addEventListener("change", renderPublicPosts);
+    document.getElementById("filterCat").addEventListener("change", renderPublicPosts);
+    document.getElementById("filterSearch").addEventListener("input", renderPublicPosts);
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      document.getElementById("filterGov").value = "";
+      document.getElementById("filterCat").value = "";
+      document.getElementById("filterSearch").value = "";
+      renderPublicPosts();
+    });
+
+    loadPostsFromCloud();
+  </script>
 </body>
 </html>
