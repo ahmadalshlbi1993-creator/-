@@ -1117,7 +1117,7 @@
             <label class="field-label" for="adminPassNewInput">🔐 تغيير رمز دخول لوحة التحكم (4 أحرف أو أكثر)</label>
             <input type="password" class="input" id="adminPassNewInput" placeholder="اكتب الرمز الجديد واحفظه في مكان آمن" />
           </div>
-          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (2991)</button>
+          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (admin123)</button>
 
           <div class="field-group">
             <label class="field-label" for="adminWhatsappInput">رقم واتساب الإدارة (مع رمز الدولة مثل 9639...)</label>
@@ -1243,7 +1243,7 @@
       };
 
       const defaultSettings = {
-        adminPass: "2991",
+        adminPass: "admin123",
         whatsapp: "963959430161",
         shamCashAccount: "",
         shamCashEnabled: false,
@@ -1377,7 +1377,7 @@
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
           const merged = Object.assign({}, defaultSettings, saved);
-          if (!merged.adminPass) merged.adminPass = "2991";
+          if (!merged.adminPass) merged.adminPass = "admin123";
           if (!merged.supabaseUrl) merged.supabaseUrl = defaultSettings.supabaseUrl;
           if (!merged.supabaseKey) merged.supabaseKey = defaultSettings.supabaseKey;
           return merged;
@@ -2219,7 +2219,7 @@
           document.getElementById("adminLoginMsg").textContent = "تم الإغلاق المؤقت. حاول بعد " + secLeft + " ثانية.";
           return;
         }
-        const currentPass = loadSettings().adminPass || "2991";
+        const currentPass = loadSettings().adminPass || "admin123";
         const entered = document.getElementById("adminPassInput").value;
         if (entered === currentPass) {
           failedLoginAttempts = 0;
@@ -2273,10 +2273,10 @@
 
       document.getElementById("resetAdminPassBtn").addEventListener("click", function () {
         const cfg = loadSettings();
-        cfg.adminPass = "2991";
+        cfg.adminPass = "admin123";
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
-        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (2991).";
+        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (admin123).";
       });
 
       document.getElementById("saveSettingsBtn").addEventListener("click", async function () {
