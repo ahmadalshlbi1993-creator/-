@@ -81,6 +81,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
+      user-select: none;
     }
 
     .brand-logo {
@@ -522,9 +524,13 @@
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
+    .ad-actions-bar.has-owner-edit {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
     .ad-actions-bar .btn {
       padding: 8px 4px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
     .empty-state {
@@ -548,10 +554,14 @@
       background: rgba(5, 24, 16, 0.97);
       border-top: 1px solid var(--gold-soft);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       padding: 7px 8px;
       z-index: 40;
       backdrop-filter: blur(8px);
+    }
+
+    .bottom-nav.owner-nav {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .nav-btn {
@@ -735,7 +745,7 @@
 
   <header>
     <div class="container brand-row">
-      <div class="brand-info">
+      <div class="brand-info" id="brandSecretTrigger">
         <div class="brand-logo" aria-hidden="true">
           <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M7 14H29L27.2 29.5C27.06 30.68 26.06 31.57 24.87 31.57H11.13C9.94 31.57 8.94 30.68 8.8 29.5L7 14Z" fill="#E0B84C" fill-opacity="0.22" stroke="#F5D061" stroke-width="2.2" stroke-linejoin="round"/>
@@ -843,11 +853,11 @@
     <section class="ads-grid" id="adsList"></section>
   </main>
 
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" id="bottomNavBar">
     <button type="button" class="nav-btn active" id="navHome">🏠<span>الرئيسية</span></button>
     <button type="button" class="nav-btn" id="navFavs">❤️<span>المفضلة</span></button>
     <button type="button" class="nav-btn" id="navAddAd">➕<span>أضف إعلان</span></button>
-    <button type="button" class="nav-btn" id="navAdmin">⚙️<span>الإدارة</span></button>
+    <button type="button" class="nav-btn" id="navAdmin" style="display:none;">⚙️<span>الإدارة</span></button>
   </nav>
 
   <!-- نافذة تثبيت البرنامج -->
@@ -872,7 +882,7 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة إعلان -->
+  <!-- نافذة إضافة / تعديل إعلان وإرساله للموافقة -->
   <div class="modal-backdrop" id="addAdModal" role="dialog" aria-modal="true" aria-labelledby="addAdTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -885,6 +895,8 @@
         <button type="button" class="btn btn-gold" id="copyShamCashBtn">📋 نسخ رقم حساب شام كاش</button>
       </div>
       <form id="addAdForm" style="display: grid; gap: 11px;">
+        <input type="hidden" id="editingAdId" value="" />
+
         <div class="field-group">
           <label class="field-label" for="adTitle">عنوان الإعلان *</label>
           <input type="text" class="input" id="adTitle" maxlength="140" required placeholder="مثال: افتتاح متجر ألبسة حديثة أو شقة للبيع أو سيارة" />
@@ -1035,7 +1047,7 @@
           <textarea class="textarea" id="adDesc" rows="3" maxlength="1200" placeholder="اكتب المواصفات الكاملة، موعد الافتتاح أو العروض، المساحة، الموديل..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-add">🚀 إرسال الإعلان للمراجعة والنشر</button>
+        <button type="submit" class="btn btn-add" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
         <div class="status-msg" id="addAdStatus"></div>
       </form>
     </div>
@@ -1073,7 +1085,7 @@
       </div>
       <div class="pending-item">
         <strong>الباقة الأساسية للجمهور والمغتربين</strong>
-        <p class="ad-meta">نشر الإعلانات وإعلانات افتتاح المتاجر ومشاركتها في سوريا ودول العالم مع تحديد الموقع الجغرافي والتعليقات.</p>
+        <p class="ad-meta">نشر الإعلانات وإعلانات افتتاح المتاجر وتعديل منشوراتك وإرسالها للمراجعة في سوريا ودول العالم مع تحديد الموقع الجغرافي والتعليقات.</p>
         <p class="ad-price" id="shamCashDisplay">حالة شام كاش: غير مفعلة حالياً (النشر مجاني)</p>
       </div>
       <div class="pending-item">
@@ -1084,7 +1096,7 @@
     </div>
   </div>
 
-  <!-- نافذة الإدارة -->
+  <!-- نافذة الإدارة (للمالك فقط) -->
   <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1106,7 +1118,10 @@
             <button type="button" class="btn btn-gold" id="tabApprovedAds">✅ المنشورة</button>
             <button type="button" class="btn btn-gold" id="tabSettings">🛠️ الإعدادات والأمان</button>
           </div>
-          <button type="button" class="btn btn-danger" id="adminLogoutBtn">🔒 خروج</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost" id="hideAdminNavBtn">🙈 إخفاء زر الإدارة</button>
+            <button type="button" class="btn btn-danger" id="adminLogoutBtn">🔒 خروج</button>
+          </div>
         </div>
 
         <div id="pendingAdsSection" style="display: grid; gap: 10px;"></div>
@@ -1117,7 +1132,7 @@
             <label class="field-label" for="adminPassNewInput">🔐 تغيير رمز دخول لوحة التحكم (4 أحرف أو أكثر)</label>
             <input type="password" class="input" id="adminPassNewInput" placeholder="اكتب الرمز الجديد واحفظه في مكان آمن" />
           </div>
-          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (admin123)</button>
+          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (2991)</button>
 
           <div class="field-group">
             <label class="field-label" for="adminWhatsappInput">رقم واتساب الإدارة (مع رمز الدولة مثل 9639...)</label>
@@ -1189,7 +1204,7 @@
           const manifestObj = {
             name: "سوق سوريا",
             short_name: "سوق سوريا",
-            start_url: window.location.href.split("#")[0],
+            start_url: window.location.href.split("#")[0].split("?")[0],
             display: "standalone",
             background_color: "#051c13",
             theme_color: "#08291c",
@@ -1239,11 +1254,15 @@
       const STORAGE = {
         ads: "souq_syria_ads_v9",
         favs: "souq_syria_favs_v9",
-        settings: "souq_syria_settings_v9"
+        settings: "souq_syria_settings_v9",
+        myAds: "souq_syria_my_ads_v9",
+        ownerNav: "souq_syria_owner_nav_v9"
       };
 
+      const DEFAULT_ADMIN_PASS = "2991";
+
       const defaultSettings = {
-        adminPass: "admin123",
+        adminPass: DEFAULT_ADMIN_PASS,
         whatsapp: "963959430161",
         shamCashAccount: "",
         shamCashEnabled: false,
@@ -1373,11 +1392,66 @@
         localStorage.setItem(STORAGE.favs, JSON.stringify(list));
       }
 
+      function loadMyAdIds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE.myAds) || "[]");
+          return Array.isArray(parsed) ? parsed.map(String) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function registerMyAdId(id) {
+        const current = loadMyAdIds();
+        const sid = String(id);
+        if (!current.includes(sid)) {
+          current.push(sid);
+          localStorage.setItem(STORAGE.myAds, JSON.stringify(current));
+        }
+      }
+
+      function isOwnerNavUnlocked() {
+        return localStorage.getItem(STORAGE.ownerNav) === "1";
+      }
+
+      function applyOwnerNavVisibility() {
+        const unlocked = isOwnerNavUnlocked() || isAdminAuthenticated;
+        const navAdminBtn = document.getElementById("navAdmin");
+        const navBar = document.getElementById("bottomNavBar");
+        if (navAdminBtn) {
+          navAdminBtn.style.display = unlocked ? "flex" : "none";
+        }
+        if (navBar) {
+          navBar.classList.toggle("owner-nav", unlocked);
+        }
+      }
+
+      function unlockOwnerAccess(openLoginModal) {
+        localStorage.setItem(STORAGE.ownerNav, "1");
+        applyOwnerNavVisibility();
+        if (openLoginModal) {
+          document.getElementById("adminLoginMsg").textContent = "";
+          if (isAdminAuthenticated) {
+            document.getElementById("adminLoginBox").style.display = "none";
+            document.getElementById("adminPanelBox").style.display = "grid";
+            renderAdminLists();
+          } else {
+            document.getElementById("adminLoginBox").style.display = "grid";
+            document.getElementById("adminPanelBox").style.display = "none";
+          }
+          openModal("adminModal");
+        } else {
+          showToast("تم إظهار زر الإدارة للمالك");
+        }
+      }
+
       function loadSettings() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
           const merged = Object.assign({}, defaultSettings, saved);
-          if (!merged.adminPass) merged.adminPass = "admin123";
+          if (!merged.adminPass || merged.adminPass === "admin123") {
+            merged.adminPass = DEFAULT_ADMIN_PASS;
+          }
           if (!merged.supabaseUrl) merged.supabaseUrl = defaultSettings.supabaseUrl;
           if (!merged.supabaseKey) merged.supabaseKey = defaultSettings.supabaseKey;
           return merged;
@@ -1492,6 +1566,31 @@
         } catch (err) {}
       }
 
+      async function updateAdInCloud(ad) {
+        if (!hasSupabase()) return;
+        try {
+          await sbRequest("ads?id=eq." + encodeURIComponent(ad.id), {
+            method: "PATCH",
+            body: JSON.stringify({
+              title: ad.title,
+              category: ad.category,
+              offer_type: ad.offerType,
+              governorate: ad.governorate,
+              area: ad.area,
+              price: ad.price !== "" && ad.price !== null ? Number(ad.price) : null,
+              price_note: packPriceNoteWithSyp(ad.priceNote, ad.priceSyp),
+              phone: ad.phone,
+              image_url: ad.imageUrl,
+              video_url: ad.videoUrl,
+              map_url: ad.mapUrl,
+              description: ad.description,
+              status: ad.status,
+              featured: ad.featured
+            })
+          });
+        } catch (err) {}
+      }
+
       async function patchAdInCloud(id, patchObj) {
         if (!hasSupabase()) return;
         try {
@@ -1524,6 +1623,8 @@
       let failedLoginAttempts = 0;
       let lockoutUntil = 0;
       let lastAdSubmitAt = 0;
+      let brandClickCount = 0;
+      let brandClickTimer = null;
 
       function escapeHtml(str) {
         return String(str || "")
@@ -1619,6 +1720,51 @@
         });
       }
 
+      function prepareAddOrEditModal(adToEdit) {
+        document.getElementById("addAdStatus").textContent = "";
+        renderShamCashInfo();
+        uploadedBase64Image = "";
+        const prevBox = document.getElementById("imagePreviewBox");
+        if (prevBox) prevBox.style.display = "none";
+
+        if (adToEdit) {
+          document.getElementById("addAdTitle").textContent = "✏️ تعديل المنشور وإرساله للمراجعة";
+          document.getElementById("submitAdBtn").textContent = "✏️ حفظ التعديل وإرساله للموافقة";
+          document.getElementById("editingAdId").value = adToEdit.id;
+          document.getElementById("adTitle").value = adToEdit.title || "";
+          document.getElementById("adCategory").value = adToEdit.category || "عقارات";
+          document.getElementById("adOfferType").value = adToEdit.offerType || "بيع";
+          document.getElementById("adGov").value = adToEdit.governorate || "دمشق";
+          document.getElementById("adArea").value = adToEdit.area || "";
+          document.getElementById("adPrice").value = adToEdit.price !== undefined && adToEdit.price !== null ? adToEdit.price : "";
+          document.getElementById("adPriceSyp").value = adToEdit.priceSyp !== undefined && adToEdit.priceSyp !== null ? adToEdit.priceSyp : "";
+          document.getElementById("adPriceNote").value = adToEdit.priceNote || "";
+          document.getElementById("adPhone").value = adToEdit.phone || "";
+          document.getElementById("adImageUrl").value = sanitizeSafeUrl(adToEdit.imageUrl) && !String(adToEdit.imageUrl).startsWith("data:") ? adToEdit.imageUrl : "";
+          if (String(adToEdit.imageUrl || "").startsWith("data:image/")) {
+            uploadedBase64Image = adToEdit.imageUrl;
+            const prevImg = document.getElementById("imagePreviewImg");
+            if (prevImg && prevBox) {
+              prevImg.src = uploadedBase64Image;
+              prevBox.style.display = "block";
+            }
+          }
+          document.getElementById("adVideoUrl").value = adToEdit.videoUrl || "";
+          document.getElementById("adMapUrl").value = adToEdit.mapUrl || "";
+          document.getElementById("adDesc").value = adToEdit.description || "";
+          document.getElementById("storeNameInput").value = "";
+          document.getElementById("storeLaunchNoteInput").value = "";
+        } else {
+          document.getElementById("addAdTitle").textContent = "➕ نشر إعلان جديد في سوق سوريا";
+          document.getElementById("submitAdBtn").textContent = "🚀 إرسال الإعلان للمراجعة والنشر";
+          document.getElementById("editingAdId").value = "";
+          document.getElementById("addAdForm").reset();
+        }
+
+        toggleStoreExtraFields();
+        openModal("addAdModal");
+      }
+
       function toggleStoreExtraFields() {
         const cat = document.getElementById("adCategory").value;
         const offer = document.getElementById("adOfferType").value;
@@ -1675,6 +1821,7 @@
         const offerVal = document.getElementById("offerTypeSelect").value || "";
         const sortVal = document.getElementById("sortSelect").value || "newest";
         const favIds = loadFavs();
+        const myAdIds = loadMyAdIds();
 
         let list = loadLocalAds().filter(function (ad) {
           return ad.status === "approved";
@@ -1733,6 +1880,7 @@
         grid.innerHTML = list
           .map(function (ad) {
             const isFav = favIds.includes(ad.id);
+            const isMine = myAdIds.includes(String(ad.id));
             const commentsCount = Array.isArray(ad.comments) ? ad.comments.length : 0;
             const safeImg = sanitizeSafeUrl(ad.imageUrl);
             const safeMap = sanitizeSafeUrl(ad.mapUrl);
@@ -1746,6 +1894,10 @@
             const locationHtml = safeMap
               ? '<a class="pin-chip" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(safeMap) + '" title="فتح الموقع في الخرائط">📍 ' + locationText + " ↗</a>"
               : "<span>📍 " + locationText + "</span>";
+
+            const editBtnHtml = isMine
+              ? '<button type="button" class="btn btn-gold" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل</button>'
+              : "";
 
             return (
               '<article class="ad-card' + (ad.featured ? " featured-card" : "") + '">' +
@@ -1771,8 +1923,9 @@
               '<span class="ad-meta">💬 ' + commentsCount + "</span>" +
               "</div>" +
               "</div>" +
-              '<div class="ad-actions-bar">' +
+              '<div class="ad-actions-bar ' + (isMine ? "has-owner-edit" : "") + '">' +
               '<button type="button" class="btn btn-gold" data-open-details="' + escapeHtml(ad.id) + '">💬 التفاصيل</button>' +
+              editBtnHtml +
               '<button type="button" class="btn btn-ghost" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة</button>' +
               (ad.phone
                 ? '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">واتساب</a>' +
@@ -1803,6 +1956,7 @@
         });
         if (!ad) return;
 
+        const isMine = loadMyAdIds().includes(String(ad.id));
         document.getElementById("detailsTitle").textContent = ad.title;
         const comments = Array.isArray(ad.comments) ? ad.comments : [];
 
@@ -1854,6 +2008,9 @@
             : "") +
           (safeMap
             ? '<a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(safeMap) + '">📍 فتح الموقع في الخرائط</a>'
+            : "") +
+          (isMine
+            ? '<button type="button" class="btn btn-add" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل المنشور وإرساله للمراجعة</button>'
             : "") +
           '<button type="button" class="btn btn-ghost" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة المنشور</button>' +
           "</div>" +
@@ -1914,7 +2071,7 @@
         if (!ad) return;
 
         const priceSummary = formatPriceSummaryText(ad);
-        const pageUrl = window.location.href.split("#")[0] + "#ad-" + encodeURIComponent(ad.id);
+        const pageUrl = window.location.href.split("#")[0].split("?")[0] + "#ad-" + encodeURIComponent(ad.id);
         const shareText =
           "شاهد هذا العرض على منصة سوق سوريا:\n" +
           ad.title +
@@ -1939,7 +2096,7 @@
         const pendingBox = document.getElementById("pendingAdsSection");
         pendingBox.innerHTML =
           pending.length === 0
-            ? '<div class="empty-state"><span>لا توجد إعلانات جديدة بانتظار الموافقة.</span></div>'
+            ? '<div class="empty-state"><span>لا توجد إعلانات أو تعديلات بانتظار الموافقة.</span></div>'
             : pending
                 .map(function (ad) {
                   const pSummary = formatPriceSummaryText(ad);
@@ -1978,6 +2135,18 @@
                 })
                 .join("");
       }
+
+      document.getElementById("brandSecretTrigger").addEventListener("click", function () {
+        brandClickCount += 1;
+        clearTimeout(brandClickTimer);
+        brandClickTimer = setTimeout(function () {
+          brandClickCount = 0;
+        }, 2000);
+        if (brandClickCount >= 5) {
+          brandClickCount = 0;
+          unlockOwnerAccess(true);
+        }
+      });
 
       document.getElementById("adCategory").addEventListener("change", toggleStoreExtraFields);
       document.getElementById("adOfferType").addEventListener("change", toggleStoreExtraFields);
@@ -2062,13 +2231,22 @@
       document.getElementById("addAdForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const now = Date.now();
-        if (now - lastAdSubmitAt < 15000) {
-          showToast("يرجى الانتظار 15 ثانية قبل إرسال إعلان جديد.");
+        if (now - lastAdSubmitAt < 10000) {
+          showToast("يرجى الانتظار بضع ثوانٍ قبل الإرسال.");
           return;
         }
 
         const title = document.getElementById("adTitle").value.trim().slice(0, 140);
         if (!title) return;
+
+        const editingId = (document.getElementById("editingAdId").value || "").trim();
+        const isEditing = Boolean(editingId);
+        const existingList = loadLocalAds();
+        const existingAd = isEditing
+          ? existingList.find(function (a) {
+              return String(a.id) === editingId;
+            })
+          : null;
 
         const manualUrl = sanitizeSafeUrl(document.getElementById("adImageUrl").value);
         const safeVideo = sanitizeSafeUrl(document.getElementById("adVideoUrl").value);
@@ -2084,8 +2262,10 @@
           fullDesc = extraLines.join("\n") + (fullDesc ? "\n" + fullDesc : "");
         }
 
-        const newAd = {
-          id: "ad-" + now,
+        const finalImageUrl = uploadedBase64Image || manualUrl || (existingAd ? existingAd.imageUrl : "");
+
+        const adPayload = {
+          id: isEditing ? editingId : "ad-" + now,
           title: title,
           category: document.getElementById("adCategory").value,
           offerType: document.getElementById("adOfferType").value,
@@ -2095,30 +2275,45 @@
           priceSyp: document.getElementById("adPriceSyp").value.trim(),
           priceNote: document.getElementById("adPriceNote").value,
           phone: document.getElementById("adPhone").value.trim().slice(0, 30),
-          imageUrl: uploadedBase64Image || manualUrl,
+          imageUrl: finalImageUrl,
           videoUrl: safeVideo,
           mapUrl: safeMap,
           description: fullDesc,
           status: "pending",
-          featured: false,
-          views: 0,
-          createdAt: now,
-          comments: []
+          featured: existingAd ? Boolean(existingAd.featured) : false,
+          views: existingAd ? Number(existingAd.views || 0) : 0,
+          createdAt: existingAd ? existingAd.createdAt || now : now,
+          comments: existingAd && Array.isArray(existingAd.comments) ? existingAd.comments : []
         };
 
         lastAdSubmitAt = now;
-        const list = loadLocalAds();
-        list.unshift(newAd);
-        saveLocalAds(list);
-        await createAdInCloud(newAd);
+
+        if (isEditing) {
+          const nextList = existingList.map(function (item) {
+            return String(item.id) === editingId ? adPayload : item;
+          });
+          saveLocalAds(nextList);
+          await updateAdInCloud(adPayload);
+          registerMyAdId(adPayload.id);
+          document.getElementById("addAdStatus").textContent = "✅ تم حفظ تعديلات منشورك وإرسالها إلى الإدارة للموافقة.";
+          showToast("تم إرسال التعديل للمراجعة!");
+        } else {
+          existingList.unshift(adPayload);
+          saveLocalAds(existingList);
+          await createAdInCloud(adPayload);
+          registerMyAdId(adPayload.id);
+          document.getElementById("addAdStatus").textContent = "✅ تم إرسال إعلانك بنجاح وهو بانتظار موافقة الإدارة.";
+          showToast("تم إرسال الإعلان للمراجعة!");
+        }
 
         uploadedBase64Image = "";
         const prevBox = document.getElementById("imagePreviewBox");
         if (prevBox) prevBox.style.display = "none";
+        document.getElementById("editingAdId").value = "";
         e.target.reset();
         toggleStoreExtraFields();
-        document.getElementById("addAdStatus").textContent = "✅ تم إرسال إعلانك بنجاح وهو بانتظار موافقة الإدارة.";
-        showToast("تم إرسال الإعلان للمراجعة!");
+        renderAds();
+        if (isAdminAuthenticated) renderAdminLists();
       });
 
       document.addEventListener("submit", async function (e) {
@@ -2148,19 +2343,13 @@
       });
 
       document.getElementById("openAddAdTop").addEventListener("click", function () {
-        document.getElementById("addAdStatus").textContent = "";
-        renderShamCashInfo();
-        toggleStoreExtraFields();
-        openModal("addAdModal");
+        prepareAddOrEditModal(null);
       });
       document.getElementById("navAddAd").addEventListener("click", function () {
-        document.getElementById("addAdStatus").textContent = "";
-        renderShamCashInfo();
-        toggleStoreExtraFields();
-        openModal("addAdModal");
+        prepareAddOrEditModal(null);
       });
       document.getElementById("sharePlatformBtn").addEventListener("click", function () {
-        const baseUrl = window.location.href.split("#")[0];
+        const baseUrl = window.location.href.split("#")[0].split("?")[0];
         const text = "تعرّف على منصة «سوق سوريا» للبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم:";
         openShareDialog("🌍 مشاركة منصة سوق سوريا", text, baseUrl);
       });
@@ -2206,8 +2395,17 @@
         openModal("adminModal");
       });
 
+      document.getElementById("hideAdminNavBtn").addEventListener("click", function () {
+        localStorage.removeItem(STORAGE.ownerNav);
+        isAdminAuthenticated = false;
+        applyOwnerNavVisibility();
+        closeAllModals();
+        showToast("تم إخفاء زر الإدارة عن الواجهة");
+      });
+
       document.getElementById("adminLogoutBtn").addEventListener("click", function () {
         isAdminAuthenticated = false;
+        applyOwnerNavVisibility();
         closeAllModals();
         showToast("تم تسجيل الخروج من لوحة الإدارة.");
       });
@@ -2219,12 +2417,14 @@
           document.getElementById("adminLoginMsg").textContent = "تم الإغلاق المؤقت. حاول بعد " + secLeft + " ثانية.";
           return;
         }
-        const currentPass = loadSettings().adminPass || "admin123";
+        const currentPass = loadSettings().adminPass || DEFAULT_ADMIN_PASS;
         const entered = document.getElementById("adminPassInput").value;
         if (entered === currentPass) {
           failedLoginAttempts = 0;
           lockoutUntil = 0;
           isAdminAuthenticated = true;
+          localStorage.setItem(STORAGE.ownerNav, "1");
+          applyOwnerNavVisibility();
           document.getElementById("adminPassInput").value = "";
           document.getElementById("adminLoginBox").style.display = "none";
           document.getElementById("adminPanelBox").style.display = "grid";
@@ -2273,10 +2473,10 @@
 
       document.getElementById("resetAdminPassBtn").addEventListener("click", function () {
         const cfg = loadSettings();
-        cfg.adminPass = "admin123";
+        cfg.adminPass = DEFAULT_ADMIN_PASS;
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
-        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (admin123).";
+        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (2991).";
       });
 
       document.getElementById("saveSettingsBtn").addEventListener("click", async function () {
@@ -2308,6 +2508,19 @@
       document.addEventListener("click", async function (e) {
         if (e.target.closest("[data-close-modal]") || (e.target.classList && e.target.classList.contains("modal-backdrop"))) {
           closeAllModals();
+          return;
+        }
+
+        const editMyAdBtn = e.target.closest("[data-edit-my-ad]");
+        if (editMyAdBtn) {
+          e.stopPropagation();
+          const targetId = editMyAdBtn.getAttribute("data-edit-my-ad");
+          const adObj = loadLocalAds().find(function (a) {
+            return String(a.id) === String(targetId);
+          });
+          if (adObj) {
+            prepareAddOrEditModal(adObj);
+          }
           return;
         }
 
@@ -2432,6 +2645,11 @@
       document.getElementById("sortSelect").addEventListener("change", renderAds);
 
       function handleDeepLinkHash() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          unlockOwnerAccess(true);
+        }
+
         const hash = window.location.hash || "";
         if (hash.startsWith("#ad-")) {
           const targetId = decodeURIComponent(hash.slice(4));
@@ -2441,6 +2659,7 @@
         }
       }
 
+      applyOwnerNavVisibility();
       renderShamCashInfo();
       updateCloudBadge();
       updateFavCounter();
