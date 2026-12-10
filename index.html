@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#08291c" />
+  <meta name="theme-color" content="#0288d1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="سوق سوريا" />
   <meta name="description" content="سوق سوريا - منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم للمغتربين." />
   <link id="dynamicManifest" rel="manifest" href="" />
@@ -13,25 +13,24 @@
   <title>سوق سوريا | منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر</title>
   <style>
     :root {
-      --bg-deep: #051c13;
-      --bg-dark: #08291c;
-      --bg-card: #0d3827;
-      --bg-card-hover: #11432f;
-      --bg-input: #072217;
-      --gold: #e0b84c;
-      --gold-bright: #f5d061;
-      --gold-soft: rgba(224, 184, 76, 0.25);
-      --orange: #e67e22;
-      --orange-hover: #d35400;
-      --whatsapp: #25d366;
-      --telegram: #229ed9;
-      --call-blue: #2980b9;
-      --text-main: #f5f8f6;
-      --text-muted: #b4c8be;
-      --danger: #c0392b;
-      --success: #1e8449;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --bg-sky-top: #e1f5fe;
+      --bg-sky-mid: #cbeafa;
+      --bg-sky-bottom: #b3e5fc;
+      --card-regular: #eceff1;
+      --card-regular-border: #cfd8dc;
+      --card-featured: #fff3c4;
+      --card-featured-border: #f5b041;
+      --card-panel: #ffffff;
+      --input-bg: #f4faff;
+      --btn-blue: #1565c0;
+      --btn-blue-hover: #0d47a1;
+      --btn-blue-soft: #e3f2fd;
+      --btn-blue-soft-border: #90caf9;
+      --text-main: #0f2942;
+      --text-muted: #455a64;
+      --danger: #c62828;
+      --radius-lg: 16px;
+      --radius-md: 11px;
     }
 
     * {
@@ -42,10 +41,10 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, #0d3c29 0%, var(--bg-deep) 55%);
+      background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 50%, var(--bg-sky-bottom) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 84px;
       line-height: 1.5;
     }
 
@@ -55,202 +54,303 @@
     }
 
     header {
-      background: linear-gradient(135deg, rgba(13, 56, 39, 0.96), rgba(5, 28, 19, 0.98));
-      border-bottom: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1.5px solid #90caf9;
       position: sticky;
       top: 0;
-      z-index: 35;
+      z-index: 45;
       backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(13, 71, 161, 0.08);
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 10px 14px;
     }
 
-    .brand-row {
+    .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+    }
+
+    .hamburger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.25);
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 22px;
+      height: 2.6px;
+      background: #ffffff;
+      border-radius: 2px;
     }
 
     .brand-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
     }
 
-    .brand-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, rgba(224, 184, 76, 0.24), rgba(224, 184, 76, 0.06));
-      border: 1.5px solid var(--gold);
+    .brand-flag-box {
+      width: 48px;
+      height: 34px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid #90caf9;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
+      background: #ffffff;
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      color: #fff;
+      color: #0d47a1;
       letter-spacing: -0.2px;
+      line-height: 1.15;
     }
 
     .brand-title span {
-      color: var(--gold-bright);
+      color: #007a3d;
     }
 
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    .top-actions {
-      display: flex;
+    .top-dropdown-menu {
+      position: absolute;
+      top: 54px;
+      right: 0;
+      width: 250px;
+      background: #ffffff;
+      border: 1.5px solid #64b5f6;
+      border-radius: 14px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
       gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(13, 71, 161, 0.22);
+      z-index: 60;
+    }
+
+    .top-dropdown-menu.open {
+      display: flex;
+    }
+
+    .top-dropdown-menu .btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
 
     .btn {
       border: none;
       border-radius: var(--radius-md);
-      padding: 10px 13px;
-      font-size: 0.86rem;
+      padding: 9px 13px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      background: var(--btn-blue);
+      color: #ffffff;
       transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--btn-blue-hover);
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .btn-add {
-      background: linear-gradient(135deg, var(--orange), #d35400);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+    .btn-soft {
+      background: var(--btn-blue-soft);
+      color: #0d47a1;
+      border: 1px solid var(--btn-blue-soft-border);
     }
 
-    .btn-install {
-      background: linear-gradient(135deg, #1e8449, #145a32);
-      color: #fff;
-      border: 1px solid rgba(37, 211, 102, 0.45);
-    }
-
-    .btn-gold {
-      background: rgba(224, 184, 76, 0.14);
-      color: var(--gold);
-      border: 1px solid var(--gold-soft);
-    }
-
-    .btn-gold.active-tab {
-      background: var(--gold);
-      color: #051c13;
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #052210;
-    }
-
-    .btn-call {
-      background: var(--call-blue);
-      color: #fff;
-    }
-
-    .btn-telegram {
-      background: var(--telegram);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
+    .btn-soft:hover,
+    .btn-soft.active-tab {
+      background: var(--btn-blue);
+      color: #ffffff;
     }
 
     .btn-danger {
       background: var(--danger);
-      color: #fff;
+      color: #ffffff;
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .btn-danger:hover {
+      background: #a31d1d;
     }
 
     .btn-close {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      width: 36px;
-      height: 36px;
+      background: var(--btn-blue);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       padding: 0;
       flex-shrink: 0;
     }
 
-    .hero-banner {
-      background: linear-gradient(120deg, rgba(224, 184, 76, 0.14), rgba(13, 56, 39, 0.9));
-      border: 1px solid var(--gold-soft);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      margin-bottom: 14px;
+    .social-top-strip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #90caf9;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hero-text h1 {
-      font-size: 1.15rem;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-    }
-
-    .hero-text p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .hero-badges {
-      display: flex;
+      justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
+      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.06);
+    }
+
+    .social-pill-btn {
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
+    }
+
+    .social-pill-btn:hover {
+      background: var(--btn-blue-hover);
+    }
+
+    .social-pill-btn.active-reacted {
+      background: #0d47a1;
+      outline: 2px solid #64b5f6;
+    }
+
+    .share-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
+      flex-shrink: 0;
+    }
+
+    .share-arrow-btn:hover {
+      background: var(--btn-blue-hover);
+    }
+
+    .update-alert-banner {
+      display: none;
+      background: #fff8e1;
+      border: 1.5px solid #ffb300;
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-compact {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #90caf9;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-compact h1 {
+      font-size: 0.92rem;
+      color: #0d47a1;
+      font-weight: 800;
+    }
+
+    .hero-compact p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .hero-inline-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .hero-inline-icons::-webkit-scrollbar {
+      display: none;
     }
 
     .mini-badge {
-      background: rgba(5, 28, 19, 0.75);
-      border: 1px solid var(--gold-soft);
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      color: var(--gold);
+      padding: 3px 8px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #0d47a1;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .filters-box {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #90caf9;
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 12px;
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     @media (max-width: 820px) {
@@ -263,26 +363,27 @@
     .select,
     .textarea {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--input-bg);
       color: var(--text-main);
-      border: 1px solid rgba(224, 184, 76, 0.25);
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
-      padding: 10px 13px;
-      font-size: 0.92rem;
+      padding: 9px 12px;
+      font-size: 0.88rem;
       outline: none;
     }
 
     .input:focus,
     .select:focus,
     .textarea:focus {
-      border-color: var(--gold);
+      border-color: var(--btn-blue);
+      background: #ffffff;
     }
 
     .categories-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 14px 2px 6px;
+      padding: 12px 2px 4px;
       scrollbar-width: none;
     }
 
@@ -291,32 +392,32 @@
     }
 
     .cat-pill {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--gold-soft);
+      background: #ffffff;
+      color: #0d47a1;
+      border: 1px solid #90caf9;
       border-radius: 999px;
-      padding: 8px 15px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .cat-pill.active {
-      background: var(--gold);
-      color: #051c13;
-      font-weight: 800;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border-color: var(--btn-blue);
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 16px 0 12px;
-      gap: 10px;
+      margin: 14px 0 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -326,49 +427,60 @@
       gap: 8px;
     }
 
+    .section-title-group h2 {
+      font-size: 1.05rem;
+      color: #0d47a1;
+    }
+
     .count-badge {
-      background: var(--gold);
-      color: #051c13;
+      background: var(--btn-blue);
+      color: #ffffff;
       font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .ads-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .ad-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-soft);
+      background: var(--card-regular);
+      border: 1.5px solid var(--card-regular-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .ad-card:hover {
       transform: translateY(-2px);
-      border-color: var(--gold);
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.14);
     }
 
     .ad-card.featured-card {
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 6px 20px rgba(224, 184, 76, 0.15);
+      background: linear-gradient(145deg, #fff6cc 0%, #ffe680 100%);
+      border: 2px solid #d49b1a;
+      box-shadow: 0 6px 20px rgba(212, 155, 26, 0.25);
     }
 
     .ad-media-wrap {
       position: relative;
-      height: 175px;
-      background: linear-gradient(135deg, #092b1e, #04150e);
+      height: 170px;
+      background: #cfd8dc;
       display: grid;
       place-items: center;
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .ad-card.featured-card .ad-media-wrap {
+      background: #f9e79f;
     }
 
     .ad-media-wrap img,
@@ -379,8 +491,8 @@
     }
 
     .ad-placeholder-icon {
-      font-size: 44px;
-      opacity: 0.75;
+      font-size: 42px;
+      opacity: 0.85;
     }
 
     .card-badges-top {
@@ -395,26 +507,24 @@
     }
 
     .tag-pill {
-      background: rgba(5, 28, 19, 0.88);
-      color: #fff;
-      border: 1px solid var(--gold-soft);
+      background: #455a64;
+      color: #ffffff;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
     .tag-featured {
-      background: var(--gold);
-      color: #051c13;
-      border: none;
+      background: #b7791f;
+      color: #ffffff;
     }
 
     .fav-btn {
       pointer-events: auto;
-      background: rgba(5, 28, 19, 0.85);
-      border: 1px solid var(--gold-soft);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #90caf9;
+      color: #546e7a;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -425,15 +535,15 @@
     }
 
     .fav-btn.is-fav {
-      color: #ff5e7e;
-      border-color: #ff5e7e;
+      color: #d32f2f;
+      border-color: #d32f2f;
     }
 
     .ad-body {
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex: 1;
     }
 
@@ -441,7 +551,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       gap: 6px;
       flex-wrap: wrap;
@@ -451,30 +561,26 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(224, 184, 76, 0.14);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-soft);
+      background: #e3f2fd;
+      color: #0d47a1;
+      border: 1px solid #90caf9;
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .pin-chip:hover {
-      background: rgba(224, 184, 76, 0.28);
-    }
-
     .ad-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: #fff;
+      color: #0f2942;
       cursor: pointer;
     }
 
     .ad-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: #37474f;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -497,15 +603,15 @@
     }
 
     .ad-price {
-      color: var(--gold-bright);
+      color: #0d47a1;
       font-weight: 900;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
     }
 
     .ad-price-syp {
-      color: #7dcea0;
+      color: #00695c;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -513,15 +619,15 @@
 
     .ad-price-note {
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
     .ad-actions-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
-      padding: 10px 12px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 11px 13px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .ad-actions-bar.has-owner-edit {
@@ -529,20 +635,20 @@
     }
 
     .ad-actions-bar .btn {
-      padding: 8px 4px;
-      font-size: 0.74rem;
+      padding: 7px 4px;
+      font-size: 0.73rem;
     }
 
     .empty-state {
-      background: var(--bg-card);
-      border: 1px dashed var(--gold-soft);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #64b5f6;
       border-radius: var(--radius-lg);
-      padding: 32px 18px;
+      padding: 28px 16px;
       text-align: center;
       color: var(--text-muted);
       grid-column: 1 / -1;
       display: grid;
-      gap: 12px;
+      gap: 10px;
       justify-items: center;
     }
 
@@ -551,13 +657,13 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(5, 24, 16, 0.97);
-      border-top: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1.5px solid #90caf9;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 7px 8px;
+      padding: 6px 8px;
       z-index: 40;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 -3px 12px rgba(13, 71, 161, 0.08);
     }
 
     .bottom-nav.owner-nav {
@@ -567,9 +673,9 @@
     .nav-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: #1565c0;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px;
       cursor: pointer;
       display: flex;
@@ -580,17 +686,17 @@
 
     .nav-btn.active,
     .nav-btn:hover {
-      color: var(--gold);
+      color: #0d47a1;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(15, 41, 66, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 95;
     }
 
@@ -600,16 +706,16 @@
 
     .modal-box {
       width: 100%;
-      max-width: 590px;
+      max-width: 630px;
       max-height: 88vh;
       overflow-y: auto;
-      background: var(--bg-card);
-      border: 1.5px solid var(--gold);
+      background: var(--card-panel);
+      border: 2px solid var(--btn-blue);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       display: grid;
-      gap: 14px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      gap: 12px;
+      box-shadow: 0 18px 45px rgba(13, 71, 161, 0.25);
     }
 
     .modal-header {
@@ -617,14 +723,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid var(--gold-soft);
-      padding-bottom: 10px;
+      border-bottom: 1px solid #bbdefb;
+      padding-bottom: 9px;
     }
 
     .modal-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: #0d47a1;
     }
 
     .two-cols {
@@ -641,16 +747,16 @@
 
     .field-group {
       display: grid;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field-label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .gps-row {
@@ -661,8 +767,8 @@
 
     .preview-box {
       display: none;
-      background: var(--bg-input);
-      border: 1px solid var(--gold-soft);
+      background: var(--input-bg);
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
       padding: 8px;
       text-align: center;
@@ -676,18 +782,18 @@
     }
 
     .comment-box {
-      background: var(--bg-input);
-      border: 1px solid var(--gold-soft);
+      background: #f1f8fe;
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .comment-item {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 8px;
-      font-size: 0.88rem;
+      border-bottom: 1px solid #bbdefb;
+      padding-bottom: 7px;
+      font-size: 0.86rem;
     }
 
     .comment-item:last-child {
@@ -698,14 +804,14 @@
     .share-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .pending-item {
-      background: var(--bg-input);
-      border: 1px solid var(--gold-soft);
+      background: #f1f8fe;
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       display: grid;
       gap: 8px;
     }
@@ -716,10 +822,92 @@
       flex-wrap: wrap;
     }
 
+    .gaza-9-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .gaza-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 7px;
+      align-items: stretch;
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .gaza-cell {
+      background: #ffffff;
+      border: 1px solid #bbdefb;
+      border-radius: 9px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .gaza-cell-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .gaza-cell-value {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0d47a1;
+      word-break: break-all;
+    }
+
+    .gaza-wa-cell {
+      display: flex;
+      align-items: center;
+    }
+
+    .gaza-wa-cell .btn {
+      height: 100%;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .admin-gaza-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #bbdefb;
+      border-radius: 10px;
+      padding: 7px;
+    }
+
+    @media (max-width: 520px) {
+      .admin-gaza-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .payment-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .payment-choice-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .status-msg {
-      font-size: 0.86rem;
-      color: #7dcea0;
-      min-height: 20px;
+      font-size: 0.84rem;
+      color: #0d47a1;
+      font-weight: 700;
+      min-height: 18px;
     }
 
     .toast {
@@ -727,16 +915,16 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0b3b28;
-      color: var(--gold-bright);
-      border: 1px solid var(--gold);
-      padding: 10px 18px;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       z-index: 120;
       display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(13, 71, 161, 0.35);
     }
   </style>
 </head>
@@ -744,41 +932,69 @@
   <div class="toast" id="toastMsg"></div>
 
   <header>
-    <div class="container brand-row">
-      <div class="brand-info" id="brandSecretTrigger">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 14H29L27.2 29.5C27.06 30.68 26.06 31.57 24.87 31.57H11.13C9.94 31.57 8.94 30.68 8.8 29.5L7 14Z" fill="#E0B84C" fill-opacity="0.22" stroke="#F5D061" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M13 14V10.5C13 7.74 15.24 5.5 18 5.5C20.76 5.5 23 7.74 23 10.5V14" stroke="#F5D061" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M12.5 24.5L16.5 20.5L19.5 23.2L24 18" stroke="#25D366" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M20.5 18H24V21.5" stroke="#25D366" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+    <div class="container">
+      <div class="header-bar">
+        <button type="button" class="hamburger-btn" id="hamburgerMenuBtn" aria-label="القائمة الرئيسية" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="top-dropdown-menu" id="topDropdownMenu">
+          <button type="button" class="btn" id="menuAboutBtn">📖 تعرف على التطبيق</button>
+          <button type="button" class="btn" id="menuInstallBtn">📲 تثبيت</button>
+          <button type="button" class="btn" id="menuPackagesBtn">💎 الباقات والدفع</button>
+          <button type="button" class="btn" id="menuGazaBtn">🤝 تبرع لأهل غزة</button>
         </div>
-        <div>
-          <div class="brand-title">سوق <span>سوريا</span></div>
-          <div class="brand-sub">منصة التجارة والمبيع والشراء وافتتاح المتاجر في سوريا وكافة دول العالم</div>
+
+        <div class="brand-info" id="brandSecretTrigger">
+          <div>
+            <div class="brand-title">سوق <span>سوريا</span></div>
+            <div class="brand-sub">سوريا وكافة دول العالم</div>
+          </div>
+          <div class="brand-flag-box" aria-label="علم سوريا الأخضر">
+            <svg width="48" height="34" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg">
+              <rect width="18" height="4" y="0" fill="#007A3D"/>
+              <rect width="18" height="4" y="4" fill="#FFFFFF"/>
+              <rect width="18" height="4" y="8" fill="#000000"/>
+              <polygon points="5.2,4.7 5.55,5.65 6.55,5.65 5.75,6.25 6.05,7.2 5.2,6.6 4.35,7.2 4.65,6.25 3.85,5.65 4.85,5.65" fill="#CE1126"/>
+              <polygon points="9,4.7 9.35,5.65 10.35,5.65 9.55,6.25 9.85,7.2 9,6.6 8.15,7.2 8.45,6.25 7.65,5.65 8.65,5.65" fill="#CE1126"/>
+              <polygon points="12.8,4.7 13.15,5.65 14.15,5.65 13.35,6.25 13.65,7.2 12.8,6.6 11.95,7.2 12.25,6.25 11.45,5.65 12.45,5.65" fill="#CE1126"/>
+            </svg>
+          </div>
         </div>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="btn btn-add" id="openAddAdTop">+ أضف إعلانك</button>
-        <button type="button" class="btn btn-install" id="installAppBtn">📲 تثبيت التطبيق</button>
-        <button type="button" class="btn btn-ghost" id="sharePlatformBtn">🌍 مشاركة المنصة</button>
-        <button type="button" class="btn btn-gold" id="openPackagesTop">💎 الباقات</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero-banner">
-      <div class="hero-text">
-        <h1>بيع واشترِ وافتتح متجرك في سوريا ومن كافة دول الاغتراب</h1>
-        <p>منصة شاملة للسوريين في الداخل والمغتربين حول العالم: عقارات، سيارات، افتتاح متاجر، معارض، وخدمات بالصور والخرائط والواتساب.</p>
+    <div class="social-top-strip">
+      <button type="button" class="social-pill-btn" id="likePlatformBtn">👍 المعجبون (<span id="likesCount">0</span>)</button>
+      <button type="button" class="social-pill-btn" id="followPlatformBtn">👥 المتابعون (<span id="followersCount">0</span>)</button>
+      <button type="button" class="share-arrow-btn" id="sharePlatformBtn" title="مشاركة التطبيق" aria-label="مشاركة التطبيق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 5l6 6-6 6"/>
+          <path d="M21 11H9a6 6 0 0 0-6 6v2"/>
+        </svg>
+      </button>
+    </div>
+
+    <section class="update-alert-banner" id="officialUpdateBanner">
+      <div>
+        <strong style="color:#0d47a1;" id="updateBannerTitle">🔔 يتوفر تحديث رسمي جديد لبرنامج سوق سوريا</strong>
+        <p class="ad-meta" id="updateBannerSummary"></p>
       </div>
-      <div class="hero-badges">
-        <span class="mini-badge" id="cloudStatusBadge">☁️ مزامنة سحابية نشطة</span>
-        <span class="mini-badge">🌍 سوريا ودول العالم</span>
+      <button type="button" class="btn" id="openUpdateModalBtn">🛡️ عرض التحديث الرسمي</button>
+    </section>
+
+    <section class="hero-compact">
+      <h1>بيع واشترِ وافتتح متجرك في سوريا ومن كافة دول الاغتراب</h1>
+      <p>منصة شاملة للسوريين في الداخل والمغتربين: عقارات، سيارات، متاجر، معارض، وخدمات بالصور والخرائط والواتساب.</p>
+      <div class="hero-inline-icons">
+        <span class="mini-badge" id="cloudStatusBadge">☁️ مزامنة تلقائية</span>
+        <span class="mini-badge">🌍 سوريا والعالم</span>
         <span class="mini-badge">📍 خرائط GPS</span>
-        <span class="mini-badge">💵 دولار USD + ليرة SYP</span>
+        <span class="mini-badge">💵 دولار + ليرة</span>
       </div>
     </section>
 
@@ -844,9 +1060,9 @@
         <h2 id="feedHeading">📋 أحدث الإعلانات المعتمدة</h2>
         <span class="count-badge" id="adsCount">0</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-ghost" id="syncCloudBtn">🔄 تحديث</button>
-        <button type="button" class="btn btn-gold" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="syncCloudBtn">🔄 تحديث</button>
+        <button type="button" class="btn" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
       </div>
     </div>
 
@@ -860,42 +1076,101 @@
     <button type="button" class="nav-btn" id="navAdmin" style="display:none;">⚙️<span>الإدارة</span></button>
   </nav>
 
-  <!-- نافذة تثبيت البرنامج -->
-  <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+  <div class="modal-backdrop" id="gazaDonateModal" role="dialog" aria-modal="true" aria-labelledby="gazaDonateTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 class="modal-title" id="installGuideTitle">📲 تثبيت «سوق سوريا» كبرنامج على جهازك</h3>
-        <button type="button" class="btn btn-close" data-close-modal="installGuideModal" aria-label="إغلاق">×</button>
+        <h3 class="modal-title" id="gazaDonateTitle">🤝 تبرع لأهل غزة</h3>
+        <button type="button" class="btn btn-close" data-close-modal="gazaDonateModal" aria-label="إغلاق">×</button>
+      </div>
+      <p class="ad-meta">يمكنك التبرع مباشرة عبر حسابات شام كاش المعتمدة أو التواصل مع المستلم عبر واتساب (اضغط على رقم الحساب لنسخه):</p>
+      <div class="gaza-9-grid" id="gaza9GridDisplay"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="officialUpdateModal" role="dialog" aria-modal="true" aria-labelledby="officialUpdateTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="officialUpdateTitle">🛡️ التحديث الرسمي المعتمد لبرنامج سوق سوريا</h3>
+        <button type="button" class="btn btn-close" data-close-modal="officialUpdateModal" aria-label="إغلاق">×</button>
       </div>
       <div class="pending-item">
-        <strong>على هواتف أندرويد (Chrome / Edge):</strong>
-        <p class="ad-meta">اضغط على النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
-      </div>
-      <div class="pending-item">
-        <strong>على هواتف آيفون وآيباد (Safari):</strong>
-        <p class="ad-meta">اضغط على زر <strong>المشاركة (□↑)</strong> في أسفل الشاشة ثم اختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.</p>
-      </div>
-      <div class="pending-item">
-        <strong>على الكمبيوتر (Windows / Chrome / Edge):</strong>
-        <p class="ad-meta">اضغط على أيقونة التثبيت في شريط العنوان العلوي أو من قائمة المتصفح اختر <strong>«تثبيت سوق سوريا»</strong>.</p>
+        <strong style="color:#0d47a1;" id="modalUpdateVersion">الإصدار المعتمد</strong>
+        <p class="ad-meta" id="modalUpdateNotes"></p>
+        <p class="ad-meta">تنبيه أمني: اعتمد فقط التحديثات الصادرة من داخل هذا التطبيق الرسمي لتجنب الروابط المجهولة.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="modalUpdateActions">
+          <button type="button" class="btn" id="refreshWebShortcutBtn">🔄 تحديث اختصار المتصفح الآن</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة إضافة / تعديل إعلان وإرساله للموافقة -->
+  <div class="modal-backdrop" id="aboutGuideModal" role="dialog" aria-modal="true" aria-labelledby="aboutGuideTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="aboutGuideTitle">📖 تعرف على التطبيق</h3>
+        <button type="button" class="btn btn-close" data-close-modal="aboutGuideModal" aria-label="إغلاق">×</button>
+      </div>
+      <div class="pending-item">
+        <strong style="color:#0d47a1;">🌟 وصف البرنامج</strong>
+        <p class="ad-meta">«سوق سوريا» منصة تجارية وإعلانية متكاملة تربط السوريين في جميع المحافظات والمغتربين حول العالم لنشر العروض العقارية والسيارات والخدمات وإعلانات افتتاح المتاجر والمعارض بسهولة وسرعة مع دعم الليرة السورية والدولار وخرائط GPS.</p>
+      </div>
+      <div class="pending-item">
+        <strong style="color:#0d47a1;">📌 تعليمات الاستخدام السريع</strong>
+        <p class="ad-meta">1) اضغط «➕ أضف إعلان» في الشريط السفلي لنشر إعلانك بدون الحاجة لبريد إلكتروني.<br/>
+        2) بعد نشر إعلانك واعتماده، يمكنك الضغط على «✏️ تعديل» لتعديل بياناته وإرساله مجدداً للمراجعة.<br/>
+        3) تواصل مباشرة مع المعلن عبر واتساب أو الاتصال أو الخريطة، واحفظ ما يعجبك في «المفضلة».</p>
+      </div>
+      <div class="pending-item" id="promoVideoSection">
+        <strong style="color:#0d47a1;">🎬 فيديو قصير تعريفي عن البرنامج</strong>
+        <div id="promoVideoPlayerWrap" style="display:grid;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="installGuideTitle">📲 تثبيت التطبيق (اختصار ويب أو APK)</h3>
+        <button type="button" class="btn btn-close" data-close-modal="installGuideModal" aria-label="إغلاق">×</button>
+      </div>
+      <div class="two-cols">
+        <div class="pending-item">
+          <strong style="color:#0d47a1;">🌐 1) اختصار ويب سريع</strong>
+          <p class="ad-meta">إضافة أيقونة «سوق سوريا» مباشرة إلى الشاشة الرئيسية دون تحميل ملفات إضافية.</p>
+          <button type="button" class="btn" id="installWebShortcutBtn">🌐 تثبيت كاختصار ويب</button>
+        </div>
+        <div class="pending-item">
+          <strong style="color:#0d47a1;">📦 2) تثبيت تطبيق أندرويد (APK)</strong>
+          <p class="ad-meta" id="apkStatusText">تحميل وتثبيت ملف APK المباشر على هواتف أندرويد.</p>
+          <div id="apkActionWrap"></div>
+        </div>
+      </div>
+      <div class="pending-item">
+        <strong>طريقة الإضافة اليدوية للشاشة الرئيسية:</strong>
+        <p class="ad-meta">• أندرويد (Chrome): اضغط (⋮) في الأعلى ثم «إضافة إلى الشاشة الرئيسية».<br/>
+        • آيفون (Safari): اضغط زر المشاركة (□↑) في الأسفل ثم «إضافة إلى الشاشة الرئيسية».</p>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="addAdModal" role="dialog" aria-modal="true" aria-labelledby="addAdTitle">
     <div class="modal-box">
       <div class="modal-header">
         <h3 class="modal-title" id="addAdTitle">➕ نشر إعلان جديد في سوق سوريا</h3>
         <button type="button" class="btn btn-close" data-close-modal="addAdModal" aria-label="إغلاق">×</button>
       </div>
-      <div id="shamCashNoticeBox" class="pending-item" style="display:none;">
-        <strong>💳 الدفع عبر شام كاش مفعّل</strong>
-        <p class="ad-meta" id="shamCashNoticeText"></p>
-        <button type="button" class="btn btn-gold" id="copyShamCashBtn">📋 نسخ رقم حساب شام كاش</button>
+      <div id="paymentNoticeBox" class="pending-item" style="display:none;">
+        <strong style="color:#0d47a1;">💳 اختر طريقة الدفع المعتمدة</strong>
+        <div class="payment-choice-row">
+          <button type="button" class="btn btn-soft active-tab" id="chooseShamCashBtn">🟢 شام كاش</button>
+          <button type="button" class="btn btn-soft" id="chooseBankCardBtn">💳 البطاقة البنكية</button>
+        </div>
+        <p class="ad-meta" id="paymentChoiceDetails"></p>
+        <button type="button" class="btn" id="copyPaymentInfoBtn">📋 نسخ بيانات الدفع</button>
       </div>
-      <form id="addAdForm" style="display: grid; gap: 11px;">
+      <form id="addAdForm" style="display: grid; gap: 10px;">
         <input type="hidden" id="editingAdId" value="" />
+        <input type="hidden" id="selectedPaymentMethod" value="sham_cash" />
 
         <div class="field-group">
           <label class="field-label" for="adTitle">عنوان الإعلان *</label>
@@ -929,7 +1204,7 @@
         </div>
 
         <div id="storeOpeningExtraBox" class="pending-item" style="display:none;">
-          <strong style="color:var(--gold-bright);">🏪 تفاصيل افتتاح المتجر / المعرض</strong>
+          <strong style="color:#0d47a1;">🏪 تفاصيل افتتاح المتجر / المعرض</strong>
           <div class="two-cols">
             <div class="field-group">
               <label class="field-label" for="storeNameInput">اسم المتجر أو النشاط</label>
@@ -1037,8 +1312,8 @@
           <label class="field-label" for="adMapUrl">📍 الموقع الجغرافي (التقاط موقعك الحالي أو اختيار نقطة من الخرائط)</label>
           <div class="gps-row">
             <input type="url" class="input" id="adMapUrl" style="flex: 1; min-width: 180px;" placeholder="رابط خرائط جوجل أو إحداثيات GPS" />
-            <button type="button" class="btn btn-gold" id="detectGpsBtn">📍 موقعي الحالي</button>
-            <button type="button" class="btn btn-ghost" id="openMapsPickerBtn">🗺️ فتح الخرائط للاختيار</button>
+            <button type="button" class="btn" id="detectGpsBtn">📍 موقعي الحالي</button>
+            <button type="button" class="btn" id="openMapsPickerBtn">🗺️ فتح الخرائط</button>
           </div>
         </div>
 
@@ -1047,24 +1322,22 @@
           <textarea class="textarea" id="adDesc" rows="3" maxlength="1200" placeholder="اكتب المواصفات الكاملة، موعد الافتتاح أو العروض، المساحة، الموديل..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-add" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
+        <button type="submit" class="btn" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
         <div class="status-msg" id="addAdStatus"></div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تفاصيل الإعلان والتعليقات -->
   <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
     <div class="modal-box">
       <div class="modal-header">
         <h3 class="modal-title" id="detailsTitle">تفاصيل الإعلان</h3>
         <button type="button" class="btn btn-close" data-close-modal="detailsModal" aria-label="إغلاق">×</button>
       </div>
-      <div id="detailsBody" style="display: grid; gap: 12px;"></div>
+      <div id="detailsBody" style="display: grid; gap: 11px;"></div>
     </div>
   </div>
 
-  <!-- نافذة مشاركة المنشور أو المنصة -->
   <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1076,27 +1349,30 @@
     </div>
   </div>
 
-  <!-- نافذة الباقات -->
   <div class="modal-backdrop" id="packagesModal" role="dialog" aria-modal="true" aria-labelledby="packagesTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 class="modal-title" id="packagesTitle">💎 الباقات والإعلانات المميزة</h3>
+        <h3 class="modal-title" id="packagesTitle">💎 الباقات وطرق الدفع</h3>
         <button type="button" class="btn btn-close" data-close-modal="packagesModal" aria-label="إغلاق">×</button>
       </div>
       <div class="pending-item">
         <strong>الباقة الأساسية للجمهور والمغتربين</strong>
         <p class="ad-meta">نشر الإعلانات وإعلانات افتتاح المتاجر وتعديل منشوراتك وإرسالها للمراجعة في سوريا ودول العالم مع تحديد الموقع الجغرافي والتعليقات.</p>
-        <p class="ad-price" id="shamCashDisplay">حالة شام كاش: غير مفعلة حالياً (النشر مجاني)</p>
+        <p class="ad-price" id="paymentStatusDisplay"></p>
       </div>
       <div class="pending-item">
         <strong>باقة المعارض والمتاجر والإعلانات المميزة ⭐</strong>
-        <p class="ad-meta">تثبيت الإعلان في أعلى النتائج مع شارة «مميز ⭐» لزيادة المشاهدات والمرابح.</p>
-        <button type="button" class="btn btn-whatsapp" id="contactAdminPackageBtn">💬 تواصل مع الإدارة عبر واتساب</button>
+        <p class="ad-meta">اختر وسيلة الدفع المناسبة لك (شام كاش أو البطاقة البنكية) ثم تواصل مع الإدارة لتفعيل التمييز الفوري.</p>
+        <div class="payment-choice-row">
+          <button type="button" class="btn" id="pkgSelectShamCash">🟢 الدفع عبر شام كاش</button>
+          <button type="button" class="btn" id="pkgSelectBankCard">💳 الدفع بالبطاقة البنكية</button>
+        </div>
+        <p class="ad-meta" id="pkgSelectedMethodInfo"></p>
+        <button type="button" class="btn" id="contactAdminPackageBtn">💬 تواصل مع الإدارة عبر واتساب</button>
       </div>
     </div>
   </div>
 
-  <!-- نافذة الإدارة (للمالك فقط) -->
   <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1105,21 +1381,41 @@
       </div>
 
       <div id="adminLoginBox" style="display: grid; gap: 10px;">
-        <label class="field-label" for="adminPassInput">أدخل رمز المرور الإداري</label>
-        <input type="password" class="input" id="adminPassInput" placeholder="رمز المرور" />
-        <button type="button" class="btn btn-gold" id="adminLoginBtn">دخول إلى لوحة الإدارة</button>
+        <label class="field-label" for="adminPassInput">أدخل كلمة مرور الإدارة</label>
+        <input type="password" class="input" id="adminPassInput" placeholder="كلمة المرور" />
+        <button type="button" class="btn" id="adminLoginBtn">دخول إلى لوحة الإدارة</button>
+        <button type="button" class="btn btn-soft" id="forgotAdminPassBtn">🔑 استعادة كلمة المرور (واتساب + تلغرام)</button>
         <div class="status-msg" id="adminLoginMsg"></div>
+
+        <div id="recoveryCodeBox" class="pending-item" style="display:none;">
+          <strong style="color:#0d47a1;">📲 إرسال رمز الاستعادة إلى واتساب وتلغرام</strong>
+          <p class="ad-meta" id="recoveryCodeInfo"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn" id="sendRecoveryWhatsappLink" target="_blank" rel="noopener">💬 إرسال لواتساب رقمي</a>
+            <a class="btn" id="sendRecoveryTelegramLink" target="_blank" rel="noopener">✈️ إرسال لتلغرام @Voice_of_Truth1</a>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="recoveryVerifyInput">أدخل رمز الاستعادة الذي تم توليده</label>
+            <input type="text" class="input" id="recoveryVerifyInput" placeholder="أدخل الرمز هنا" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="recoveryNewPassInput">كلمة المرور الجديدة (4 أحرف أو أكثر)</label>
+            <input type="password" class="input" id="recoveryNewPassInput" placeholder="اكتب كلمة المرور الجديدة" />
+          </div>
+          <button type="button" class="btn" id="confirmRecoveryBtn">✅ تأكيد الرمز وتحديث كلمة المرور</button>
+          <div class="status-msg" id="recoveryStatusMsg"></div>
+        </div>
       </div>
 
       <div id="adminPanelBox" style="display: none; gap: 12px;">
-        <div class="admin-tabs" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold active-tab" id="tabPendingAds">⏳ بانتظار الموافقة</button>
-            <button type="button" class="btn btn-gold" id="tabApprovedAds">✅ المنشورة</button>
-            <button type="button" class="btn btn-gold" id="tabSettings">🛠️ الإعدادات والأمان</button>
+        <div class="admin-tabs" style="display: flex; gap: 7px; flex-wrap: wrap; justify-content: space-between;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft active-tab" id="tabPendingAds">⏳ بانتظار الموافقة</button>
+            <button type="button" class="btn btn-soft" id="tabApprovedAds">✅ المنشورة</button>
+            <button type="button" class="btn btn-soft" id="tabSettings">🛠️ الإعدادات والنسخ الاحتياطي</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost" id="hideAdminNavBtn">🙈 إخفاء زر الإدارة</button>
+            <button type="button" class="btn btn-soft" id="hideAdminNavBtn">🙈 إخفاء زر الإدارة</button>
             <button type="button" class="btn btn-danger" id="adminLogoutBtn">🔒 خروج</button>
           </div>
         </div>
@@ -1129,25 +1425,85 @@
 
         <div id="settingsSection" style="display: none; gap: 10px;">
           <div class="field-group">
-            <label class="field-label" for="adminPassNewInput">🔐 تغيير رمز دخول لوحة التحكم (4 أحرف أو أكثر)</label>
-            <input type="password" class="input" id="adminPassNewInput" placeholder="اكتب الرمز الجديد واحفظه في مكان آمن" />
+            <label class="field-label" for="adminPassNewInput">🔐 تغيير كلمة مرور لوحة التحكم (4 أحرف أو أكثر)</label>
+            <input type="password" class="input" id="adminPassNewInput" placeholder="اكتب كلمة المرور الجديدة" />
           </div>
-          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (2991)</button>
+          <button type="button" class="btn btn-soft" id="resetAdminPassBtn">↩️ استعادة الكلمة الافتراضية (2991)</button>
+
+          <div class="pending-item">
+            <strong style="color:#0d47a1;">🤝 إعدادات تبرع لأهل غزة (9 خانات: اسم المستلم + شام كاش + واتساب)</strong>
+            <div class="admin-gaza-row">
+              <input type="text" class="input" id="gazaName1" placeholder="1. اسم المستلم" />
+              <input type="text" class="input" id="gazaSham1" placeholder="1. حساب شام كاش" />
+              <input type="text" class="input" id="gazaWa1" placeholder="1. رقم واتساب (9639...)" />
+            </div>
+            <div class="admin-gaza-row">
+              <input type="text" class="input" id="gazaName2" placeholder="2. اسم المستلم" />
+              <input type="text" class="input" id="gazaSham2" placeholder="2. حساب شام كاش" />
+              <input type="text" class="input" id="gazaWa2" placeholder="2. رقم واتساب (9639...)" />
+            </div>
+            <div class="admin-gaza-row">
+              <input type="text" class="input" id="gazaName3" placeholder="3. اسم المستلم" />
+              <input type="text" class="input" id="gazaSham3" placeholder="3. حساب شام كاش" />
+              <input type="text" class="input" id="gazaWa3" placeholder="3. رقم واتساب (9639...)" />
+            </div>
+          </div>
+
+          <div class="pending-item">
+            <strong style="color:#0d47a1;">🛡️ تنبيه التحديث الرسمي (اختصار / APK)</strong>
+            <div class="two-cols">
+              <div class="field-group">
+                <label class="field-label" for="updateAlertEnabledSelect">حالة تنبيه التحديث للمستخدمين</label>
+                <select class="select" id="updateAlertEnabledSelect">
+                  <option value="false">مخفي (لا يوجد تحديث معلن)</option>
+                  <option value="true">مفعّل (إظهار زر وتنبيه التحديث الرسمي)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="updateVersionInput">رقم الإصدار الجديد</label>
+                <input type="text" class="input" id="updateVersionInput" placeholder="مثال: 11.0" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="officialUpdateUrlInput">رابط التحديث الرسمي المعتمد (https://...)</label>
+              <input type="url" class="input" id="officialUpdateUrlInput" placeholder="https://..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="updateNotesInput">ملاحظات التحديث للمستخدمين</label>
+              <input type="text" class="input" id="updateNotesInput" placeholder="مثال: تحسين الواجهة وإضافة ميزات جديدة" />
+            </div>
+          </div>
 
           <div class="field-group">
             <label class="field-label" for="adminWhatsappInput">رقم واتساب الإدارة (مع رمز الدولة مثل 9639...)</label>
             <input type="text" class="input" id="adminWhatsappInput" placeholder="9639xxxxxxxx" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="shamCashAccountInput">رقم حساب شام كاش</label>
+            <label class="field-label" for="adminTelegramInput">معرف التلغرام لاستعادة الرمز</label>
+            <input type="text" class="input" id="adminTelegramInput" placeholder="Voice_of_Truth1" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="shamCashAccountInput">رقم حساب شام كاش (للاشتراكات والباقات)</label>
             <input type="text" class="input" id="shamCashAccountInput" placeholder="أدخل رقم أو معرف حساب شام كاش" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="shamCashEnabledSelect">حالة الدفع عبر شام كاش</label>
-            <select class="select" id="shamCashEnabledSelect">
+            <label class="field-label" for="bankCardDetailsInput">بيانات أو رابط الدفع بالبطاقة البنكية</label>
+            <input type="text" class="input" id="bankCardDetailsInput" placeholder="رقم IBAN / بطاقة أو رابط بوابة الدفع" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="paymentEnabledSelect">حالة الدفع (شام كاش / البطاقة البنكية)</label>
+            <select class="select" id="paymentEnabledSelect">
               <option value="false">معطّل (النشر مجاني للجميع)</option>
-              <option value="true">مفعّل (يتطلب تحويل شام كاش)</option>
+              <option value="true">مفعّل (إظهار خيار شام كاش والبطاقة البنكية)</option>
             </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="promoVideoUrlInput">رابط الفيديو القصير التعريفي عن البرنامج</label>
+            <input type="url" class="input" id="promoVideoUrlInput" placeholder="https://... (MP4 أو YouTube)" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="apkDownloadUrlInput">رابط تحميل ملف التطبيق APK المباشر</label>
+            <input type="url" class="input" id="apkDownloadUrlInput" placeholder="https://..." />
           </div>
           <div class="field-group">
             <label class="field-label" for="supabaseUrlInput">رابط مشروع Supabase (للمزامنة السحابية بين كل الدول)</label>
@@ -1157,7 +1513,18 @@
             <label class="field-label" for="supabaseKeyInput">مفتاح Supabase Anon Public Key</label>
             <input type="text" class="input" id="supabaseKeyInput" placeholder="eyJhbGci..." />
           </div>
-          <button type="button" class="btn btn-success" id="saveSettingsBtn">💾 حفظ الإعدادات والأمان</button>
+          <button type="button" class="btn" id="saveSettingsBtn">💾 حفظ الإعدادات والأمان</button>
+
+          <div class="pending-item">
+            <strong style="color:#0d47a1;">🗄️ النسخ الاحتياطي وتوافق «الخزنة»</strong>
+            <p class="ad-meta">صدّر نسخة احتياطية كاملة (JSON) لحفظها في «الخزنة» أو استعد نسخة سابقة دون التأثير على تحديثات الخزنة المستقبلية.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="exportVaultBackupBtn">⬇️ تصدير نسخة الخزنة (JSON)</button>
+              <button type="button" class="btn btn-soft" id="importVaultBackupBtn">⬆️ استيراد نسخة احتياطية</button>
+            </div>
+            <textarea class="textarea" id="vaultBackupText" rows="3" placeholder="تظهر هنا النسخة الاحتياطية للتصدير، أو الصق نسخة JSON هنا لاستعادتها..."></textarea>
+          </div>
+
           <div class="status-msg" id="settingsSaveMsg"></div>
         </div>
       </div>
@@ -1182,20 +1549,58 @@
           canvas.width = 512;
           canvas.height = 512;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#08291c";
+
+          ctx.fillStyle = "#e1f5fe";
           ctx.fillRect(0, 0, 512, 512);
-          ctx.strokeStyle = "#e0b84c";
-          ctx.lineWidth = 20;
-          ctx.strokeRect(24, 24, 464, 464);
 
-          ctx.fillStyle = "#f5d061";
-          ctx.font = "bold 74px Tahoma, Arial, sans-serif";
+          const fx = 76;
+          const fy = 90;
+          const fw = 360;
+          const fh = 228;
+          const stripeH = fh / 3;
+
+          ctx.fillStyle = "#007A3D";
+          ctx.fillRect(fx, fy, fw, stripeH);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(fx, fy + stripeH, fw, stripeH);
+
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(fx, fy + stripeH * 2, fw, stripeH);
+
+          ctx.strokeStyle = "#1565c0";
+          ctx.lineWidth = 6;
+          ctx.strokeRect(fx, fy, fw, fh);
+
+          function drawStar(cx, cy, r) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.fillStyle = "#CE1126";
+            for (let i = 0; i < 5; i++) {
+              const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+              const innerAngle = outerAngle + Math.PI / 5;
+              const ox = cx + Math.cos(outerAngle) * r;
+              const oy = cy + Math.sin(outerAngle) * r;
+              const ix = cx + Math.cos(innerAngle) * (r * 0.4);
+              const iy = cy + Math.sin(innerAngle) * (r * 0.4);
+              if (i === 0) ctx.moveTo(ox, oy);
+              else ctx.lineTo(ox, oy);
+              ctx.lineTo(ix, iy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const starY = fy + stripeH * 1.5;
+          drawStar(fx + fw * 0.28, starY, 22);
+          drawStar(fx + fw * 0.5, starY, 22);
+          drawStar(fx + fw * 0.72, starY, 22);
+
+          ctx.fillStyle = "#0d47a1";
+          ctx.font = "bold 64px Tahoma, Arial, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("سوق سوريا", 256, 245);
-
-          ctx.fillStyle = "#25d366";
-          ctx.font = "bold 34px Tahoma, Arial, sans-serif";
-          ctx.fillText("تجارة • متاجر • مغتربون", 256, 315);
+          ctx.fillText("سوق سوريا", 256, 405);
 
           const iconDataUrl = canvas.toDataURL("image/png");
           const appleLink = document.getElementById("appleTouchIcon");
@@ -1206,8 +1611,8 @@
             short_name: "سوق سوريا",
             start_url: window.location.href.split("#")[0].split("?")[0],
             display: "standalone",
-            background_color: "#051c13",
-            theme_color: "#08291c",
+            background_color: "#e1f5fe",
+            theme_color: "#1565c0",
             icons: [
               { src: iconDataUrl, sizes: "192x192", type: "image/png" },
               { src: iconDataUrl, sizes: "512x512", type: "image/png" }
@@ -1221,53 +1626,56 @@
       })();
 
       let deferredInstallPrompt = null;
-      const installBtn = document.getElementById("installAppBtn");
-
-      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
-        if (installBtn) installBtn.style.display = "none";
-      }
 
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         deferredInstallPrompt = e;
-        if (installBtn) installBtn.style.display = "inline-flex";
       });
 
       window.addEventListener("appinstalled", function () {
         deferredInstallPrompt = null;
-        if (installBtn) installBtn.style.display = "none";
         showToast("تم تثبيت تطبيق سوق سوريا بنجاح!");
       });
 
-      if (installBtn) {
-        installBtn.addEventListener("click", async function () {
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-          } else {
-            openModal("installGuideModal");
-          }
-        });
-      }
-
       const STORAGE = {
-        ads: "souq_syria_ads_v9",
-        favs: "souq_syria_favs_v9",
-        settings: "souq_syria_settings_v9",
-        myAds: "souq_syria_my_ads_v9",
-        ownerNav: "souq_syria_owner_nav_v9"
+        ads: "souq_syria_ads_v11",
+        favs: "souq_syria_favs_v11",
+        settings: "souq_syria_settings_v11",
+        myAds: "souq_syria_my_ads_v11",
+        ownerNav: "souq_syria_owner_nav_v11",
+        social: "souq_syria_social_v11"
       };
 
       const DEFAULT_ADMIN_PASS = "2991";
+      const DEFAULT_TELEGRAM_USER = "Voice_of_Truth1";
 
       const defaultSettings = {
         adminPass: DEFAULT_ADMIN_PASS,
         whatsapp: "963959430161",
+        telegramUser: DEFAULT_TELEGRAM_USER,
         shamCashAccount: "",
-        shamCashEnabled: false,
+        bankCardDetails: "",
+        paymentEnabled: false,
+        gazaRecipients: [
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" }
+        ],
+        updateAlertEnabled: false,
+        updateVersion: "11.0",
+        officialUpdateUrl: "",
+        updateNotes: "",
+        promoVideoUrl: "",
+        apkDownloadUrl: "",
         supabaseUrl: "https://upmlsnxwbaqojpjpluor.supabase.co",
         supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwbWxzbnh3YmFxb2pwanBsdW9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTUxOTEsImV4cCI6MjExMjE3MTE5MX0.ZDYtN6YWKK5ck7ZJMxyRrlnk9D1vb0tPfPXyXv3E7dI"
+      };
+
+      const defaultSocial = {
+        followers: 1280,
+        likes: 2450,
+        followed: false,
+        liked: false
       };
 
       const sampleAds = [
@@ -1336,14 +1744,17 @@
         return (cleanNote ? cleanNote + " " : "") + "[SYP:" + cleanSyp + "]";
       }
 
-      function sanitizeSafeUrl(url) {
+      function sanitizeSafeUrl(url, requireHttps) {
         const val = String(url || "").trim();
         if (!val) return "";
-        if (val.startsWith("data:image/jpeg;base64,") || val.startsWith("data:image/png;base64,")) {
+        if (!requireHttps && (val.startsWith("data:image/jpeg;base64,") || val.startsWith("data:image/png;base64,"))) {
           return val;
         }
         try {
           const parsed = new URL(val);
+          if (requireHttps) {
+            return parsed.protocol === "https:" ? parsed.toString() : "";
+          }
           if (parsed.protocol === "https:" || parsed.protocol === "http:") {
             return parsed.toString();
           }
@@ -1361,6 +1772,33 @@
         el._t = setTimeout(function () {
           el.style.display = "none";
         }, 2800);
+      }
+
+      function loadSocial() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE.social) || "{}");
+          return Object.assign({}, defaultSocial, saved);
+        } catch (e) {
+          return Object.assign({}, defaultSocial);
+        }
+      }
+
+      function saveSocial(obj) {
+        localStorage.setItem(STORAGE.social, JSON.stringify(obj));
+      }
+
+      function renderSocialStats() {
+        const s = loadSocial();
+        const likeBtn = document.getElementById("likePlatformBtn");
+        const followBtn = document.getElementById("followPlatformBtn");
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-reacted", Boolean(s.liked));
+          likeBtn.innerHTML = "👍 المعجبون (<span id='likesCount'>" + Number(s.likes || 0).toLocaleString() + "</span>)";
+        }
+        if (followBtn) {
+          followBtn.classList.toggle("active-reacted", Boolean(s.followed));
+          followBtn.innerHTML = "👥 المتابعون (<span id='followersCount'>" + Number(s.followers || 0).toLocaleString() + "</span>)";
+        }
       }
 
       function loadLocalAds() {
@@ -1452,6 +1890,16 @@
           if (!merged.adminPass || merged.adminPass === "admin123") {
             merged.adminPass = DEFAULT_ADMIN_PASS;
           }
+          if (!merged.telegramUser) {
+            merged.telegramUser = DEFAULT_TELEGRAM_USER;
+          }
+          if (!Array.isArray(merged.gazaRecipients) || merged.gazaRecipients.length < 3) {
+            merged.gazaRecipients = [
+              { recipientName: "", shamCash: "", whatsapp: "" },
+              { recipientName: "", shamCash: "", whatsapp: "" },
+              { recipientName: "", shamCash: "", whatsapp: "" }
+            ];
+          }
           if (!merged.supabaseUrl) merged.supabaseUrl = defaultSettings.supabaseUrl;
           if (!merged.supabaseKey) merged.supabaseKey = defaultSettings.supabaseKey;
           return merged;
@@ -1464,6 +1912,85 @@
         localStorage.setItem(STORAGE.settings, JSON.stringify(cfg));
       }
 
+      function renderGazaDonateModal() {
+        const cfg = loadSettings();
+        const wrap = document.getElementById("gaza9GridDisplay");
+        if (!wrap) return;
+
+        const rows = cfg.gazaRecipients || [
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" }
+        ];
+
+        wrap.innerHTML = rows
+          .slice(0, 3)
+          .map(function (row, idx) {
+            const rName = (row.recipientName || "").trim();
+            const rSham = (row.shamCash || "").trim();
+            const rWa = cleanPhoneNumber(row.whatsapp || "");
+            const waHref = rWa
+              ? "https://wa.me/" + rWa + "?text=" + encodeURIComponent("السلام عليكم، أرغب بالتبرع لأهل غزة عبر سوق سوريا" + (rName ? " (" + rName + ")" : ""))
+              : "";
+
+            return (
+              '<div class="gaza-row-3">' +
+              '<div class="gaza-cell">' +
+              '<span class="gaza-cell-label">اسم المستلم (' + (idx + 1) + ")</span>" +
+              '<span class="gaza-cell-value">' + escapeHtml(rName || "يُضاف من الإدارة") + "</span>" +
+              "</div>" +
+              '<div class="gaza-cell" data-copy-sham="' + escapeHtml(rSham) + '" style="cursor:' + (rSham ? "pointer" : "default") + ';">' +
+              '<span class="gaza-cell-label">حساب شام كاش</span>' +
+              '<span class="gaza-cell-value">' + escapeHtml(rSham || "يُضاف من الإدارة") + "</span>" +
+              "</div>" +
+              '<div class="gaza-wa-cell">' +
+              (waHref
+                ? '<a class="btn" target="_blank" rel="noopener" href="' + waHref + '">💬 واتساب</a>'
+                : '<button type="button" class="btn btn-soft" disabled>💬 واتساب</button>') +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      function renderOfficialUpdateUi() {
+        const cfg = loadSettings();
+        const banner = document.getElementById("officialUpdateBanner");
+        if (!banner) return;
+
+        if (!cfg.updateAlertEnabled) {
+          banner.style.display = "none";
+          return;
+        }
+
+        const ver = cfg.updateVersion || "11.0";
+        const notes = cfg.updateNotes || "تحديث رسمي معتمد من إدارة سوق سوريا.";
+        const safeUpdateUrl = sanitizeSafeUrl(cfg.officialUpdateUrl, true);
+
+        banner.style.display = "flex";
+        document.getElementById("updateBannerTitle").textContent = "🔔 يتوفر تحديث رسمي جديد (الإصدار " + ver + ")";
+        document.getElementById("updateBannerSummary").textContent = notes;
+
+        document.getElementById("modalUpdateVersion").textContent = "الإصدار المعتمد: " + ver;
+        document.getElementById("modalUpdateNotes").textContent = notes;
+
+        const actionsWrap = document.getElementById("modalUpdateActions");
+        const existingLinkBtn = document.getElementById("officialExternalUpdateLinkBtn");
+        if (existingLinkBtn) existingLinkBtn.remove();
+
+        if (safeUpdateUrl) {
+          const linkEl = document.createElement("a");
+          linkEl.id = "officialExternalUpdateLinkBtn";
+          linkEl.className = "btn";
+          linkEl.target = "_blank";
+          linkEl.rel = "noopener noreferrer";
+          linkEl.href = safeUpdateUrl;
+          linkEl.textContent = "⬇️ تحميل التحديث الرسمي (APK / رابط موثّق)";
+          actionsWrap.appendChild(linkEl);
+        }
+      }
+
       function hasSupabase() {
         const cfg = loadSettings();
         return Boolean(cfg.supabaseUrl && cfg.supabaseKey);
@@ -1472,7 +1999,7 @@
       function updateCloudBadge() {
         const badge = document.getElementById("cloudStatusBadge");
         if (!badge) return;
-        badge.textContent = hasSupabase() ? "☁️ مزامنة سحابية نشطة" : "💾 وضع محلي نشط";
+        badge.textContent = hasSupabase() ? "☁️ مزامنة تلقائية" : "💾 وضع محلي";
       }
 
       async function sbRequest(path, options) {
@@ -1517,9 +2044,9 @@
                 priceSyp: parsed.priceSyp,
                 priceNote: parsed.priceNote,
                 phone: r.phone || "",
-                imageUrl: sanitizeSafeUrl(r.image_url || r.imageUrl || ""),
-                videoUrl: sanitizeSafeUrl(r.video_url || r.videoUrl || ""),
-                mapUrl: sanitizeSafeUrl(r.map_url || r.mapUrl || ""),
+                imageUrl: sanitizeSafeUrl(r.image_url || r.imageUrl || "", false),
+                videoUrl: sanitizeSafeUrl(r.video_url || r.videoUrl || "", false),
+                mapUrl: sanitizeSafeUrl(r.map_url || r.mapUrl || "", false),
                 description: r.description || "",
                 status: r.status || "pending",
                 featured: Boolean(r.featured),
@@ -1625,6 +2152,8 @@
       let lastAdSubmitAt = 0;
       let brandClickCount = 0;
       let brandClickTimer = null;
+      let activeRecoveryCode = "";
+      let activeRecoveryExpires = 0;
 
       function escapeHtml(str) {
         return String(str || "")
@@ -1704,7 +2233,15 @@
         return icons[cat] || "📌";
       }
 
+      function closeDropdownMenu() {
+        const menu = document.getElementById("topDropdownMenu");
+        const btn = document.getElementById("hamburgerMenuBtn");
+        if (menu) menu.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
       function openModal(id) {
+        closeDropdownMenu();
         document.querySelectorAll(".modal-backdrop").forEach(function (el) {
           el.classList.remove("open");
         });
@@ -1715,14 +2252,119 @@
       }
 
       function closeAllModals() {
+        closeDropdownMenu();
         document.querySelectorAll(".modal-backdrop").forEach(function (el) {
           el.classList.remove("open");
         });
       }
 
+      function setPaymentMethodUi(method) {
+        const cfg = loadSettings();
+        const hiddenInput = document.getElementById("selectedPaymentMethod");
+        if (hiddenInput) hiddenInput.value = method;
+
+        const shamBtn = document.getElementById("chooseShamCashBtn");
+        const cardBtn = document.getElementById("chooseBankCardBtn");
+        const detailEl = document.getElementById("paymentChoiceDetails");
+
+        if (shamBtn) shamBtn.classList.toggle("active-tab", method === "sham_cash");
+        if (cardBtn) cardBtn.classList.toggle("active-tab", method === "bank_card");
+
+        if (detailEl) {
+          if (method === "bank_card") {
+            detailEl.textContent = cfg.bankCardDetails
+              ? "البطاقة البنكية: " + cfg.bankCardDetails
+              : "البطاقة البنكية: متاحة للمغتربين والداخل (أدخل بياناتك أو رابط الدفع من إعدادات الإدارة).";
+          } else {
+            detailEl.textContent = cfg.shamCashAccount
+              ? "حساب شام كاش: " + cfg.shamCashAccount
+              : "شام كاش: متاحة للتحويل المباشر (أدخل رقم الحساب من إعدادات الإدارة).";
+          }
+        }
+      }
+
+      function renderPaymentInfo() {
+        const cfg = loadSettings();
+        const statusEl = document.getElementById("paymentStatusDisplay");
+        const noticeBox = document.getElementById("paymentNoticeBox");
+        const pkgInfo = document.getElementById("pkgSelectedMethodInfo");
+
+        if (statusEl) {
+          if (cfg.paymentEnabled) {
+            statusEl.textContent = "طرق الدفع مفعّلة: شام كاش + البطاقة البنكية";
+          } else {
+            statusEl.textContent = "حالة الدفع: النشر الأساسي مجاني حالياً (خيارا شام كاش والبطاقة البنكية جاهزان)";
+          }
+        }
+
+        if (noticeBox) {
+          noticeBox.style.display = cfg.paymentEnabled ? "grid" : "none";
+          if (cfg.paymentEnabled) {
+            setPaymentMethodUi(document.getElementById("selectedPaymentMethod").value || "sham_cash");
+          }
+        }
+
+        if (pkgInfo) {
+          pkgInfo.textContent = cfg.shamCashAccount
+            ? "شام كاش: " + cfg.shamCashAccount + (cfg.bankCardDetails ? " | بطاقة بنكية: " + cfg.bankCardDetails : "")
+            : "يمكنك اختيار شام كاش أو البطاقة البنكية ثم التواصل مع الإدارة.";
+        }
+      }
+
+      function renderAboutGuideModal() {
+        const cfg = loadSettings();
+        const wrap = document.getElementById("promoVideoPlayerWrap");
+        if (!wrap) return;
+
+        const safeVid = sanitizeSafeUrl(cfg.promoVideoUrl, false);
+        if (!safeVid) {
+          wrap.innerHTML =
+            '<p class="ad-meta">لم يتم تعيين رابط فيديو تعريفي بعد. يمكنك إضافة رابط الفيديو القصير من «الإعدادات والنسخ الاحتياطي» ليظهر هنا مباشرة.</p>';
+          return;
+        }
+
+        const ytMatch = safeVid.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch) {
+          const embedUrl = "https://www.youtube.com/embed/" + ytMatch[1];
+          wrap.innerHTML =
+            '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;">' +
+            '<iframe src="' + escapeHtml(embedUrl) + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>' +
+            "</div>";
+          return;
+        }
+
+        wrap.innerHTML =
+          '<video controls playsinline preload="metadata" src="' +
+          escapeHtml(safeVid) +
+          '" style="width:100%;max-height:280px;border-radius:12px;background:#000;"></video>' +
+          '<a class="btn" target="_blank" rel="noopener noreferrer" href="' +
+          escapeHtml(safeVid) +
+          '">🎬 فتح الفيديو في نافذة جديدة</a>';
+      }
+
+      function renderInstallGuideModal() {
+        const cfg = loadSettings();
+        const apkText = document.getElementById("apkStatusText");
+        const apkWrap = document.getElementById("apkActionWrap");
+        const safeApk = sanitizeSafeUrl(cfg.apkDownloadUrl, true);
+
+        if (apkText && apkWrap) {
+          if (safeApk) {
+            apkText.textContent = "ملف APK الرسمي جاهز للتحميل المباشر على هاتفك أندرويد:";
+            apkWrap.innerHTML =
+              '<a class="btn" target="_blank" rel="noopener noreferrer" href="' +
+              escapeHtml(safeApk) +
+              '">⬇️ تحميل تطبيق أندرويد (APK)</a>';
+          } else {
+            apkText.textContent = "يمكنك إضافة رابط ملف APK في الإعدادات ليظهر زر التحميل المباشر هنا، أو تثبيت اختصار الويب مباشرة.";
+            apkWrap.innerHTML = '<button type="button" class="btn btn-soft" disabled>📦 رابط APK يُضاف من الإدارة</button>';
+          }
+        }
+      }
+
       function prepareAddOrEditModal(adToEdit) {
         document.getElementById("addAdStatus").textContent = "";
-        renderShamCashInfo();
+        renderPaymentInfo();
         uploadedBase64Image = "";
         const prevBox = document.getElementById("imagePreviewBox");
         if (prevBox) prevBox.style.display = "none";
@@ -1740,7 +2382,7 @@
           document.getElementById("adPriceSyp").value = adToEdit.priceSyp !== undefined && adToEdit.priceSyp !== null ? adToEdit.priceSyp : "";
           document.getElementById("adPriceNote").value = adToEdit.priceNote || "";
           document.getElementById("adPhone").value = adToEdit.phone || "";
-          document.getElementById("adImageUrl").value = sanitizeSafeUrl(adToEdit.imageUrl) && !String(adToEdit.imageUrl).startsWith("data:") ? adToEdit.imageUrl : "";
+          document.getElementById("adImageUrl").value = sanitizeSafeUrl(adToEdit.imageUrl, false) && !String(adToEdit.imageUrl).startsWith("data:") ? adToEdit.imageUrl : "";
           if (String(adToEdit.imageUrl || "").startsWith("data:image/")) {
             uploadedBase64Image = adToEdit.imageUrl;
             const prevImg = document.getElementById("imagePreviewImg");
@@ -1759,6 +2401,7 @@
           document.getElementById("submitAdBtn").textContent = "🚀 إرسال الإعلان للمراجعة والنشر";
           document.getElementById("editingAdId").value = "";
           document.getElementById("addAdForm").reset();
+          setPaymentMethodUi("sham_cash");
         }
 
         toggleStoreExtraFields();
@@ -1772,30 +2415,6 @@
         if (!box) return;
         const isStore = cat === "افتتاح متاجر" || cat === "معارض" || offer === "افتتاح متجر" || offer === "معرض تجاري";
         box.style.display = isStore ? "grid" : "none";
-      }
-
-      function renderShamCashInfo() {
-        const cfg = loadSettings();
-        const el = document.getElementById("shamCashDisplay");
-        const noticeBox = document.getElementById("shamCashNoticeBox");
-        const noticeText = document.getElementById("shamCashNoticeText");
-
-        if (el) {
-          if (cfg.shamCashEnabled && cfg.shamCashAccount) {
-            el.textContent = "حالة شام كاش: مفعّلة — حساب التحويل: " + cfg.shamCashAccount;
-          } else {
-            el.textContent = "حالة شام كاش: غير مفعلة حالياً (النشر مجاني للجميع)";
-          }
-        }
-
-        if (noticeBox && noticeText) {
-          if (cfg.shamCashEnabled && cfg.shamCashAccount) {
-            noticeBox.style.display = "grid";
-            noticeText.textContent = "يرجى التحويل إلى حساب شام كاش: " + cfg.shamCashAccount + " ثم إرسال الإعلان.";
-          } else {
-            noticeBox.style.display = "none";
-          }
-        }
       }
 
       function updateFavCounter() {
@@ -1871,7 +2490,7 @@
         if (list.length === 0) {
           grid.innerHTML =
             '<div class="empty-state"><span>لا توجد إعلانات مطابقة لخيارات البحث الحالية.</span>' +
-            '<button type="button" class="btn btn-gold" id="emptyResetBtn">إعادة ضبط الفلاتر</button></div>';
+            '<button type="button" class="btn" id="emptyResetBtn">إعادة ضبط الفلاتر</button></div>';
           const resetBtn = document.getElementById("emptyResetBtn");
           if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
           return;
@@ -1882,8 +2501,8 @@
             const isFav = favIds.includes(ad.id);
             const isMine = myAdIds.includes(String(ad.id));
             const commentsCount = Array.isArray(ad.comments) ? ad.comments.length : 0;
-            const safeImg = sanitizeSafeUrl(ad.imageUrl);
-            const safeMap = sanitizeSafeUrl(ad.mapUrl);
+            const safeImg = sanitizeSafeUrl(ad.imageUrl, false);
+            const safeMap = sanitizeSafeUrl(ad.mapUrl, false);
             const priceSummary = formatPriceSummaryText(ad);
 
             const mediaHtml = safeImg
@@ -1896,7 +2515,7 @@
               : "<span>📍 " + locationText + "</span>";
 
             const editBtnHtml = isMine
-              ? '<button type="button" class="btn btn-gold" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل</button>'
+              ? '<button type="button" class="btn" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل</button>'
               : "";
 
             return (
@@ -1924,14 +2543,14 @@
               "</div>" +
               "</div>" +
               '<div class="ad-actions-bar ' + (isMine ? "has-owner-edit" : "") + '">' +
-              '<button type="button" class="btn btn-gold" data-open-details="' + escapeHtml(ad.id) + '">💬 التفاصيل</button>' +
+              '<button type="button" class="btn" data-open-details="' + escapeHtml(ad.id) + '">💬 التفاصيل</button>' +
               editBtnHtml +
-              '<button type="button" class="btn btn-ghost" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة</button>' +
+              '<button type="button" class="btn" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة</button>' +
               (ad.phone
-                ? '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">واتساب</a>' +
-                  '<a class="btn btn-call" href="' + formatCallLink(ad.phone) + '">📞 اتصال</a>'
-                : '<button type="button" class="btn btn-ghost" data-open-details="' + escapeHtml(ad.id) + '">عرض</button>' +
-                  '<button type="button" class="btn btn-ghost" data-open-details="' + escapeHtml(ad.id) + '">تعليق</button>') +
+                ? '<a class="btn" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">واتساب</a>' +
+                  '<a class="btn" href="' + formatCallLink(ad.phone) + '">📞 اتصال</a>'
+                : '<button type="button" class="btn" data-open-details="' + escapeHtml(ad.id) + '">عرض</button>' +
+                  '<button type="button" class="btn" data-open-details="' + escapeHtml(ad.id) + '">تعليق</button>') +
               "</div>" +
               "</article>"
             );
@@ -1961,9 +2580,9 @@
         const comments = Array.isArray(ad.comments) ? ad.comments : [];
 
         let mediaBlock = "";
-        const safeImg = sanitizeSafeUrl(ad.imageUrl);
-        const safeVid = sanitizeSafeUrl(ad.videoUrl);
-        const safeMap = sanitizeSafeUrl(ad.mapUrl);
+        const safeImg = sanitizeSafeUrl(ad.imageUrl, false);
+        const safeVid = sanitizeSafeUrl(ad.videoUrl, false);
+        const safeMap = sanitizeSafeUrl(ad.mapUrl, false);
         const priceSummary = formatPriceSummaryText(ad);
 
         if (safeImg) {
@@ -1971,7 +2590,7 @@
         }
         if (safeVid) {
           mediaBlock +=
-            '<a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="' +
+            '<a class="btn" target="_blank" rel="noopener noreferrer" href="' +
             escapeHtml(safeVid) +
             '">🎬 مشاهدة فيديو الإعلان</a>';
         }
@@ -2003,16 +2622,16 @@
           "<p style='white-space:pre-line;'>" + escapeHtml(ad.description || "") + "</p>" +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
           (ad.phone
-            ? '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">💬 تواصل واتساب</a>' +
-              '<a class="btn btn-call" href="' + formatCallLink(ad.phone) + '">📞 اتصال مباشر</a>'
+            ? '<a class="btn" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">💬 تواصل واتساب</a>' +
+              '<a class="btn" href="' + formatCallLink(ad.phone) + '">📞 اتصال مباشر</a>'
             : "") +
           (safeMap
-            ? '<a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(safeMap) + '">📍 فتح الموقع في الخرائط</a>'
+            ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(safeMap) + '">📍 فتح الموقع في الخرائط</a>'
             : "") +
           (isMine
-            ? '<button type="button" class="btn btn-add" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل المنشور وإرساله للمراجعة</button>'
+            ? '<button type="button" class="btn" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل المنشور وإرساله للمراجعة</button>'
             : "") +
-          '<button type="button" class="btn btn-ghost" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة المنشور</button>' +
+          '<button type="button" class="btn" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة المنشور</button>' +
           "</div>" +
           '<div class="comment-box">' +
           "<strong>💬 التعليقات والأسئلة (" + comments.length + ")</strong>" +
@@ -2020,7 +2639,7 @@
           '<form id="addCommentForm" data-ad-id="' + escapeHtml(ad.id) + '" style="display:grid;gap:8px;">' +
           '<input type="text" class="input" id="commentAuthor" maxlength="40" placeholder="اسمك (اختياري)" />' +
           '<input type="text" class="input" id="commentText" maxlength="400" required placeholder="اكتب سؤالك أو تعليقك هنا..." />' +
-          '<button type="submit" class="btn btn-gold">إرسال التعليق</button>' +
+          '<button type="submit" class="btn">إرسال التعليق</button>' +
           "</form>" +
           "</div>";
 
@@ -2031,25 +2650,25 @@
         document.getElementById("shareTitle").textContent = titleText;
         document.getElementById("shareAdPreview").textContent = shareText;
         document.getElementById("shareButtonsGrid").innerHTML =
-          '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' +
           encodeURIComponent(shareText + "\n" + shareUrl) +
           '">مشاركة عبر واتساب</a>' +
-          '<a class="btn btn-telegram" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
           encodeURIComponent(shareUrl) +
           "&text=" +
           encodeURIComponent(shareText) +
           '">مشاركة عبر تلغرام</a>' +
-          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' +
           encodeURIComponent(shareUrl) +
           '">مشاركة على فيسبوك</a>' +
-          '<button type="button" class="btn btn-gold" id="copyShareLinkBtn">📋 نسخ الرابط والوصف</button>' +
+          '<button type="button" class="btn" id="copyShareLinkBtn">📋 نسخ الرابط والوصف</button>' +
           (navigator.share
-            ? '<button type="button" class="btn btn-success" id="nativeShareBtn" style="grid-column:1 / -1;">📲 مشاركة عبر تطبيقات الهاتف</button>'
+            ? '<button type="button" class="btn" id="nativeShareBtn" style="grid-column:1 / -1;">📲 مشاركة عبر تطبيقات الهاتف</button>'
             : "");
 
         document.getElementById("copyShareLinkBtn").onclick = function () {
           if (navigator.clipboard) {
-            navigator.clipboard.writeText(shareText + "\n" + shareUrl);
+            navigator.clipboard.writeText(shareText + "\n" + shareUrl).catch(function () {});
           }
           showToast("تم النسخ بنجاح!");
         };
@@ -2105,8 +2724,8 @@
                     "<strong>" + escapeHtml(ad.title) + "</strong>" +
                     '<div class="ad-meta">' + escapeHtml(ad.category) + " • " + escapeHtml(ad.governorate) + (pSummary ? " • " + escapeHtml(pSummary) : "") + "</div>" +
                     '<div class="pending-actions">' +
-                    '<button type="button" class="btn btn-success" data-admin-approve="' + escapeHtml(ad.id) + '">✓ نشر</button>' +
-                    '<button type="button" class="btn btn-gold" data-admin-feature="' + escapeHtml(ad.id) + '">⭐ نشر كمميز</button>' +
+                    '<button type="button" class="btn" data-admin-approve="' + escapeHtml(ad.id) + '">✓ نشر</button>' +
+                    '<button type="button" class="btn" data-admin-feature="' + escapeHtml(ad.id) + '">⭐ نشر كمميز</button>' +
                     '<button type="button" class="btn btn-danger" data-admin-delete="' + escapeHtml(ad.id) + '">حذف</button>' +
                     "</div>" +
                     "</div>"
@@ -2125,7 +2744,7 @@
                     "<strong>" + (ad.featured ? "⭐ " : "") + escapeHtml(ad.title) + "</strong>" +
                     '<div class="ad-meta">' + escapeHtml(ad.governorate) + " • " + escapeHtml(ad.category) + "</div>" +
                     '<div class="pending-actions">' +
-                    '<button type="button" class="btn btn-gold" data-admin-toggle-star="' + escapeHtml(ad.id) + '">' +
+                    '<button type="button" class="btn" data-admin-toggle-star="' + escapeHtml(ad.id) + '">' +
                     (ad.featured ? "إلغاء التمييز" : "تمييز ⭐") +
                     "</button>" +
                     '<button type="button" class="btn btn-danger" data-admin-delete="' + escapeHtml(ad.id) + '">حذف</button>' +
@@ -2135,6 +2754,54 @@
                 })
                 .join("");
       }
+
+      document.getElementById("hamburgerMenuBtn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        const menu = document.getElementById("topDropdownMenu");
+        const isOpen = menu.classList.toggle("open");
+        this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.getElementById("menuAboutBtn").addEventListener("click", function () {
+        renderAboutGuideModal();
+        openModal("aboutGuideModal");
+      });
+
+      document.getElementById("menuInstallBtn").addEventListener("click", function () {
+        renderInstallGuideModal();
+        openModal("installGuideModal");
+      });
+
+      document.getElementById("menuPackagesBtn").addEventListener("click", function () {
+        renderPaymentInfo();
+        openModal("packagesModal");
+      });
+
+      document.getElementById("menuGazaBtn").addEventListener("click", function () {
+        renderGazaDonateModal();
+        openModal("gazaDonateModal");
+      });
+
+      document.getElementById("installWebShortcutBtn").addEventListener("click", async function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          showToast("اختر «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح لتثبيت الاختصار.");
+        }
+      });
+
+      document.getElementById("openUpdateModalBtn").addEventListener("click", function () {
+        renderOfficialUpdateUi();
+        openModal("officialUpdateModal");
+      });
+
+      document.getElementById("refreshWebShortcutBtn").addEventListener("click", function () {
+        showToast("جاري تحديث النسخة من الخادم...");
+        const cleanUrl = window.location.href.split("#")[0].split("?")[0] + "?v=" + Date.now();
+        window.location.replace(cleanUrl);
+      });
 
       document.getElementById("brandSecretTrigger").addEventListener("click", function () {
         brandClickCount += 1;
@@ -2146,6 +2813,39 @@
           brandClickCount = 0;
           unlockOwnerAccess(true);
         }
+      });
+
+      document.getElementById("followPlatformBtn").addEventListener("click", function () {
+        const s = loadSocial();
+        s.followed = !s.followed;
+        s.followers = Math.max(0, Number(s.followers || 0) + (s.followed ? 1 : -1));
+        saveSocial(s);
+        renderSocialStats();
+        showToast(s.followed ? "شكراً لمتابعتك منصة سوق سوريا!" : "تم إلغاء المتابعة");
+      });
+
+      document.getElementById("likePlatformBtn").addEventListener("click", function () {
+        const s = loadSocial();
+        s.liked = !s.liked;
+        s.likes = Math.max(0, Number(s.likes || 0) + (s.liked ? 1 : -1));
+        saveSocial(s);
+        renderSocialStats();
+        showToast(s.liked ? "تم تسجيل إعجابك بالمنصة 👍" : "تم إزالة الإعجاب");
+      });
+
+      document.getElementById("chooseShamCashBtn").addEventListener("click", function () {
+        setPaymentMethodUi("sham_cash");
+      });
+      document.getElementById("chooseBankCardBtn").addEventListener("click", function () {
+        setPaymentMethodUi("bank_card");
+      });
+      document.getElementById("pkgSelectShamCash").addEventListener("click", function () {
+        setPaymentMethodUi("sham_cash");
+        showToast("تم اختيار الدفع عبر شام كاش");
+      });
+      document.getElementById("pkgSelectBankCard").addEventListener("click", function () {
+        setPaymentMethodUi("bank_card");
+        showToast("تم اختيار الدفع بالبطاقة البنكية");
       });
 
       document.getElementById("adCategory").addEventListener("change", toggleStoreExtraFields);
@@ -2208,7 +2908,7 @@
       });
 
       document.getElementById("openMapsPickerBtn").addEventListener("click", function () {
-        const existingUrl = sanitizeSafeUrl(document.getElementById("adMapUrl").value);
+        const existingUrl = sanitizeSafeUrl(document.getElementById("adMapUrl").value, false);
         if (existingUrl) {
           window.open(existingUrl, "_blank", "noopener,noreferrer");
           return;
@@ -2220,12 +2920,14 @@
         showToast("اختر الموقع من الخريطة ثم انسخ الرابط والصقه هنا.");
       });
 
-      document.getElementById("copyShamCashBtn").addEventListener("click", function () {
-        const acc = loadSettings().shamCashAccount || "";
-        if (navigator.clipboard && acc) {
-          navigator.clipboard.writeText(acc);
+      document.getElementById("copyPaymentInfoBtn").addEventListener("click", function () {
+        const cfg = loadSettings();
+        const method = document.getElementById("selectedPaymentMethod").value;
+        const val = method === "bank_card" ? cfg.bankCardDetails : cfg.shamCashAccount;
+        if (navigator.clipboard && val) {
+          navigator.clipboard.writeText(val).catch(function () {});
         }
-        showToast("تم نسخ رقم حساب شام كاش!");
+        showToast(val ? "تم نسخ بيانات الدفع!" : "لم تُضبط بيانات الدفع بعد");
       });
 
       document.getElementById("addAdForm").addEventListener("submit", async function (e) {
@@ -2248,9 +2950,9 @@
             })
           : null;
 
-        const manualUrl = sanitizeSafeUrl(document.getElementById("adImageUrl").value);
-        const safeVideo = sanitizeSafeUrl(document.getElementById("adVideoUrl").value);
-        const safeMap = sanitizeSafeUrl(document.getElementById("adMapUrl").value);
+        const manualUrl = sanitizeSafeUrl(document.getElementById("adImageUrl").value, false);
+        const safeVideo = sanitizeSafeUrl(document.getElementById("adVideoUrl").value, false);
+        const safeMap = sanitizeSafeUrl(document.getElementById("adMapUrl").value, false);
 
         const storeName = (document.getElementById("storeNameInput").value || "").trim().slice(0, 80);
         const storeLaunch = (document.getElementById("storeLaunchNoteInput").value || "").trim().slice(0, 90);
@@ -2311,6 +3013,7 @@
         if (prevBox) prevBox.style.display = "none";
         document.getElementById("editingAdId").value = "";
         e.target.reset();
+        setPaymentMethodUi("sham_cash");
         toggleStoreExtraFields();
         renderAds();
         if (isAdminAuthenticated) renderAdminLists();
@@ -2342,24 +3045,18 @@
         }
       });
 
-      document.getElementById("openAddAdTop").addEventListener("click", function () {
-        prepareAddOrEditModal(null);
-      });
       document.getElementById("navAddAd").addEventListener("click", function () {
         prepareAddOrEditModal(null);
       });
       document.getElementById("sharePlatformBtn").addEventListener("click", function () {
         const baseUrl = window.location.href.split("#")[0].split("?")[0];
         const text = "تعرّف على منصة «سوق سوريا» للبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم:";
-        openShareDialog("🌍 مشاركة منصة سوق سوريا", text, baseUrl);
-      });
-      document.getElementById("openPackagesTop").addEventListener("click", function () {
-        renderShamCashInfo();
-        openModal("packagesModal");
+        openShareDialog("📤 مشاركة تطبيق سوق سوريا", text, baseUrl);
       });
       document.getElementById("contactAdminPackageBtn").addEventListener("click", function () {
         const cfg = loadSettings();
-        window.open(formatWhatsappLink(cfg.whatsapp, "الاستفسار عن الباقات المميزة", ""), "_blank");
+        const methodName = document.getElementById("selectedPaymentMethod").value === "bank_card" ? "البطاقة البنكية" : "شام كاش";
+        window.open(formatWhatsappLink(cfg.whatsapp, "الاستفسار عن الباقات والدفع (" + methodName + ")", ""), "_blank");
       });
 
       document.getElementById("syncCloudBtn").addEventListener("click", function () {
@@ -2410,7 +3107,7 @@
         showToast("تم تسجيل الخروج من لوحة الإدارة.");
       });
 
-      document.getElementById("adminLoginBtn").addEventListener("click", function () {
+      function submitAdminLogin() {
         const now = Date.now();
         if (now < lockoutUntil) {
           const secLeft = Math.ceil((lockoutUntil - now) / 1000);
@@ -2426,6 +3123,7 @@
           localStorage.setItem(STORAGE.ownerNav, "1");
           applyOwnerNavVisibility();
           document.getElementById("adminPassInput").value = "";
+          document.getElementById("recoveryCodeBox").style.display = "none";
           document.getElementById("adminLoginBox").style.display = "none";
           document.getElementById("adminPanelBox").style.display = "grid";
           renderAdminLists();
@@ -2436,9 +3134,74 @@
             failedLoginAttempts = 0;
             document.getElementById("adminLoginMsg").textContent = "محاولات خاطئة متكررة. تم إيقاف الدخول لمدة دقيقتين.";
           } else {
-            document.getElementById("adminLoginMsg").textContent = "رمز المرور غير صحيح.";
+            document.getElementById("adminLoginMsg").textContent = "كلمة المرور غير صحيحة.";
           }
         }
+      }
+
+      document.getElementById("adminLoginBtn").addEventListener("click", submitAdminLogin);
+      document.getElementById("adminPassInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitAdminLogin();
+        }
+      });
+
+      document.getElementById("forgotAdminPassBtn").addEventListener("click", function () {
+        const cfg = loadSettings();
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        activeRecoveryCode = code;
+        activeRecoveryExpires = Date.now() + 10 * 60 * 1000;
+
+        const msgText = "رمز استعادة كلمة مرور إدارة سوق سوريا: " + code + " (صالح لمدة 10 دقائق)";
+        const waClean = cleanPhoneNumber(cfg.whatsapp || defaultSettings.whatsapp);
+        const tgUser = String(cfg.telegramUser || DEFAULT_TELEGRAM_USER).replace(/^@+/, "");
+
+        document.getElementById("recoveryCodeBox").style.display = "grid";
+        document.getElementById("recoveryCodeInfo").textContent =
+          "تم توليد الرمز (" + code + "). اضغط على الزرين لإرساله إلى واتساب رقمك وتلغرام @" + tgUser + " بآنٍ واحد:";
+
+        const waLinkEl = document.getElementById("sendRecoveryWhatsappLink");
+        const tgLinkEl = document.getElementById("sendRecoveryTelegramLink");
+        waLinkEl.href = "https://wa.me/" + waClean + "?text=" + encodeURIComponent(msgText);
+        tgLinkEl.href = "https://t.me/" + encodeURIComponent(tgUser) + "?text=" + encodeURIComponent(msgText);
+
+        tgLinkEl.onclick = function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(msgText).catch(function () {});
+          }
+        };
+
+        document.getElementById("recoveryStatusMsg").textContent = "";
+      });
+
+      document.getElementById("confirmRecoveryBtn").addEventListener("click", function () {
+        const enteredCode = (document.getElementById("recoveryVerifyInput").value || "").trim();
+        const newPass = (document.getElementById("recoveryNewPassInput").value || "").trim();
+        const statusEl = document.getElementById("recoveryStatusMsg");
+
+        if (!activeRecoveryCode || Date.now() > activeRecoveryExpires) {
+          statusEl.textContent = "انتهت صلاحية الرمز؛ اضغط على «استعادة كلمة المرور» لتوليد رمز جديد.";
+          return;
+        }
+        if (enteredCode !== activeRecoveryCode) {
+          statusEl.textContent = "رمز التحقق غير مطابق.";
+          return;
+        }
+        if (newPass.length < 4) {
+          statusEl.textContent = "أدخل كلمة مرور جديدة من 4 أحرف أو أكثر.";
+          return;
+        }
+
+        const cfg = loadSettings();
+        cfg.adminPass = newPass;
+        saveSettings(cfg);
+        activeRecoveryCode = "";
+        document.getElementById("recoveryVerifyInput").value = "";
+        document.getElementById("recoveryNewPassInput").value = "";
+        document.getElementById("recoveryCodeBox").style.display = "none";
+        document.getElementById("adminLoginMsg").textContent = "✅ تم تحديث كلمة المرور بنجاح؛ يمكنك الدخول الآن.";
+        showToast("تم تحديث كلمة المرور بنجاح!");
       });
 
       function switchAdminTab(tab) {
@@ -2462,10 +3225,28 @@
       document.getElementById("tabSettings").addEventListener("click", function () {
         switchAdminTab("settings");
         const cfg = loadSettings();
+        const gaza = cfg.gazaRecipients || [];
         document.getElementById("adminPassNewInput").value = "";
+        document.getElementById("gazaName1").value = (gaza[0] && gaza[0].recipientName) || "";
+        document.getElementById("gazaSham1").value = (gaza[0] && gaza[0].shamCash) || "";
+        document.getElementById("gazaWa1").value = (gaza[0] && gaza[0].whatsapp) || "";
+        document.getElementById("gazaName2").value = (gaza[1] && gaza[1].recipientName) || "";
+        document.getElementById("gazaSham2").value = (gaza[1] && gaza[1].shamCash) || "";
+        document.getElementById("gazaWa2").value = (gaza[1] && gaza[1].whatsapp) || "";
+        document.getElementById("gazaName3").value = (gaza[2] && gaza[2].recipientName) || "";
+        document.getElementById("gazaSham3").value = (gaza[2] && gaza[2].shamCash) || "";
+        document.getElementById("gazaWa3").value = (gaza[2] && gaza[2].whatsapp) || "";
+        document.getElementById("updateAlertEnabledSelect").value = cfg.updateAlertEnabled ? "true" : "false";
+        document.getElementById("updateVersionInput").value = cfg.updateVersion || "11.0";
+        document.getElementById("officialUpdateUrlInput").value = cfg.officialUpdateUrl || "";
+        document.getElementById("updateNotesInput").value = cfg.updateNotes || "";
         document.getElementById("adminWhatsappInput").value = cfg.whatsapp || "";
+        document.getElementById("adminTelegramInput").value = cfg.telegramUser || DEFAULT_TELEGRAM_USER;
         document.getElementById("shamCashAccountInput").value = cfg.shamCashAccount || "";
-        document.getElementById("shamCashEnabledSelect").value = cfg.shamCashEnabled ? "true" : "false";
+        document.getElementById("bankCardDetailsInput").value = cfg.bankCardDetails || "";
+        document.getElementById("paymentEnabledSelect").value = cfg.paymentEnabled ? "true" : "false";
+        document.getElementById("promoVideoUrlInput").value = cfg.promoVideoUrl || "";
+        document.getElementById("apkDownloadUrlInput").value = cfg.apkDownloadUrl || "";
         document.getElementById("supabaseUrlInput").value = cfg.supabaseUrl || "";
         document.getElementById("supabaseKeyInput").value = cfg.supabaseKey || "";
         document.getElementById("settingsSaveMsg").textContent = "";
@@ -2476,7 +3257,7 @@
         cfg.adminPass = DEFAULT_ADMIN_PASS;
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
-        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (2991).";
+        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة الكلمة الافتراضية (2991).";
       });
 
       document.getElementById("saveSettingsBtn").addEventListener("click", async function () {
@@ -2485,27 +3266,118 @@
         let passMsg = "";
         if (newPass) {
           if (newPass.length < 4) {
-            document.getElementById("settingsSaveMsg").textContent = "رمز التحكم يجب أن يكون 4 أحرف أو أكثر.";
+            document.getElementById("settingsSaveMsg").textContent = "كلمة المرور يجب أن تكون 4 أحرف أو أكثر.";
             return;
           }
           cfg.adminPass = newPass;
-          passMsg = " وتم تحديث رمز التحكم (احفظه جيداً على هذا الجهاز).";
+          passMsg = " وتم تحديث كلمة المرور.";
         }
+        cfg.gazaRecipients = [
+          {
+            recipientName: document.getElementById("gazaName1").value.trim(),
+            shamCash: document.getElementById("gazaSham1").value.trim(),
+            whatsapp: document.getElementById("gazaWa1").value.trim()
+          },
+          {
+            recipientName: document.getElementById("gazaName2").value.trim(),
+            shamCash: document.getElementById("gazaSham2").value.trim(),
+            whatsapp: document.getElementById("gazaWa2").value.trim()
+          },
+          {
+            recipientName: document.getElementById("gazaName3").value.trim(),
+            shamCash: document.getElementById("gazaSham3").value.trim(),
+            whatsapp: document.getElementById("gazaWa3").value.trim()
+          }
+        ];
+        cfg.updateAlertEnabled = document.getElementById("updateAlertEnabledSelect").value === "true";
+        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "11.0").trim().slice(0, 20);
+        cfg.officialUpdateUrl = sanitizeSafeUrl(document.getElementById("officialUpdateUrlInput").value, true);
+        cfg.updateNotes = document.getElementById("updateNotesInput").value.trim().slice(0, 240);
         cfg.whatsapp = document.getElementById("adminWhatsappInput").value.trim();
+        cfg.telegramUser = (document.getElementById("adminTelegramInput").value || DEFAULT_TELEGRAM_USER).trim().replace(/^@+/, "");
         cfg.shamCashAccount = document.getElementById("shamCashAccountInput").value.trim();
-        cfg.shamCashEnabled = document.getElementById("shamCashEnabledSelect").value === "true";
+        cfg.bankCardDetails = document.getElementById("bankCardDetailsInput").value.trim();
+        cfg.paymentEnabled = document.getElementById("paymentEnabledSelect").value === "true";
+        cfg.promoVideoUrl = document.getElementById("promoVideoUrlInput").value.trim();
+        cfg.apkDownloadUrl = sanitizeSafeUrl(document.getElementById("apkDownloadUrlInput").value, true);
         cfg.supabaseUrl = document.getElementById("supabaseUrlInput").value.trim();
         cfg.supabaseKey = document.getElementById("supabaseKeyInput").value.trim();
 
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
-        renderShamCashInfo();
+        renderGazaDonateModal();
+        renderOfficialUpdateUi();
+        renderPaymentInfo();
+        renderAboutGuideModal();
+        renderInstallGuideModal();
         updateCloudBadge();
         document.getElementById("settingsSaveMsg").textContent = "✅ تم حفظ الإعدادات والأمان بنجاح" + passMsg;
         await syncAdsFromCloud(true);
       });
 
+      document.getElementById("exportVaultBackupBtn").addEventListener("click", function () {
+        const backupObj = {
+          app: "souq-syria",
+          exportedAt: new Date().toISOString(),
+          settings: loadSettings(),
+          social: loadSocial(),
+          ads: loadLocalAds()
+        };
+        const serialized = JSON.stringify(backupObj, null, 2);
+        document.getElementById("vaultBackupText").value = serialized;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(serialized).catch(function () {});
+        }
+        showToast("تم تجهيز نسخة الخزنة ونسخها!");
+      });
+
+      document.getElementById("importVaultBackupBtn").addEventListener("click", function () {
+        const rawText = (document.getElementById("vaultBackupText").value || "").trim();
+        if (!rawText) {
+          showToast("الصق نص النسخة الاحتياطية أولاً");
+          return;
+        }
+        try {
+          const parsed = JSON.parse(rawText);
+          if (parsed.settings && typeof parsed.settings === "object") {
+            saveSettings(Object.assign({}, defaultSettings, parsed.settings));
+          }
+          if (parsed.social && typeof parsed.social === "object") {
+            saveSocial(Object.assign({}, defaultSocial, parsed.social));
+          }
+          if (Array.isArray(parsed.ads)) {
+            saveLocalAds(parsed.ads);
+          }
+          renderSocialStats();
+          renderGazaDonateModal();
+          renderOfficialUpdateUi();
+          renderPaymentInfo();
+          updateCloudBadge();
+          renderAds();
+          renderAdminLists();
+          showToast("تم استيراد نسخة الخزنة بنجاح!");
+        } catch (e) {
+          showToast("صيغة JSON غير صالحة");
+        }
+      });
+
       document.addEventListener("click", async function (e) {
+        if (!e.target.closest("#topDropdownMenu") && !e.target.closest("#hamburgerMenuBtn")) {
+          closeDropdownMenu();
+        }
+
+        const copyShamEl = e.target.closest("[data-copy-sham]");
+        if (copyShamEl) {
+          const shamVal = copyShamEl.getAttribute("data-copy-sham");
+          if (shamVal) {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(shamVal).catch(function () {});
+            }
+            showToast("تم نسخ رقم حساب شام كاش!");
+          }
+          return;
+        }
+
         if (e.target.closest("[data-close-modal]") || (e.target.classList && e.target.classList.contains("modal-backdrop"))) {
           closeAllModals();
           return;
@@ -2659,8 +3531,25 @@
         }
       }
 
+      setInterval(function () {
+        if (!document.hidden && hasSupabase()) {
+          syncAdsFromCloud(true);
+        }
+      }, 45000);
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && hasSupabase()) {
+          syncAdsFromCloud(true);
+        }
+      });
+
       applyOwnerNavVisibility();
-      renderShamCashInfo();
+      renderSocialStats();
+      renderGazaDonateModal();
+      renderOfficialUpdateUi();
+      renderPaymentInfo();
+      renderAboutGuideModal();
+      renderInstallGuideModal();
       updateCloudBadge();
       updateFavCounter();
       renderAds();
