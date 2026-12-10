@@ -1,146 +1,3 @@
-# الدليل المرجعي الشامل والنسخة الاحتياطية الكاملة — منصة سوق سوريا (الرزق الحلال)
-
-هذا الملف هو المرجع الكامل والنهائي لمنصة **سوق سوريا**. يجمع كل الروابط المباشرة، إعدادات الربط السحابي الصحيحة، كود إنشاء قاعدة البيانات (`SQL`)، إجراءات ما بعد النشر، خطة الاستعادة الكاملة عند فقدان أي شيء، والكود الكامل والمحدّث لملف `index.html`.
-
----
-
-## 1. الروابط المباشرة للدخول السريع (تمت مراجعتها وتحديثها بالكامل)
-
-* **رابط المنصة العام (للمستخدمين):**
-  https://ahmadalshlabi.neocities.org/
-* **تسجيل الدخول إلى Neocities:**
-  https://neocities.org/signin
-* **لوحة ملفات Neocities مباشرة:**
-  https://neocities.org/dashboard
-* **تسجيل الدخول إلى Supabase:**
-  https://supabase.com/dashboard/sign-in
-* **لوحة مشاريع Supabase مباشرة:**
-  https://supabase.com/dashboard/projects
-* **محرر الاستعلامات (SQL Editor) لمشروع سوق سوريا:**
-  https://supabase.com/dashboard/project/upmlsnxwbaqojpjpluor/sql/new
-* **محرر الجداول (Table Editor) لجدول الإعلانات:**
-  https://supabase.com/dashboard/project/upmlsnxwbaqojpjpluor/editor
-
----
-
-## 2. بيانات الربط السحابي المعتمدة والمصحّحة (Supabase)
-
-* **رابط المشروع (`supabaseUrl`):**
-  `https://upmlsnxwbaqojpjpluor.supabase.co`
-* **المفتاح العام الصحيح (`supabaseKey`):**
-  `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwbWxzbnh3YmFxb2pwanBsdW9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTUxOTEsImV4cCI6MjExMjE3MTE5MX0.ZDYtN6YWKK5ck7ZJMxyRrlnk9D1vb0tPfPXyXv3E7dI`
-* **اسم جدول الإعلانات:** `ads`
-* **مفاتيح التخزين المحلي في المتصفح (`localStorage`):**
-  * الإعلانات: `souq_syria_ads_v9`
-  * المفضلة: `souq_syria_favs_v9`
-  * الإعدادات: `souq_syria_settings_v9`
-
----
-
-## 3. بيانات الدخول السرية وإعداداتك الخاصة (املأ الخانات الفارغة واحفظ الملف بأمان)
-
-> هذه البيانات خاصة بحساباتك ولا تُخزّن داخل الكود، دوّنها هنا للرجوع إليها عند الحاجة:
-
-* **رابط موقعك المباشر على Neocities:** `https://ahmadalshlabi.neocities.org/`
-* **البريد الإلكتروني لحساب Neocities:** `______________________________`
-* **اسم المستخدم / الموقع في Neocities:** `ahmadalshlabi`
-* **كلمة مرور حساب Neocities:** `______________________________`
-* **البريد الإلكتروني لحساب Supabase:** `ahmadalshlbi1993@gmail.com`
-* **كلمة مرور حساب Supabase:** `______________________________`
-* **المفتاح السري في Supabase (`service_role` - للنسخ الاحتياطي فقط، لا تضعه أبداً في الكود):** `______________________________`
-* **رمز دخول لوحة الإدارة داخل المنصة:** `admin123` *(أو اكتب الرمز الجديد إذا قمت بتغييره من الإعدادات: `______________`)*
-* **رقم واتساب الإدارة المعتمد (بصيغة دولية):** `963959430161`
-* **رقم / معرف حساب شام كاش المعتمد:** `9fb2a8c5e856481821efdc61d0c1dc96`
-
----
-
-## 4. كود SQL الكامل لإعادة بناء جدول `ads` والصلاحيات وقواعد الأمان في Supabase عند الطوارئ
-
-إذا أنشأت مشروعاً جديداً في Supabase أو فقدت الجدول، افتح **SQL Editor** في Supabase والصق هذا الكود واضغط **Run**:
-
-```sql
-create table if not exists public.ads (
-  id text primary key,
-  title text not null,
-  category text,
-  offer_type text,
-  governorate text,
-  area text,
-  price numeric,
-  price_note text,
-  phone text,
-  image_url text,
-  video_url text,
-  map_url text,
-  description text,
-  status text default 'pending',
-  featured boolean default false,
-  views integer default 0,
-  comments jsonb default '[]'::jsonb,
-  created_at timestamptz default now()
-);
-
-grant usage on schema public to anon, authenticated;
-grant all on table public.ads to anon, authenticated;
-
-alter table public.ads enable row level security;
-
-drop policy if exists "Allow public read ads" on public.ads;
-drop policy if exists "Allow public read approved ads" on public.ads;
-drop policy if exists "Allow public insert ads" on public.ads;
-drop policy if exists "Allow public update ads" on public.ads;
-drop policy if exists "Allow public delete ads" on public.ads;
-
-create policy "Allow public read approved ads"
-on public.ads for select
-using (true);
-
-create policy "Allow public insert ads"
-on public.ads for insert
-with check (true);
-
-create policy "Allow public update ads"
-on public.ads for update
-using (true);
-
-create policy "Allow public delete ads"
-on public.ads for delete
-using (true);
-```
-
----
-
-## 5. قائمة التحقق بعد النشر (Post-Launch Checklist)
-
-بعد لصق الكود المحدّث في Neocities، تأكد من تنفيذ هذه الخطوات مرة واحدة:
-1. **اختبار المزامنة السحابية:** افتح `https://ahmadalshlabi.neocities.org/` في نافذة تصفح متخفي وتأكد من اختفاء رسالة `HTTP 401`، ثم أضف إعلاناً تجريبياً وتأكد من وصول السجل إلى جدول `ads` في Supabase.
-2. **تغيير رمز الإدارة الافتراضي:** افتح تبويب **الإدارة** في الموقع ← أدخل `admin123` ← اذهب إلى **الإعدادات والأمان** ← غيّر رمز الدخول واحفظه في القسم (3) أعلاه.
-3. **التحقق من رقم واتساب الإدارة:** رقم واتساب الإدارة مضبوط افتراضياً في الكود على `963959430161`، ويمكنك تعديله في أي وقت من صفحة الإعدادات داخل لوحة الإدارة.
-4. **النسخ الاحتياطي الدوري:** مرة كل أسبوعين، ادخل إلى Supabase ← **Table Editor** ← جدول `ads` ← اضغط **Export to CSV** لحفظ نسخة من كل الإعلانات على جهازك.
-
----
-
-## 6. خطة الاستعادة الكاملة في حال فقدان الملفات أو الحساب
-
-* **الحالة الأولى: فقدان الكود أو تلف ملف `index.html` على Neocities**
-  1. ادخل إلى: https://neocities.org/dashboard
-  2. افتح `index.html` واضغط **Edit** (أو أنشئ ملفاً جديداً باسم `index.html` إذا حُذف).
-  3. انسخ الكود الكامل والمحدّث من القسم (7) أدناه والصقه ثم اضغط **Save**.
-  4. ستعود جميع الإعلانات تلقائياً من Supabase بمجرد فتح الموقع.
-
-* **الحالة الثانية: إنشاء استضافة أو قاعدة بيانات جديدة كلياً**
-  1. أنشئ مشروعاً جديداً في Supabase وشغّل كود `SQL` من القسم (4).
-  2. انسخ `Project URL` و`anon public key` الجديدين، وضعهما مكان القديمين في قسم `defaultSettings` داخل الكود.
-  3. ارفع `index.html` إلى Neocities أو أي استضافة مواقع ثابتة أخرى.
-
-* **الحالة الثالثة: نسيان رمز دخول لوحة الإدارة داخل الموقع**
-  * رمز الإدارة يُحفظ في متصفحك المحلي (`localStorage`). إذا نسيته، افتح الموقع من متصفح آخر أو امسح بيانات الموقع في المتصفح وسيعود الرمز تلقائياً إلى `admin123`.
-
----
-
-## 7. الكود الكامل والمحدّث لملف `index.html` (انسخ من `<!DOCTYPE html>` حتى `</html>`)
-
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -1109,7 +966,6 @@ using (true);
           </div>
         </div>
 
-        <!-- خانتان للسعر: دولار USD وليرة سورية SYP بالعلم الأخضر الجديد -->
         <div class="two-cols">
           <div class="field-group">
             <label class="field-label" for="adPrice">💵 السعر بالدولار الأمريكي (USD)</label>
@@ -1261,7 +1117,7 @@ using (true);
             <label class="field-label" for="adminPassNewInput">🔐 تغيير رمز دخول لوحة التحكم (4 أحرف أو أكثر)</label>
             <input type="password" class="input" id="adminPassNewInput" placeholder="اكتب الرمز الجديد واحفظه في مكان آمن" />
           </div>
-          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (admin123)</button>
+          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الرمز الافتراضي (2991)</button>
 
           <div class="field-group">
             <label class="field-label" for="adminWhatsappInput">رقم واتساب الإدارة (مع رمز الدولة مثل 9639...)</label>
@@ -1387,7 +1243,7 @@ using (true);
       };
 
       const defaultSettings = {
-        adminPass: "admin123",
+        adminPass: "2991",
         whatsapp: "963959430161",
         shamCashAccount: "",
         shamCashEnabled: false,
@@ -1521,7 +1377,7 @@ using (true);
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
           const merged = Object.assign({}, defaultSettings, saved);
-          if (!merged.adminPass) merged.adminPass = "admin123";
+          if (!merged.adminPass) merged.adminPass = "2991";
           if (!merged.supabaseUrl) merged.supabaseUrl = defaultSettings.supabaseUrl;
           if (!merged.supabaseKey) merged.supabaseKey = defaultSettings.supabaseKey;
           return merged;
@@ -2363,7 +2219,7 @@ using (true);
           document.getElementById("adminLoginMsg").textContent = "تم الإغلاق المؤقت. حاول بعد " + secLeft + " ثانية.";
           return;
         }
-        const currentPass = loadSettings().adminPass || "admin123";
+        const currentPass = loadSettings().adminPass || "2991";
         const entered = document.getElementById("adminPassInput").value;
         if (entered === currentPass) {
           failedLoginAttempts = 0;
@@ -2417,10 +2273,10 @@ using (true);
 
       document.getElementById("resetAdminPassBtn").addEventListener("click", function () {
         const cfg = loadSettings();
-        cfg.adminPass = "2911";
+        cfg.adminPass = "2991";
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
-        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (admin123).";
+        document.getElementById("settingsSaveMsg").textContent = "✅ تم استعادة رمز الدخول الافتراضي (2991).";
       });
 
       document.getElementById("saveSettingsBtn").addEventListener("click", async function () {
@@ -2594,4 +2450,3 @@ using (true);
   </script>
 </body>
 </html>
-```
