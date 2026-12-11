@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="theme-color" content="#0288d1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1643,6 +1646,33 @@
 
   <script>
     (function () {
+      const APP_BUILD_ID = "souq-syria-v11.1-neocities-20261211";
+      const CANONICAL_APP_URL = "https://ahmadalshlabi.neocities.org/";
+
+      // تنظيف أي كاش قديم أو Service Worker عالق من نسخ سابقة لضمان ظهور التحديث فوراً
+      (function clearLegacyCachesOnce() {
+        try {
+          if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              regs.forEach(function (reg) {
+                reg.unregister().catch(function () {});
+              });
+            }).catch(function () {});
+          }
+          if ("caches" in window) {
+            caches.keys().then(function (keys) {
+              keys.forEach(function (k) {
+                caches.delete(k).catch(function () {});
+              });
+            }).catch(function () {});
+          }
+          const prevBuild = localStorage.getItem("souq_syria_active_build");
+          if (prevBuild !== APP_BUILD_ID) {
+            localStorage.setItem("souq_syria_active_build", APP_BUILD_ID);
+          }
+        } catch (e) {}
+      })();
+
       const SYRIA_NEW_FLAG_SVG =
         '<svg width="19" height="13" viewBox="0 0 18 12" aria-label="علم سوريا" style="border-radius:2px;flex-shrink:0;">' +
         '<rect width="18" height="4" y="0" fill="#007A3D"/>' +
@@ -1742,10 +1772,12 @@
           const appleLink = document.getElementById("appleTouchIcon");
           if (appleLink) appleLink.href = iconDataUrl;
 
+          const startUrl = window.location.href.split("#")[0].split("?")[0] || CANONICAL_APP_URL;
           const manifestObj = {
+            id: CANONICAL_APP_URL,
             name: "سوق سوريا",
             short_name: "سوق سوريا",
-            start_url: window.location.href.split("#")[0].split("?")[0],
+            start_url: startUrl,
             display: "standalone",
             background_color: "#e1f5fe",
             theme_color: "#1565c0",
@@ -1798,8 +1830,8 @@
           { recipientName: "", shamCash: "", whatsapp: "" }
         ],
         updateAlertEnabled: false,
-        updateVersion: "11.0",
-        officialUpdateUrl: "",
+        updateVersion: "11.1",
+        officialUpdateUrl: CANONICAL_APP_URL,
         updateNotes: "",
         promoVideoUrl: "",
         apkDownloadUrl: "",
@@ -2088,7 +2120,7 @@
           banner.style.display = "none";
           return;
         }
-        const ver = cfg.updateVersion || "11.0";
+        const ver = cfg.updateVersion || "11.1";
         const notes = cfg.updateNotes || "تحديث رسمي معتمد من إدارة سوق سوريا.";
         const safeUpdateUrl = sanitizeSafeUrl(cfg.officialUpdateUrl, true);
         banner.style.display = "flex";
@@ -2773,7 +2805,8 @@
         });
         if (!ad) return;
         const priceSummary = formatPriceSummaryText(ad);
-        const pageUrl = window.location.href.split("#")[0].split("?")[0] + "#ad-" + encodeURIComponent(ad.id);
+        const baseShareUrl = window.location.href.split("#")[0].split("?")[0] || CANONICAL_APP_URL;
+        const pageUrl = baseShareUrl + "#ad-" + encodeURIComponent(ad.id);
         const shareText =
           "شاهد هذا العرض على منصة سوق سوريا: " +
           ad.title +
@@ -2879,7 +2912,7 @@
 
       document.getElementById("refreshWebShortcutBtn").addEventListener("click", function () {
         showToast("جاري تحديث النسخة من الخادم...");
-        const cleanUrl = window.location.href.split("#")[0].split("?")[0] + "?v=" + Date.now();
+        const cleanUrl = (window.location.href.split("#")[0].split("?")[0] || CANONICAL_APP_URL) + "?v=" + Date.now();
         window.location.replace(cleanUrl);
       });
 
@@ -3122,7 +3155,7 @@
       });
 
       document.getElementById("sharePlatformBtn").addEventListener("click", function () {
-        const baseUrl = window.location.href.split("#")[0].split("?")[0];
+        const baseUrl = window.location.href.split("#")[0].split("?")[0] || CANONICAL_APP_URL;
         const text =
           "تعرّف على منصة «سوق سوريا» للبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم:";
         openShareDialog("📤 مشاركة تطبيق سوق سوريا", text, baseUrl);
@@ -3310,8 +3343,8 @@
         document.getElementById("gazaSham3").value = (gaza[2] && gaza[2].shamCash) || "";
         document.getElementById("gazaWa3").value = (gaza[2] && gaza[2].whatsapp) || "";
         document.getElementById("updateAlertEnabledSelect").value = cfg.updateAlertEnabled ? "true" : "false";
-        document.getElementById("updateVersionInput").value = cfg.updateVersion || "11.0";
-        document.getElementById("officialUpdateUrlInput").value = cfg.officialUpdateUrl || "";
+        document.getElementById("updateVersionInput").value = cfg.updateVersion || "11.1";
+        document.getElementById("officialUpdateUrlInput").value = cfg.officialUpdateUrl || CANONICAL_APP_URL;
         document.getElementById("updateNotesInput").value = cfg.updateNotes || "";
         document.getElementById("adminWhatsappInput").value = cfg.whatsapp || "";
         document.getElementById("adminTelegramInput").value = cfg.telegramUser || DEFAULT_TELEGRAM_USER;
@@ -3365,7 +3398,7 @@
         ];
 
         cfg.updateAlertEnabled = document.getElementById("updateAlertEnabledSelect").value === "true";
-        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "11.0").trim().slice(0, 20);
+        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "11.1").trim().slice(0, 20);
         cfg.officialUpdateUrl = sanitizeSafeUrl(document.getElementById("officialUpdateUrlInput").value, true);
         cfg.updateNotes = document.getElementById("updateNotesInput").value.trim().slice(0, 240);
         cfg.whatsapp = document.getElementById("adminWhatsappInput").value.trim();
@@ -3393,6 +3426,8 @@
       document.getElementById("exportVaultBackupBtn").addEventListener("click", function () {
         const backupObj = {
           app: "souq-syria",
+          url: CANONICAL_APP_URL,
+          build: APP_BUILD_ID,
           exportedAt: new Date().toISOString(),
           settings: loadSettings(),
           social: loadSocial(),
