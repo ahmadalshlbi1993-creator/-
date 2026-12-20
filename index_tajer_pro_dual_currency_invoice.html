@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تاجر برو — فاتورة جديدة بعملتين مرنتين</title>
+<style>
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --card: #1e293b;
+  --border: rgba(148, 163, 184, 0.18);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #10b981;
+  --primary-soft: rgba(16, 185, 129, 0.14);
+  --wa: #25d366;
+  --accent: #38bdf8;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 48px; }
+.container { max-width: 980px; margin: 0 auto; padding: 12px 14px; }
+header { position: sticky; top: 0; z-index: 50; background: rgba(11, 17, 32, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.header-top { max-width: 980px; margin: 0 auto; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #047857); display: grid; place-items: center; font-weight: 900; font-size: 16px; color: #fff; flex-shrink: 0; }
+.brand h1 { font-size: 16px; font-weight: 800; line-height: 1.15; }
+.brand small { font-size: 11px; color: var(--muted); display: block; }
+.pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: #bae6fd; display: inline-flex; align-items: center; gap: 5px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-title { font-size: 15px; font-weight: 800; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.currency-pair-bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.swap-btn { height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14); color: #bae6fd; font-weight: 800; font-size: 16px; cursor: pointer; }
+.mode-toggle { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 10px 0; font-size: 13px; }
+.mode-toggle input[type="checkbox"] { width: auto; accent-color: var(--primary); }
+.row { margin-bottom: 10px; }
+label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+input, select { width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 14px; outline: none; }
+input:focus, select:focus { border-color: var(--primary); }
+.total-box { background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 12px; margin: 10px 0; }
+.total-main { font-size: 24px; font-weight: 900; color: #6ee7b7; }
+.total-alt { font-size: 15px; font-weight: 700; color: #38bdf8; margin-top: 4px; }
+.hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn { border: none; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff; background: var(--primary); }
+.btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; z-index: 99; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="logo">ت ب</div>
+      <div>
+        <h1>تاجر برو — فاتورة جديدة</h1>
+        <small>عرض العملتين معاً بحرية كاملة دون فرض التسجيل بعملتين</small>
+      </div>
+    </div>
+    <span class="pill" id="ratePill">1 USD = 15,000 ل.س</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">🧾 شاشة فاتورة جديدة</div>
+      <span class="pill" id="activePairBadge">الظاهر: USD + SYP</span>
+    </div>
+
+    <div class="currency-pair-bar" aria-label="اختيار العملتين الظاهرتين في الفاتورة">
+      <div>
+        <label for="invCurrencyA">العملة الأولى (الرئيسية)</label>
+        <select id="invCurrencyA" onchange="onPairChange()">
+          <option value="USD" selected>USD ($) — دولار أمريكي</option>
+          <option value="SYP">SYP (ل.س) — ليرة سورية</option>
+          <option value="EUR">EUR (€) — يورو</option>
+          <option value="TRY">TRY (₺) — ليرة تركية</option>
+        </select>
+      </div>
+      <button type="button" class="swap-btn" title="تبديل العملتين" onclick="swapInvoiceCurrencies()">⇄</button>
+      <div>
+        <label for="invCurrencyB">العملة الثانية (المقابلة)</label>
+        <select id="invCurrencyB" onchange="onPairChange()">
+          <option value="SYP" selected>SYP (ل.س) — ليرة سورية</option>
+          <option value="USD">USD ($) — دولار أمريكي</option>
+          <option value="EUR">EUR (€) — يورو</option>
+          <option value="TRY">TRY (₺) — ليرة تركية</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="row">
+        <label for="invCustomer">اسم العميل</label>
+        <input id="invCustomer" type="text" placeholder="عميل نقدي">
+      </div>
+      <div class="row">
+        <label for="invItem">اسم الصنف أو الباركود</label>
+        <input id="invItem" type="text" placeholder="مبيعات عامة">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="row">
+        <label for="invQty">الكمية</label>
+        <input id="invQty" type="number" min="0" step="1" value="1" oninput="calcInvoice()">
+      </div>
+      <div class="row">
+        <label for="invRecordCurrency">عملة تسجيل هذه الفاتورة</label>
+        <select id="invRecordCurrency" onchange="calcInvoice()">
+          <option value="A">بالعملة الأولى فقط</option>
+          <option value="B">بالعملة الثانية فقط</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="row">
+        <label for="invUnitPrice" id="invUnitPriceLabel">سعر الوحدة (USD)</label>
+        <input id="invUnitPrice" type="number" min="0" step="any" value="0" oninput="calcInvoice()">
+      </div>
+      <div class="row">
+        <label for="invDiscount" id="invDiscountLabel">الخصم (USD)</label>
+        <input id="invDiscount" type="number" min="0" step="any" value="0" oninput="calcInvoice()">
+      </div>
+    </div>
+
+    <label class="mode-toggle" for="invIncludeSecondaryTotal">
+      <input id="invIncludeSecondaryTotal" type="checkbox" onchange="calcInvoice()">
+      <span>عرض وحساب المعادل بالعملة الثانية اختيارياً (غير مفروض)</span>
+    </label>
+
+    <div class="total-box">
+      <div class="hint">إجمالي الفاتورة</div>
+      <div class="total-main" id="invTotalMain">$0.00</div>
+      <div class="total-alt" id="invTotalAlt" style="display:none;"></div>
+      <div class="hint" id="invModeHint">يتم تسجيل الإجمالي بالعملة المختارة فقط دون فرض عملة ثانية.</div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" onclick="saveInvoice()">💾 حفظ الفاتورة</button>
+      <button type="button" class="btn btn-ghost" onclick="resetForm()">↺ مسح الحقول</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div class="card-title">📋 سجل الفواتير المحفوظة</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>العميل</th>
+            <th>الصنف</th>
+            <th>الكمية</th>
+            <th>الإجمالي المسجّل</th>
+            <th>العملة الثانية (اختياري)</th>
+            <th>سعر الصرف</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceTableBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد فواتير مسجلة بعد</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const STORAGE_KEY = "tajer_pro_dual_currency_invoice_v1";
+const SYMBOLS = { USD: "$", SYP: "ل.س", EUR: "€", TRY: "₺" };
+const RATES = { USD: 1, SYP: 15000, EUR: 0.92, TRY: 35 };
+
+let invoices = [];
+try { invoices = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) {}
+
+function toUsd(amount, cur) { return Number(amount || 0) / (RATES[cur] || 1); }
+function fromUsd(usd, cur) { return Number(usd || 0) * (RATES[cur] || 1); }
+function fmt(amount, cur) {
+  if (cur === "SYP") return Math.round(amount).toLocaleString("en-US") + " ل.س";
+  return (SYMBOLS[cur] || cur) + Number(amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window.__t);
+  window.__t = setTimeout(() => { el.style.display = "none"; }, 2400);
+}
+function getSelectedCurrencies() {
+  const curA = document.getElementById("invCurrencyA").value;
+  const curB = document.getElementById("invCurrencyB").value;
+  const recSlot = document.getElementById("invRecordCurrency").value;
+  const mainCur = recSlot === "B" ? curB : curA;
+  const altCur = recSlot === "B" ? curA : curB;
+  return { curA, curB, mainCur, altCur };
+}
+function onPairChange() {
+  const { curA, curB } = getSelectedCurrencies();
+  document.getElementById("activePairBadge").textContent = "الظاهر: " + curA + " + " + curB;
+  calcInvoice();
+}
+function swapInvoiceCurrencies() {
+  const elA = document.getElementById("invCurrencyA");
+  const elB = document.getElementById("invCurrencyB");
+  const tmp = elA.value;
+  elA.value = elB.value;
+  elB.value = tmp;
+  onPairChange();
+}
+function calcInvoice() {
+  const { mainCur, altCur } = getSelectedCurrencies();
+  const showAlt = document.getElementById("invIncludeSecondaryTotal").checked && mainCur !== altCur;
+  document.getElementById("invUnitPriceLabel").textContent = "سعر الوحدة (" + mainCur + ")";
+  document.getElementById("invDiscountLabel").textContent = "الخصم (" + mainCur + ")";
+
+  const qty = Math.max(0, Number(document.getElementById("invQty").value) || 0);
+  const price = Math.max(0, Number(document.getElementById("invUnitPrice").value) || 0);
+  const disc = Math.max(0, Number(document.getElementById("invDiscount").value) || 0);
+  const totalMain = Math.max(0, qty * price - disc);
+  const totalUsd = toUsd(totalMain, mainCur);
+  const totalAlt = fromUsd(totalUsd, altCur);
+
+  document.getElementById("invTotalMain").textContent = fmt(totalMain, mainCur);
+  const altEl = document.getElementById("invTotalAlt");
+  if (showAlt) {
+    altEl.style.display = "block";
+    altEl.textContent = "المعادل الاختياري: " + fmt(totalAlt, altCur);
+    document.getElementById("invModeHint").textContent = "تم تفعيل عرض المعادل بالعملة الثانية بشكل اختياري.";
+  } else {
+    altEl.style.display = "none";
+    altEl.textContent = "";
+    document.getElementById("invModeHint").textContent = "يتم تسجيل الإجمالي بالعملة المختارة فقط دون فرض عملة ثانية.";
+  }
+  return { qty, mainCur, altCur, totalMain, totalAlt, showAlt };
+}
+function saveInvoice() {
+  const calc = calcInvoice();
+  const inv = {
+    id: Date.now(),
+    customer: document.getElementById("invCustomer").value.trim() || "عميل نقدي",
+    item: document.getElementById("invItem").value.trim() || "مبيعات عامة",
+    qty: calc.qty,
+    currency: calc.mainCur,
+    totalMain: calc.totalMain,
+    altCurrency: calc.showAlt ? calc.altCur : null,
+    totalAlt: calc.showAlt ? calc.totalAlt : null,
+    rateSyp: RATES.SYP
+  };
+  invoices.unshift(inv);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(invoices));
+  renderTable();
+  toast("تم حفظ الفاتورة بعملة " + inv.currency + (inv.altCurrency ? " مع المعادل الاختياري" : " فقط"));
+}
+function resetForm() {
+  document.getElementById("invCustomer").value = "";
+  document.getElementById("invItem").value = "";
+  document.getElementById("invQty").value = 1;
+  document.getElementById("invUnitPrice").value = 0;
+  document.getElementById("invDiscount").value = 0;
+  document.getElementById("invIncludeSecondaryTotal").checked = false;
+  calcInvoice();
+}
+function renderTable() {
+  const tbody = document.getElementById("invoiceTableBody");
+  if (!invoices.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد فواتير مسجلة بعد</td></tr>';
+    return;
+  }
+  tbody.innerHTML = invoices.map(inv =>
+    "<tr>" +
+      "<td>" + inv.customer + "</td>" +
+      "<td>" + inv.item + "</td>" +
+      "<td>" + inv.qty + "</td>" +
+      "<td><strong>" + fmt(inv.totalMain, inv.currency) + "</strong></td>" +
+      "<td>" + (inv.altCurrency ? fmt(inv.totalAlt, inv.altCurrency) : "—") + "</td>" +
+      "<td>1 USD = " + Number(inv.rateSyp).toLocaleString("en-US") + " ل.س</td>" +
+    "</tr>"
+  ).join("");
+}
+onPairChange();
+renderTable();
+</script>
+</body>
+</html>
