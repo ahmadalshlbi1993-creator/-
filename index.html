@@ -392,10 +392,20 @@
       <div class="fx-bar">
         <div class="fx-bar-inner">
           <div class="fx-calc">
-            <strong>💲 سوق الدولار المحلي:</strong>
-            <input id="calcUsd" type="number" step="0.01" placeholder="USD $" oninput="calcFromUsd()" />
+            <strong>💱 تحويل العملات:</strong>
+            <select id="calcCurr1" onchange="onDualCurrChange()" style="width:auto;padding:3px 6px;border-radius:8px;border:none;font-size:11.5px;font-weight:800;color:#0f172a;background:#fff;">
+              <option value="USD">USD ($)</option><option value="SYP">SYP (ل.س)</option><option value="EUR">EUR (€)</option>
+              <option value="TRY">TRY (₺)</option><option value="SAR">SAR</option><option value="JOD">JOD</option>
+              <option value="KWD">KWD</option><option value="EGP">EGP</option>
+            </select>
+            <input id="calcUsd" type="number" step="0.01" placeholder="المبلغ" oninput="calcFromUsd()" style="width:82px;" />
             <span>=</span>
-            <input id="calcSyp" type="number" step="100" placeholder="ل.س" oninput="calcFromSyp()" style="width:110px;" />
+            <select id="calcCurr2" onchange="onDualCurrChange()" style="width:auto;padding:3px 6px;border-radius:8px;border:none;font-size:11.5px;font-weight:800;color:#0f172a;background:#fff;">
+              <option value="SYP" selected>SYP (ل.س)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option>
+              <option value="TRY">TRY (₺)</option><option value="SAR">SAR</option><option value="JOD">JOD</option>
+              <option value="KWD">KWD</option><option value="EGP">EGP</option>
+            </select>
+            <input id="calcSyp" type="number" step="1" placeholder="المقابل" oninput="calcFromSyp()" style="width:105px;" />
             <span id="fxRateText" class="fx-pill">1$ = 15,000 ل.س</span>
             <span class="fx-pill local" onclick="syncLocalMarketRates()" title="جلب سعر السوق المحلي (سعر بيع المحلات)">🔄 سعر المحلات</span>
           </div>
@@ -506,6 +516,21 @@
         </div>
       </section>
 
+      
+        <div class="card" style="border:1.5px solid rgba(2,132,199,0.35);">
+          <div class="card-head">
+            <div class="card-title">🤖 المساعد الذكي لإدارة العمليات (AI)</div>
+            <button class="btn btn-sm" onclick="runSmartAI()">تحليل فوري</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <input id="aiQuestion" placeholder="اسأل عن المخزون، الديون، المهام أو الأداء..." onkeydown="if(event.key==='Enter')askSmartAI()" />
+            <button class="btn btn-success btn-sm" onclick="askSmartAI()">سؤال</button>
+          </div>
+          <div id="aiAnswerBox" style="font-size:13px;color:var(--text);background:var(--bg);padding:10px 12px;border-radius:10px;border:1px solid var(--border);">
+            اضغط «تحليل فوري» للحصول على ملخص يومي وتنبيهات المخزون والديون والمهام.
+          </div>
+        </div>
+
       <!-- 2. البيع السريع POS -->
       <section id="sec-pos" class="section">
         <div class="big-total-banner" onclick="openCurrencyPicker()" style="cursor:pointer;" title="اضغط لتغيير عملة الفاتورة">
@@ -531,7 +556,7 @@
           <div class="grid-3">
             <div class="field"><label>الباركود / الشفرة</label><input id="posBarcode" placeholder="امسح أو اكتب..." onchange="lookupBarcode('pos')" /></div>
             <div class="field"><label>اسم الصنف</label><input id="posName" placeholder="اسم الصنف" /></div>
-            <div class="field"><label>الوحدة</label><select id="posUnit"><option value="piece">قطعة / عدد</option><option value="weight">وزن (كغ)</option></select></div>
+            <div class="field"><label>الوحدة</label><select id="posUnit"><option value="piece">قطعة / عدد</option><option value="box">علبة / كرتونة</option><option value="weight">وزن (كغ)</option></select></div>
             <div class="field"><label>الكمية أو الوزن</label><input id="posQty" type="number" step="0.01" value="1" /></div>
             <div class="field"><label>السعر (USD)</label><input id="posPrice" type="number" step="0.01" placeholder="0.00" /></div>
             <div class="field" style="justify-content:flex-end;"><button class="btn btn-success" onclick="addToCart()">+ إضافة للفاتورة</button></div>
@@ -606,6 +631,36 @@
           </div>
         </div>
       </section>
+
+      
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div class="card-title">🔄 نقل بضاعة بين الفروع / تسجيل تالف أو مرتجع</div></div>
+            <div class="grid-2">
+              <div class="field"><label>الصنف</label><input id="trfItem" placeholder="اسم الصنف أو الباركود" /></div>
+              <div class="field"><label>نوع العملية</label>
+                <select id="trfType">
+                  <option value="transfer">نقل إلى فرع آخر</option>
+                  <option value="damaged">تالف</option>
+                  <option value="lost">مفقود</option>
+                  <option value="return">مرتجع</option>
+                </select>
+              </div>
+              <div class="field"><label>الكمية</label><input id="trfQty" type="number" step="0.01" value="1" /></div>
+              <div class="field"><label>الفرع الهدف / السبب</label><input id="trfNote" placeholder="الفرع أو السبب" /></div>
+            </div>
+            <div class="btn-row"><button class="btn btn-warn btn-sm" onclick="saveStockMovement()">تسجيل الحركة</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">🏷️ توليد ملصق باركود / QR داخلي</div></div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <input id="lblCode" placeholder="رمز الصنف أو اسمه" />
+              <button class="btn btn-sm" onclick="makeInternalBarcode()">توليد</button>
+              <button class="btn btn-ghost btn-sm" onclick="window.print()">طباعة</button>
+            </div>
+            <div style="text-align:center;"><canvas id="internalBarcodeCanvas" style="margin:0 auto;display:none;background:#fff;padding:6px;border-radius:8px;border:1px solid var(--border);"></canvas></div>
+          </div>
+        </div>
 
       <!-- 4. المهام اليومية والحضور والانصراف (ميزة جديدة من Smart Work Pro) -->
       <section id="sec-tasks" class="section">
@@ -720,6 +775,12 @@
               <button class="btn btn-warn" onclick="toggleAppMode()">🔌 فصل/وصل سحابي: تجريبي / رسمي</button>
               <button class="btn" onclick="openSettings()">⚙️ الإعدادات والعملات</button>
             </div>
+          </div>
+
+          
+          <div class="card">
+            <div class="card-head"><div class="card-title">🧾 سجل التدقيق (Audit Log — من أنشأ/عدّل/اعتمد)</div></div>
+            <div class="table-wrap"><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody id="auditBody"></tbody></table></div>
           </div>
 
           <!-- إدارة الفروع والمستودعات -->
@@ -995,8 +1056,7 @@
     const manual = Number(prompt("تعذر الجلب التلقائي من المتصفح (حماية CORS).\nأدخل سعر بيع الدولار في المحلات الآن (ل.س):", state.rates.SYP));
     if (manual > 100) { state.rates.SYP = Math.round(manual); saveState(); renderAll(); toast("تم تحديث سعر بيع المحلات يدوياً"); }
   }
-  function calcFromUsd() { const u = Number($("calcUsd").value) || 0; $("calcSyp").value = u ? Math.round(u * state.rates.SYP) : ""; }
-  function calcFromSyp() { const s = Number($("calcSyp").value) || 0; $("calcUsd").value = s ? (s / state.rates.SYP).toFixed(2) : ""; }
+  
 
   /* ================= التنقل والملف الشخصي ================= */
   function switchTab(t) {
@@ -1227,7 +1287,7 @@
     $("sbTitle").textContent = state.storeName;
     $("sbRole").textContent = (ROLE_NAMES[state.role] || "عامل") + (state.userName ? ": " + state.userName : "");
     $("sbBranchCount").textContent = state.branches.length;
-    $("fxRateText").textContent = `1$ = ${Number(state.rates.SYP).toLocaleString()} ل.س`;
+    if ($("calcCurr1")) $("calcCurr1").value = state.curr1 || "USD"; if ($("calcCurr2")) $("calcCurr2").value = state.curr2 || "SYP"; updateFxPill(); if ($("auditBody")) $("auditBody").innerHTML = (state.auditLogs||[]).slice(0,20).map(a=>`<tr><td>${a.time}</td><td>${a.user}</td><td>${a.action}</td><td>${a.details}</td></tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted)">لا توجد سجلات تدقيق بعد</td></tr>`;
     $("payCurrLabel").textContent = `${state.payCurrency} — ${CURR_NAMES[state.payCurrency]||""}`;
     renderAvatar($("headerAvatar")); renderAvatar($("waHeadAvatar"));
 
@@ -1287,6 +1347,104 @@
     $("workersBody").innerHTML = state.workers.map((w, i) => `<tr><td>${w.name}</td><td>${ROLE_NAMES[w.role]||w.role}</td><td><button class="btn btn-danger btn-sm" onclick="state.workers.splice(${i},1);saveState();renderAll()">حذف</button></td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا يوجد عمال</td></tr>`;
     $("alertsBody").innerHTML = state.alerts.slice(0, 15).map(a => `<tr><td>${a.time}</td><td>${a.worker}</td><td><span class="badge badge-danger">${a.msg}</span></td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد تنبيهات</td></tr>`;
     $("suggestionsBody").innerHTML = state.suggestions.slice(0, 15).map(s => `<tr><td>${s.date}</td><td>${s.sender}</td><td>${s.text}</td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد ملاحظات</td></tr>`;
+  }
+
+  
+  /* ================= إضافات التحديث الشامل (العملتين + AI + التدقيق + النقل + الباركود) ================= */
+  if (!state.auditLogs) state.auditLogs = [];
+  if (!state.curr1) state.curr1 = "USD";
+  if (!state.curr2) state.curr2 = "SYP";
+
+  function addAudit(action, details) {
+    if (!state.auditLogs) state.auditLogs = [];
+    state.auditLogs.unshift({ time: todayIso() + " " + nowTime(), user: state.userName || state.role, action, details });
+    if (state.auditLogs.length > 100) state.auditLogs.length = 100;
+  }
+
+  function onDualCurrChange() {
+    state.curr1 = $("calcCurr1")?.value || "USD";
+    state.curr2 = $("calcCurr2")?.value || "SYP";
+    saveState(false);
+    calcFromUsd();
+    updateFxPill();
+  }
+  function updateFxPill() {
+    const c1 = state.curr1 || "USD", c2 = state.curr2 || "SYP";
+    const r1 = Number(state.rates[c1] || 1), r2 = Number(state.rates[c2] || 1);
+    const ratio = r2 / r1;
+    $("fxRateText").textContent = `1 ${c1} = ${ratio >= 100 ? Math.round(ratio).toLocaleString("en-US") : ratio.toFixed(2)} ${c2}`;
+  }
+  function calcFromUsd() {
+    const c1 = state.curr1 || "USD", c2 = state.curr2 || "SYP";
+    const v1 = Number($("calcUsd").value) || 0;
+    const usd = v1 / Number(state.rates[c1] || 1);
+    const v2 = usd * Number(state.rates[c2] || 1);
+    $("calcSyp").value = v1 ? (c2 === "SYP" ? Math.round(v2) : round2(v2)) : "";
+  }
+  function calcFromSyp() {
+    const c1 = state.curr1 || "USD", c2 = state.curr2 || "SYP";
+    const v2 = Number($("calcSyp").value) || 0;
+    const usd = v2 / Number(state.rates[c2] || 1);
+    const v1 = usd * Number(state.rates[c1] || 1);
+    $("calcUsd").value = v2 ? (c1 === "SYP" ? Math.round(v1) : round2(v1)) : "";
+  }
+
+  function runSmartAI() {
+    const low = state.products.filter(p => Number(p.qty) <= 3);
+    const ts = state.sales.filter(s => s.date === todayIso());
+    const salesSum = ts.reduce((s, x) => s + x.total, 0);
+    const debtsSum = state.sales.reduce((s, x) => s + (x.remain||0), 0) + state.purchases.reduce((s, x) => s + (x.remain||0), 0);
+    const openTasks = state.tasks.filter(t => !t.done).length;
+    const lines = [
+      `• مبيعات اليوم: ${usdCell(salesSum)} (${sypCell(salesSum)})`,
+      `• الديون المتبقية: ${usdCell(debtsSum)} (${sypCell(debtsSum)})`,
+      `• مهام قيد التنفيذ: ${openTasks}`,
+      low.length ? `• تنبيه نقص مخزون (${low.length} أصناف): ${low.slice(0,4).map(p=>p.name).join("، ")}` : "• المخزون بحالة جيدة ولا يوجد نقص حرج."
+    ];
+    $("aiAnswerBox").innerHTML = lines.join("<br>");
+    addAudit("تحليل ذكي", "تشغيل ملخص العمليات اليومي");
+  }
+  function askSmartAI() {
+    const q = ($("aiQuestion").value || "").toLowerCase();
+    if (!q) return runSmartAI();
+    if (q.includes("مخزون") || q.includes("نقص")) {
+      const low = state.products.filter(p => Number(p.qty) <= 5);
+      $("aiAnswerBox").innerHTML = low.length ? "أصناف قربت على النفاد: " + low.map(p => `${p.name} (${p.qty})`).join("، ") : "لا يوجد نقص في المخزون حالياً.";
+    } else if (q.includes("دين") || q.includes("ديون")) {
+      const d = state.sales.reduce((s,x)=>s+(x.remain||0),0) + state.purchases.reduce((s,x)=>s+(x.remain||0),0);
+      $("aiAnswerBox").innerHTML = `إجمالي الديون: <strong>${usdCell(d)}</strong> (${sypCell(d)})`;
+    } else if (q.includes("مهم") || q.includes("مهام")) {
+      const open = state.tasks.filter(t => !t.done);
+      $("aiAnswerBox").innerHTML = open.length ? "المهام غير المنجزة: " + open.map(t=>t.title).join("، ") : "جميع المهام منجزة!";
+    } else {
+      runSmartAI();
+    }
+  }
+
+  function saveStockMovement() {
+    const q = $("trfItem").value.trim(), type = $("trfType").value, qty = Number($("trfQty").value) || 0, note = $("trfNote").value.trim();
+    if (!q || qty <= 0) return toast("أدخل الصنف والكمية");
+    const prod = state.products.find(p => p.name === q || p.barcode === q);
+    if (prod) {
+      if (type === "transfer") prod.branch = note || prod.branch;
+      else prod.qty = Math.max(0, round2(prod.qty - qty));
+    }
+    const label = { transfer: "نقل بين الفروع", damaged: "تالف", lost: "مفقود", return: "مرتجع" }[type];
+    logScan(label, `${q} (${note||"-"})`, qty, type === "transfer" ? "ناجح" : "مراجعة");
+    addAudit(label, `${q} × ${qty} — ${note}`);
+    $("trfItem").value = $("trfNote").value = "";
+    saveState(); renderAll(); toast("تم تسجيل الحركة: " + label);
+  }
+
+  function makeInternalBarcode() {
+    const txt = $("lblCode").value.trim(); if (!txt) return toast("أدخل رمز الصنف");
+    const cvs = $("internalBarcodeCanvas");
+    if (window.QRCode) {
+      cvs.style.display = "block";
+      QRCode.toCanvas(cvs, txt, { width: 150 });
+      addAudit("توليد باركود", txt);
+      saveState();
+    }
   }
 
   window.addEventListener("online", () => $("netPill").textContent = "● متصل");
