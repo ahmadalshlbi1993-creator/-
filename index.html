@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>تاجر برو — Tajer Pro</title>
+  <meta name="apple-mobile-web-app-title" content="تاجر برو" />
+  <title>تاجر برو — النسخة العالمية الموحدة (Tajer Pro)</title>
+
+  <!-- أيقونة عالمية احترافية (SVG مضمنة تعمل بدون إنترنت كـ Favicon واختصار للهاتف والحاسوب) -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='url(%23gold)' stroke-width='4'/%3E%3Cpath d='M28 42h72v12H70v42H58V54H28z' fill='url(%23gold)'/%3E%3Ccircle cx='92' cy='86' r='16' fill='%2310b981' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M85 86l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='url(%23gold)' stroke-width='4'/%3E%3Cpath d='M28 42h72v12H70v42H58V54H28z' fill='url(%23gold)'/%3E%3Ccircle cx='92' cy='86' r='16' fill='%2310b981' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M85 86l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- مكتبات Excel والباركود وQR -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -56,11 +61,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #fef08a; font-weight: 900; font-size: 16px;
-      display: grid; place-items: center; border: 2px solid #eab308; flex-shrink: 0;
+    .logo-svg {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2,132,199,0.28);
     }
     .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.2; }
     .brand small { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
@@ -85,10 +88,11 @@
     }
     .pill.ok { color: #059669; border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); }
     .pill.warn { color: #b45309; border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.1); }
+    .pill.gold { color: #854d0e; border-color: rgba(234,179,8,.5); background: rgba(234,179,8,.15); }
 
     .free-banner { max-width: 1120px; margin: 10px auto 0; padding: 0 14px; }
     .free-banner-inner {
-      background: linear-gradient(90deg, rgba(2,132,199,.1), rgba(234,179,8,.12));
+      background: linear-gradient(90deg, rgba(2,132,199,.1), rgba(234,179,8,.14));
       border: 1px solid rgba(2,132,199,.25); border-radius: 12px;
       padding: 8px 12px; font-size: 12px; font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -178,7 +182,7 @@
     .modal-bg.open { display: flex; }
     .modal {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 16px;
+      width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 16px;
       box-shadow: 0 20px 50px rgba(0,0,0,.3);
     }
     .scan-box {
@@ -270,6 +274,10 @@
       display: grid; place-items: center; flex-shrink: 0;
     }
 
+    .pay-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      background: var(--bg); margin-bottom: 10px;
+    }
     .toast {
       position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 99;
       background: #0f172a; color: #fef08a; padding: 9px 16px; border-radius: 999px;
@@ -292,7 +300,24 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div class="logo">TP</div>
+      <!-- أيقونة عالمية متجهة مدمجة -->
+      <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="Tajer Pro">
+        <defs>
+          <linearGradient id="tpG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="tpGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="100%" stop-color="#eab308"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#tpG)"/>
+        <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="url(#tpGold)" stroke-width="4"/>
+        <path d="M28 42h72v12H70v42H58V54H28z" fill="url(#tpGold)"/>
+        <circle cx="92" cy="86" r="16" fill="#10b981" stroke="#0f172a" stroke-width="4"/>
+        <path d="M85 86l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div>
         <h1 id="uiTitle">تاجر برو — Tajer Pro</h1>
         <small id="uiRoleLabel">الوضع: عامل</small>
@@ -320,21 +345,24 @@
         <option value="KWD">KWD (د.ك)</option>
         <option value="EGP">EGP (ج.م)</option>
       </select>
+      <span id="trialPill" class="pill gold">⏳ تجربة مجانية</span>
       <span id="netPill" class="pill ok">● متصل</span>
       <span id="syncPill" class="pill warn">☁️ محلي</span>
+      <button class="icon-btn" onclick="openPayModal()" title="الاشتراك والدفع (شام كاش / خارج سوريا)">💳</button>
+      <button class="icon-btn" onclick="openSuggestModal()" title="صندوق الاقتراحات">💡</button>
       <button class="icon-btn" onclick="openHelp()" title="التعليمات ودليل الاستخدام">📘</button>
-      <button class="icon-btn" onclick="openChat()" title="المحادثة الفورية">
+      <button class="icon-btn" onclick="openChat()" title="المحادثة الفورية (واتساب)">
         💬<span id="chatDot" class="dot"></span>
       </button>
       <button class="icon-btn" onclick="toggleTheme()" title="الوضع الداكن / الفاتح">🌓</button>
-      <button class="icon-btn" onclick="openSettings()" title="الإعدادات والعملات">⚙️</button>
+      <button class="icon-btn" onclick="openSettings()" title="الإعدادات والدمج والعملات">⚙️</button>
     </div>
   </div>
 </header>
 
 <div class="free-banner">
   <div class="free-banner-inner">
-    <span>📢 <strong>النشر المجاني متاح حالياً</strong> — صلاحيات وصول محددة لكل دور (<span id="permSummary">العامل: بيع وشراء ومحادثة فقط</span>)</span>
+    <span>🌍 <strong>تاجر برو — النسخة العالمية الموحدة</strong> • صلاحيات: <span id="permSummary">العامل: بيع وشراء ومحادثة فقط</span></span>
     <span id="fxBadge" class="pill">1 USD = 15,000 SYP</span>
   </div>
 </div>
@@ -644,6 +672,16 @@
           </table>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">💡 الاقتراحات الواردة من المستخدمين</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>المرسل</th><th>الاقتراح</th></tr></thead>
+            <tbody id="suggestionsBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -688,6 +726,50 @@
   </div>
 </div>
 
+<!-- نافذة الدفع والاشتراك (شام كاش وخارج سوريا) -->
+<div id="payModal" class="modal-bg">
+  <div class="modal">
+    <div class="card-head">
+      <div class="card-title">💳 تفعيل النسخة الكاملة — تاجر برو</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('payModal')">✕</button>
+    </div>
+    <p id="trialStatusText" style="font-size:13px;font-weight:700;margin-bottom:10px;"></p>
+    <div class="pay-card">
+      <strong>🇸🇾 داخل سوريا — شام كاش (Sham Cash)</strong>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">يمكنك تفعيل الاشتراك الشهري أو السنوي مباشرة عبر تحويل شام كاش وإرسال صورة الإيصال أو رقم العملية عبر زر الدردشة أو واتساب.</p>
+    </div>
+    <div class="pay-card">
+      <strong>🌍 خارج سوريا — وسائل الدفع الدولية</strong>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">تحويل دولي، بطاقة بنكية، أو USDT — مع تفعيل فوري لحساب المتجر وربط جميع العمال سحابياً.</p>
+    </div>
+    <div class="field" style="margin-top:8px;">
+      <label>كود التفعيل (إن كان لديك كود مدفوع)</label>
+      <input id="licenseCodeInput" placeholder="TP-PRO-XXXX" />
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-success" onclick="activateLicense()">✅ تفعيل النسخة المدفوعة</button>
+      <button class="btn btn-ghost" onclick="closeModal('payModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة صندوق الاقتراحات -->
+<div id="suggestModal" class="modal-bg">
+  <div class="modal">
+    <div class="card-head">
+      <div class="card-title">💡 صندوق الاقتراحات والتطوير</div>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('suggestModal')">✕</button>
+    </div>
+    <div class="field">
+      <label>اكتب اقتراحك أو الميزة التي تريد إضافتها في تاجر برو</label>
+      <textarea id="suggestInput" rows="4" placeholder="مثال: إضافة طباعة حرارية مصغرة، أو عملة إضافية..."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="sendSuggestion()">📨 إرسال الاقتراح</button>
+    </div>
+  </div>
+</div>
+
 <!-- نافذة التعليمات ودليل الاستخدام -->
 <div id="helpModal" class="modal-bg">
   <div class="modal">
@@ -696,20 +778,20 @@
       <button class="btn btn-ghost btn-sm" onclick="closeModal('helpModal')">✕</button>
     </div>
     <div style="font-size:13px; line-height:1.85;">
-      <p><strong>1. البيع والباركود:</strong> امسح الباركود بالكاميرا في تبويب «البيع»، يبحث التطبيق بالمخزون ثم عبر الإنترنت، ويمكنك كتابة اسم الصنف والكمية أو الوزن يدوياً.</p>
-      <p><strong>2. العملات وأسعار الصرف:</strong> بدّل عملة العرض فوراً من القائمة العلوية (USD, SYP, EUR, TRY, SAR, JOD, KWD, EGP)، ومن زر الإعدادات (⚙️) يمكنك تعديل سعر أي عملة أو تثبيته يدوياً أو جلبه من السوق.</p>
-      <p><strong>3. الجرد التلقائي والتقارير:</strong> يتم تحديث المبيعات والأرباح الصافية والديون فوراً. اختر الفترة (يومي/أسبوعي/شهري) ونطاق التقرير (كامل أو زبون واحد بالدين أو المخزون فقط) ثم صدّر Excel أو PDF.</p>
-      <p><strong>4. ربط العمال والرقابة:</strong> من لوحة المالك (PIN الافتراضي: 1234) ولّد شيفرا QR للعامل (اسمه مقفول لا يستطيع تغييره)، ويمكنك ترقيته لشريك/مالك في أي وقت.</p>
-      <p><strong>5. المحادثة والعمل بدون نت:</strong> تواصل مع فريق المتجر عبر أيقونة 💬 (بتصميم واتساب). جميع البيانات تُحفظ محلياً وتعمل بدون إنترنت، وتُزامَن تلقائياً عند إضافة بيانات Firebase.</p>
+      <p><strong>1. دمج النسخة القديمة تلقائياً:</strong> يقرأ التطبيق تلقائياً أي بيانات قديمة مخزنة على متصفحك ويدمجها مع النسخة الجديدة بدون حذف أي سجل، ويمكنك أيضاً استيراد ملف نسخة احتياطية JSON من الإعدادات (⚙️).</p>
+      <p><strong>2. البيع والباركود:</strong> امسح الباركود بالكاميرا في تبويب «البيع»، يبحث التطبيق بالمخزون ثم عبر الإنترنت، ويمكنك كتابة اسم الصنف والكمية أو الوزن يدوياً.</p>
+      <p><strong>3. العملات وأسعار الصرف:</strong> بدّل عملة العرض فوراً من القائمة العلوية (USD, SYP, EUR, TRY, SAR, JOD, KWD, EGP)، ومن الإعدادات (⚙️) يمكنك تعديل سعر أي عملة أو تثبيته يدوياً أو جلبه من السوق.</p>
+      <p><strong>4. الجرد التلقائي والتقارير:</strong> اختر الفترة (يومي/أسبوعي/شهري) ونطاق التقرير ثم صدّر Excel أو PDF.</p>
+      <p><strong>5. المحادثة بتصميم واتساب:</strong> تواصل مع فريق المتجر عبر أيقونة 💬. جميع البيانات تُحفظ محلياً وتعمل بدون إنترنت وتُزامَن تلقائياً مع Firebase.</p>
     </div>
   </div>
 </div>
 
-<!-- نافذة الإعدادات وإدارة جميع العملات -->
+<!-- نافذة الإعدادات وإدارة جميع العملات والدمج -->
 <div id="settingsModal" class="modal-bg">
   <div class="modal">
     <div class="card-head">
-      <div class="card-title">⚙️ الإعدادات وأسعار العملات والربط</div>
+      <div class="card-title">⚙️ الإعدادات والدمج وأسعار العملات</div>
       <button class="btn btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
     </div>
     <div class="grid-2">
@@ -733,7 +815,9 @@
     <div class="btn-row">
       <button class="btn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
       <button class="btn btn-warn" onclick="syncMarketRate()">🔄 جلب أسعار السوق</button>
-      <button class="btn btn-ghost" onclick="downloadJsonBackup()">📥 نسخة JSON</button>
+      <button class="btn btn-ghost" onclick="downloadJsonBackup()">📥 حفظ نسخة JSON</button>
+      <button class="btn btn-ghost" onclick="$('importJsonFile').click()">📤 دمج/استيراد JSON قديم</button>
+      <input id="importJsonFile" type="file" accept=".json" class="hidden" onchange="importAndMergeJson(event)" />
       <button class="btn btn-ghost" onclick="openWorkerActivate()">📷 ربط جهاز عامل (QR)</button>
     </div>
   </div>
@@ -755,9 +839,26 @@
 </div>
 
 <script>
-  /* ================= 1. إعداد Firebase =================
-     ضع بيانات مشروعك الجديد من Firebase Console هنا للربط السحابي الفوري.
-     التطبيق يعمل محلياً 100% بدون نت حتى قبل لصق البيانات. */
+  /* ================= 1. Manifest ديناميكي لاختصار عالمي ================= */
+  (function setupDynamicManifest() {
+    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='url(%23gold)' stroke-width='4'/%3E%3Cpath d='M28 42h72v12H70v42H58V54H28z' fill='url(%23gold)'/%3E%3Ccircle cx='92' cy='86' r='16' fill='%2310b981' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M85 86l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+    const manifest = {
+      name: "تاجر برو — Tajer Pro",
+      short_name: "تاجر برو",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0f172a",
+      theme_color: "#0284c7",
+      icons: [{ src: iconSvg, sizes: "192x192 512x512", type: "image/svg+xml" }]
+    };
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+    document.head.appendChild(link);
+  })();
+
+  /* ================= 2. إعداد Firebase =================
+     ضع بيانات مشروعك الجديد من Firebase Console هنا للربط السحابي الفوري. */
   const firebaseConfig = {
     apiKey: "",
     authDomain: "",
@@ -776,8 +877,9 @@
     fbDb.enablePersistence().catch(() => {});
   }
 
-  /* ================= 2. الحالة المحلية (Offline-First) ================= */
-  const STORE_KEY = "tajer_pro_fb_v2";
+  /* ================= 3. الحالة الموحدة ودمج النسخ القديمة تلقائياً ================= */
+  const STORE_KEY = "tajer_pro_global_v3";
+  const LEGACY_KEYS = ["tajer_pro_fb_v2", "tajer_pro_v2", "tajer_pro_v1", "tajer_pro"];
   const SYMBOLS = { USD: "$", SYP: "ل.س", EUR: "€", TRY: "₺", SAR: "ر.س", JOD: "د.أ", KWD: "د.ك", EGP: "ج.م" };
   const defaultState = {
     storeId: "store_" + Math.random().toString(36).slice(2, 10),
@@ -792,17 +894,58 @@
     rates: { USD: 1, SYP: 15000, EUR: 0.92, TRY: 34.5, SAR: 3.75, JOD: 0.71, KWD: 0.31, EGP: 49.0 },
     maxDiscount: 15,
     theme: "light",
+    trialStartDate: new Date().toLocaleDateString("en-CA"),
+    isPaid: false,
     products: [],
     sales: [],
     expenses: [],
     personal: [],
     workers: [],
     alerts: [],
-    chats: []
+    chats: [],
+    suggestions: []
   };
 
-  let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || defaultState;
-  if (!state.rates) state.rates = { ...defaultState.rates };
+  function mergeObjects(base, incoming) {
+    if (!incoming || typeof incoming !== "object") return base;
+    const out = { ...base };
+    if (incoming.storeName) out.storeName = incoming.storeName;
+    if (incoming.ownerPin) out.ownerPin = incoming.ownerPin;
+    if (incoming.lang) out.lang = incoming.lang;
+    if (incoming.currency) out.currency = incoming.currency;
+    if (incoming.rates) out.rates = { ...base.rates, ...incoming.rates };
+    if (incoming.isPaid) out.isPaid = true;
+
+    const dedupe = (arrA, arrB, keyFn) => {
+      const map = new Map();
+      [...(arrA || []), ...(arrB || [])].forEach(item => {
+        if (!item) return;
+        const k = keyFn(item);
+        if (!map.has(k)) map.set(k, item);
+      });
+      return Array.from(map.values());
+    };
+    out.products = dedupe(base.products, incoming.products, p => p.barcode || p.name);
+    out.sales = dedupe(base.sales, incoming.sales, s => s.id || (s.date + s.customer + s.total));
+    out.expenses = dedupe(base.expenses, incoming.expenses, e => e.date + e.title + e.amount);
+    out.personal = dedupe(base.personal, incoming.personal, p => p.date + p.type + p.amount + (p.note || ""));
+    out.workers = dedupe(base.workers, incoming.workers, w => w.id || w.name);
+    out.alerts = dedupe(base.alerts, incoming.alerts, a => a.time + a.msg);
+    out.chats = dedupe(base.chats, incoming.chats, c => c.id || (c.date + c.time + c.sender + c.text));
+    out.suggestions = dedupe(base.suggestions, incoming.suggestions, s => s.date + s.text);
+    return out;
+  }
+
+  let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || { ...defaultState };
+  LEGACY_KEYS.forEach(k => {
+    const raw = localStorage.getItem(k);
+    if (raw) {
+      try { state = mergeObjects(state, JSON.parse(raw)); } catch {}
+    }
+  });
+  if (!state.trialStartDate) state.trialStartDate = new Date().toLocaleDateString("en-CA");
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+
   let cart = [];
   let scanners = {};
 
@@ -834,7 +977,8 @@
         personal: state.personal,
         workers: state.workers,
         alerts: state.alerts,
-        chats: state.chats
+        chats: state.chats,
+        suggestions: state.suggestions
       }, { merge: true }).then(() => {
         $("syncPill").textContent = "☁️ متزامن";
         $("syncPill").className = "pill ok";
@@ -852,7 +996,7 @@
     renderAll();
   }
 
-  /* ================= 3. التنقل، اللغة، والعملات ================= */
+  /* ================= 4. التنقل، اللغة، العملات، الاشتراك، والاقتراحات ================= */
   function switchTab(tab) {
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -861,6 +1005,34 @@
   }
   function closeModal(id) { $(id).classList.remove("open"); }
   function openHelp() { $("helpModal").classList.add("open"); }
+  function openSuggestModal() { $("suggestModal").classList.add("open"); }
+  function openPayModal() {
+    const daysUsed = Math.floor((new Date() - new Date(state.trialStartDate)) / 86400000);
+    const left = Math.max(0, 30 - daysUsed);
+    $("trialStatusText").textContent = state.isPaid
+      ? "✅ النسخة المدفوعة مفعّلة بالكامل."
+      : `⏳ متبقي ${left} يوم من التجربة المجانية (تاريخ البدء: ${state.trialStartDate}).`;
+    $("payModal").classList.add("open");
+  }
+  function activateLicense() {
+    const code = $("licenseCodeInput").value.trim().toUpperCase();
+    if (!code.startsWith("TP-PRO-")) return toast("أدخل كود تفعيل صحيح يبدأ بـ TP-PRO-");
+    state.isPaid = true;
+    saveState(); closeModal("payModal"); renderAll();
+    toast("تم تفعيل النسخة الكاملة بنجاح");
+  }
+  function sendSuggestion() {
+    const txt = $("suggestInput").value.trim();
+    if (!txt) return toast("اكتب اقتراحك أولاً");
+    state.suggestions.unshift({
+      date: todayIso(),
+      sender: state.role === "owner" ? "المالك" : state.workerName,
+      text: txt
+    });
+    $("suggestInput").value = "";
+    saveState(); closeModal("suggestModal"); renderAll();
+    toast("شكراً لك — تم إرسال اقتراحك وحفظه");
+  }
   function toggleTheme() {
     state.theme = state.theme === "dark" ? "light" : "dark";
     document.body.classList.toggle("dark", state.theme === "dark");
@@ -921,11 +1093,25 @@
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "tajer_pro_backup_" + todayIso() + ".json";
+    a.download = "TajerPro_Global_Backup_" + todayIso() + ".json";
     a.click();
   }
+  function importAndMergeJson(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const incoming = JSON.parse(e.target.result);
+        state = mergeObjects(state, incoming);
+        saveState(); renderAll();
+        toast("تم دمج جميع بيانات النسخة القديمة بنجاح");
+      } catch { toast("ملف JSON غير صالح"); }
+    };
+    reader.readAsText(file);
+  }
 
-  /* ================= 4. الباركود وجلب الاسم تلقائياً ================= */
+  /* ================= 5. الباركود وجلب الاسم تلقائياً ================= */
   async function toggleScanner(mode) {
     const box = $(mode === "pos" ? "scanPos" : "scanPur");
     if (box.classList.contains("open")) return stopScanner(mode);
@@ -972,7 +1158,7 @@
     toast("الصنف غير معروف — اكتب اسمه يدوياً وسيتم حفظه");
   }
 
-  /* ================= 5. البيع والمخزون ================= */
+  /* ================= 6. البيع والمخزون ================= */
   function saveStockItem() {
     const barcode = $("stkBarcode").value.trim();
     const name = $("stkName").value.trim();
@@ -1047,7 +1233,7 @@
     saveState(); renderAll(); toast("تم حفظ الفاتورة وتحديث الجرد تلقائياً");
   }
 
-  /* ================= 6. الديون والنفقات والحساب الخاص ================= */
+  /* ================= 7. الديون والنفقات والحساب الخاص ================= */
   function payDebt(id) {
     const s = state.sales.find(x => x.id === id);
     if (!s) return;
@@ -1077,7 +1263,7 @@
     saveState(); renderAll(); toast("تم التوثيق بالحساب الخاص");
   }
 
-  /* ================= 7. المالك والعمال وQR ================= */
+  /* ================= 8. المالك والعمال وQR ================= */
   function toggleLoginMethod() {
     const isPhone = $("loginMethod").value === "phone";
     $("loginIdLabel").textContent = isPhone ? "رقم الهاتف" : "البريد الإلكتروني";
@@ -1149,7 +1335,7 @@
     saveState(); renderAll(); toast(w.role === "owner" ? "تمت الترقية إلى شريك/مالك" : "تم الإرجاع إلى عامل");
   }
 
-  /* ================= 8. الدردشة الفورية بتصميم واتساب ================= */
+  /* ================= 9. الدردشة الفورية بتصميم واتساب ================= */
   function openChat() { $("chatDot").classList.remove("show"); $("chatModal").classList.add("open"); renderChat(); }
   function quickChat(text) { $("chatInput").value = text; sendChat(); }
   function sendChat() {
@@ -1192,7 +1378,7 @@
     $("chatList").scrollTop = $("chatList").scrollHeight;
   }
 
-  /* ================= 9. الجرد التلقائي والتقارير ================= */
+  /* ================= 10. الجرد التلقائي والتقارير ================= */
   function filterByPeriod(list, period) {
     if (period === "all") return list;
     const now = new Date();
@@ -1282,7 +1468,7 @@
     window.open("https://wa.me/?text=" + msg, "_blank");
   }
 
-  /* ================= 10. التحديث الشامل للواجهة ================= */
+  /* ================= 11. التحديث الشامل للواجهة ================= */
   function renderStock() {
     const q = ($("stkSearch")?.value || "").toLowerCase();
     $("stockBody").innerHTML = state.products
@@ -1305,6 +1491,10 @@
     $("permSummary").textContent = isOwner ? "المالك: صلاحية كاملة" : "العامل: بيع وشراء ومحادثة فقط";
     const c = state.currency || "USD";
     $("fxBadge").textContent = c === "USD" ? `1 USD = ${Number(state.rates.SYP).toLocaleString()} SYP ${state.pinRate ? "📌" : "🔄"}` : `1 USD = ${state.rates[c]} ${c} ${state.pinRate ? "📌" : "🔄"}`;
+
+    const daysUsed = Math.floor((new Date() - new Date(state.trialStartDate)) / 86400000);
+    const left = Math.max(0, 30 - daysUsed);
+    $("trialPill").textContent = state.isPaid ? "👑 نسخة كاملة" : `⏳ تجربة: ${left} يوم`;
 
     $("ownerLockedCard").classList.toggle("hidden", isOwner);
     $("ownerPanel").classList.toggle("hidden", !isOwner);
@@ -1347,6 +1537,8 @@
     </tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted)">لا يوجد عمال مربوطون</td></tr>`;
 
     $("alertsBody").innerHTML = state.alerts.slice(0, 20).map(a => `<tr><td>${a.time}</td><td>${a.worker}</td><td><span class="badge badge-danger">${a.msg}</span></td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد تنبيهات</td></tr>`;
+
+    $("suggestionsBody").innerHTML = state.suggestions.slice(0, 20).map(s => `<tr><td>${s.date}</td><td>${s.sender}</td><td>${s.text}</td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد اقتراحات بعد</td></tr>`;
   }
 
   window.addEventListener("online", () => { $("netPill").textContent = "● متصل"; $("netPill").className = "pill ok"; });
