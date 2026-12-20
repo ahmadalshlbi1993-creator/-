@@ -186,16 +186,89 @@
       padding: 10px; margin: 8px 0; text-align: center;
     }
     .scan-box.open { display: block; }
-    .chat-list {
-      max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-      padding: 8px; background: var(--bg); border-radius: 12px; margin-bottom: 10px;
+
+    /* تصميم المحادثة المطابق لواتساب */
+    #chatModal .modal {
+      padding: 0; overflow: hidden; display: flex; flex-direction: column;
+      height: 82vh; max-height: 680px; border-radius: 16px;
     }
-    .chat-msg {
-      padding: 8px 11px; border-radius: 12px; max-width: 85%; font-size: 13px;
-      background: var(--card); border: 1px solid var(--border); align-self: flex-start;
+    .wa-header {
+      background: #075e54; color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .chat-msg.me { background: var(--primary); color: #fff; border-color: var(--primary); align-self: flex-end; }
-    .chat-msg small { display: block; font-size: 10px; opacity: .75; margin-bottom: 2px; }
+    .wa-header-info { display: flex; align-items: center; gap: 10px; }
+    .wa-avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: #128c7e;
+      display: grid; place-items: center; font-size: 16px; font-weight: 800; color: #fff;
+    }
+    .wa-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+    .wa-sub { font-size: 11px; opacity: .85; }
+    .wa-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 4px 8px; }
+
+    .wa-bg {
+      flex: 1; overflow-y: auto; padding: 12px 10px;
+      display: flex; flex-direction: column; gap: 6px;
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(11,20,26,0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    body.dark .wa-bg {
+      background-color: #0b141a;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
+    }
+    .wa-date-pill {
+      align-self: center; background: rgba(255,255,255,0.85); color: #54656f;
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 8px;
+      margin: 4px 0; box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }
+    body.dark .wa-date-pill { background: #182229; color: #8696a0; }
+
+    .wa-bubble {
+      max-width: 82%; padding: 6px 10px 4px; border-radius: 10px;
+      font-size: 13.5px; line-height: 1.45; position: relative;
+      word-wrap: break-word; box-shadow: 0 1px 1.5px rgba(11,20,26,0.13);
+      align-self: flex-start; background: #ffffff; color: #111b21;
+      border-top-right-radius: 2px;
+    }
+    body.dark .wa-bubble { background: #202c33; color: #e9edef; }
+    .wa-bubble.me {
+      align-self: flex-end; background: #d9fdd3; color: #111b21;
+      border-top-right-radius: 10px; border-top-left-radius: 2px;
+    }
+    body.dark .wa-bubble.me { background: #005c4b; color: #e9edef; }
+    .wa-sender { font-size: 11px; font-weight: 800; color: #0284c7; margin-bottom: 2px; }
+    .wa-bubble.me .wa-sender { display: none; }
+    .wa-meta {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      font-size: 10px; color: #667781; margin-top: 2px;
+    }
+    body.dark .wa-meta { color: #8696a0; }
+    .wa-ticks { color: #53bdeb; font-weight: 900; letter-spacing: -2px; font-size: 11px; }
+
+    .wa-quick {
+      display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px;
+      background: var(--surface); border-top: 1px solid var(--border);
+    }
+    .wa-chip {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .wa-footer {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      background: #f0f2f5; border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    body.dark .wa-footer { background: #202c33; }
+    .wa-input {
+      flex: 1; background: #fff; color: #111b21; border: none; border-radius: 999px;
+      padding: 10px 14px; font-size: 13.5px; outline: none;
+    }
+    body.dark .wa-input { background: #2a3942; color: #e9edef; }
+    .wa-send {
+      width: 42px; height: 42px; border-radius: 50%; border: none;
+      background: #00a884; color: #fff; font-size: 18px; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
 
     .toast {
       position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 99;
@@ -585,17 +658,32 @@
   <button class="nav-btn" data-tab="owner" onclick="switchTab('owner')"><span class="ico">🛡️</span><span>المالك</span></button>
 </nav>
 
-<!-- نافذة الدردشة الفورية -->
+<!-- نافذة الدردشة بتصميم واتساب -->
 <div id="chatModal" class="modal-bg">
   <div class="modal">
-    <div class="card-head">
-      <div class="card-title">💬 محادثة فريق المتجر</div>
-      <button class="btn btn-ghost btn-sm" onclick="closeModal('chatModal')">✕</button>
+    <div class="wa-header">
+      <div class="wa-header-info">
+        <div class="wa-avatar">TP</div>
+        <div>
+          <div class="wa-title">مجموعة المتجر — تاجر برو</div>
+          <div class="wa-sub" id="waOnlineSub">متصل الآن • المالك والعمال</div>
+        </div>
+      </div>
+      <button class="wa-close" onclick="closeModal('chatModal')" title="إغلاق">✕</button>
     </div>
-    <div id="chatList" class="chat-list"></div>
-    <div style="display:flex;gap:6px;">
-      <input id="chatInput" placeholder="اكتب رسالة للمالك أو العمال..." onkeydown="if(event.key==='Enter')sendChat()" />
-      <button class="btn" onclick="sendChat()">إرسال</button>
+
+    <div id="chatList" class="wa-bg"></div>
+
+    <div class="wa-quick">
+      <button class="wa-chip" onclick="quickChat('📦 نقصت بضاعة بالمخزون')">📦 نقص بضاعة</button>
+      <button class="wa-chip" onclick="quickChat('💵 الزبون بده يثبّت دين')">💵 تثبيت دين</button>
+      <button class="wa-chip" onclick="quickChat('✅ تم إغلاق الصندوق')">✅ إغلاق الصندوق</button>
+      <button class="wa-chip" onclick="quickChat('⚠️ راجع الفاتورة الأخيرة')">⚠️ مراجعة فاتورة</button>
+    </div>
+
+    <div class="wa-footer">
+      <input id="chatInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="wa-send" onclick="sendChat()" title="إرسال">➤</button>
     </div>
   </div>
 </div>
@@ -612,7 +700,7 @@
       <p><strong>2. العملات وأسعار الصرف:</strong> بدّل عملة العرض فوراً من القائمة العلوية (USD, SYP, EUR, TRY, SAR, JOD, KWD, EGP)، ومن زر الإعدادات (⚙️) يمكنك تعديل سعر أي عملة أو تثبيته يدوياً أو جلبه من السوق.</p>
       <p><strong>3. الجرد التلقائي والتقارير:</strong> يتم تحديث المبيعات والأرباح الصافية والديون فوراً. اختر الفترة (يومي/أسبوعي/شهري) ونطاق التقرير (كامل أو زبون واحد بالدين أو المخزون فقط) ثم صدّر Excel أو PDF.</p>
       <p><strong>4. ربط العمال والرقابة:</strong> من لوحة المالك (PIN الافتراضي: 1234) ولّد شيفرا QR للعامل (اسمه مقفول لا يستطيع تغييره)، ويمكنك ترقيته لشريك/مالك في أي وقت.</p>
-      <p><strong>5. المحادثة والعمل بدون نت:</strong> تواصل مع فريق المتجر عبر أيقونة 💬. جميع البيانات تُحفظ محلياً وتعمل بدون إنترنت، وتُزامَن تلقائياً عند إضافة بيانات Firebase.</p>
+      <p><strong>5. المحادثة والعمل بدون نت:</strong> تواصل مع فريق المتجر عبر أيقونة 💬 (بتصميم واتساب). جميع البيانات تُحفظ محلياً وتعمل بدون إنترنت، وتُزامَن تلقائياً عند إضافة بيانات Firebase.</p>
     </div>
   </div>
 </div>
@@ -1061,22 +1149,46 @@
     saveState(); renderAll(); toast(w.role === "owner" ? "تمت الترقية إلى شريك/مالك" : "تم الإرجاع إلى عامل");
   }
 
-  /* ================= 8. الدردشة الفورية ================= */
+  /* ================= 8. الدردشة الفورية بتصميم واتساب ================= */
   function openChat() { $("chatDot").classList.remove("show"); $("chatModal").classList.add("open"); renderChat(); }
+  function quickChat(text) { $("chatInput").value = text; sendChat(); }
   function sendChat() {
-    const txt = $("chatInput").value.trim(); if (!txt) return;
+    const txt = $("chatInput").value.trim();
+    if (!txt) return;
     state.chats.push({
+      id: Date.now(),
       sender: state.role === "owner" ? "المالك" : state.workerName,
-      text: txt, time: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" })
+      text: txt,
+      date: todayIso(),
+      time: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" }),
+      read: true
     });
     $("chatInput").value = "";
-    saveState(); renderChat();
+    saveState();
+    renderChat();
   }
   function renderChat() {
     const me = state.role === "owner" ? "المالك" : state.workerName;
-    $("chatList").innerHTML = state.chats.map(m =>
-      `<div class="chat-msg ${m.sender === me ? "me" : ""}"><small>${m.sender} • ${m.time}</small>${m.text}</div>`
-    ).join("") || `<div style="text-align:center;color:var(--muted);font-size:12px;">لا توجد رسائل بعد</div>`;
+    let lastDate = "";
+    let html = "";
+    state.chats.forEach(m => {
+      const d = m.date || todayIso();
+      if (d !== lastDate) {
+        html += `<div class="wa-date-pill">${d === todayIso() ? "اليوم" : d}</div>`;
+        lastDate = d;
+      }
+      const isMe = m.sender === me;
+      html += `
+        <div class="wa-bubble ${isMe ? "me" : ""}">
+          ${!isMe ? `<div class="wa-sender">${m.sender}</div>` : ""}
+          <div>${m.text}</div>
+          <div class="wa-meta">
+            <span>${m.time || ""}</span>
+            ${isMe ? `<span class="wa-ticks">✓✓</span>` : ""}
+          </div>
+        </div>`;
+    });
+    $("chatList").innerHTML = html || `<div class="wa-date-pill">لا توجد رسائل بعد — ابدأ المحادثة</div>`;
     $("chatList").scrollTop = $("chatList").scrollHeight;
   }
 
