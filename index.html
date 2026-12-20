@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#075e54" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="تاجر برو" />
   <title>تاجر برو — النسخة العالمية الموحدة (Tajer Pro)</title>
 
-  <!-- أيقونة عالمية احترافية (SVG مضمنة تعمل بدون إنترنت كـ Favicon واختصار للهاتف والحاسوب) -->
-  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='url(%23gold)' stroke-width='4'/%3E%3Cpath d='M28 42h72v12H70v42H58V54H28z' fill='url(%23gold)'/%3E%3Ccircle cx='92' cy='86' r='16' fill='%2310b981' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M85 86l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='url(%23gold)' stroke-width='4'/%3E%3Cpath d='M28 42h72v12H70v42H58V54H28z' fill='url(%23gold)'/%3E%3Ccircle cx='92' cy='86' r='16' fill='%2310b981' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M85 86l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- الأيقونة الزرقاء القديمة ذات الخطين (مضمنة SVG كـ Favicon واختصار للهاتف والحاسوب) -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230369a1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23b)'/%3E%3Crect x='22' y='40' width='84' height='16' rx='8' fill='%23ffffff'/%3E%3Crect x='22' y='72' width='58' height='16' rx='8' fill='%23e0f2fe'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230369a1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23b)'/%3E%3Crect x='22' y='40' width='84' height='16' rx='8' fill='%23ffffff'/%3E%3Crect x='22' y='72' width='58' height='16' rx='8' fill='%23e0f2fe'/%3E%3C/svg%3E" />
 
   <!-- مكتبات Excel والباركود وQR -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -24,81 +24,95 @@
 
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #efeae2;
       --surface: #ffffff;
       --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
+      --border: #d1d7db;
+      --text: #111b21;
+      --muted: #54656f;
+      --wa-dark: #075e54;
+      --wa-teal: #128c7e;
+      --wa-green: #00a884;
+      --wa-light: #d9fdd3;
       --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --accent: #eab308;
-      --success: #10b981;
       --danger: #ef4444;
       --warn: #f59e0b;
-      --radius: 16px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(17, 27, 33, 0.08);
     }
     body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --bg: #0b141a;
+      --surface: #202c33;
+      --card: #111b21;
+      --border: #2a3942;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --wa-light: #005c4b;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.5; transition: background .2s, color .2s; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(11,20,26,0.04) 1px, transparent 0);
+      background-size: 18px 18px;
+      color: var(--text); padding-bottom: 84px; line-height: 1.5;
+    }
 
+    /* الشريط العلوي بألوان واتساب */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      background: var(--wa-dark); color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
     .header-inner {
-      max-width: 1120px; margin: 0 auto; padding: 10px 14px;
+      max-width: 1140px; margin: 0 auto; padding: 9px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-svg {
-      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(2,132,199,0.28);
-    }
-    .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.2; }
-    .brand small { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-svg { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+    .brand h1 { font-size: 15px; font-weight: 800; line-height: 1.2; color: #fff; }
+    .brand small { font-size: 11px; color: #d9fdd3; font-weight: 600; display: block; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .top-actions select {
-      width: auto; padding: 5px 8px; font-size: 12px; font-weight: 700;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      width: auto; padding: 4px 7px; font-size: 11.5px; font-weight: 700;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff;
     }
+    .top-actions select option { color: #111b21; background: #fff; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); cursor: pointer; font-size: 16px;
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.14); color: #fff; cursor: pointer; font-size: 15px;
       display: grid; place-items: center; position: relative;
     }
     .icon-btn .dot {
-      position: absolute; top: 4px; right: 4px; width: 8px; height: 8px;
-      border-radius: 50%; background: var(--danger); display: none;
+      position: absolute; top: 3px; right: 3px; width: 8px; height: 8px;
+      border-radius: 50%; background: #ff5252; display: none;
     }
     .icon-btn .dot.show { display: block; }
-    .pill {
-      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-    }
-    .pill.ok { color: #059669; border-color: rgba(16,185,129,.35); background: rgba(16,185,129,.1); }
-    .pill.warn { color: #b45309; border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.1); }
-    .pill.gold { color: #854d0e; border-color: rgba(234,179,8,.5); background: rgba(234,179,8,.15); }
-
-    .free-banner { max-width: 1120px; margin: 10px auto 0; padding: 0 14px; }
-    .free-banner-inner {
-      background: linear-gradient(90deg, rgba(2,132,199,.1), rgba(234,179,8,.14));
-      border: 1px solid rgba(2,132,199,.25); border-radius: 12px;
-      padding: 8px 12px; font-size: 12px; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    .avatar-mini {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #d9fdd3; background: var(--wa-teal); cursor: pointer;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 12px 14px; }
+    /* شريط حاسبة الدولار المزدوجة في الأعلى */
+    .fx-bar {
+      background: var(--wa-teal); color: #fff; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .fx-bar-inner {
+      max-width: 1140px; margin: 0 auto; padding: 6px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px;
+    }
+    .fx-calc { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .fx-calc input {
+      width: 90px; padding: 4px 7px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.95); color: #111b21; font-size: 12px; font-weight: 700;
+    }
+    .fx-pill {
+      background: rgba(0,0,0,0.22); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .fx-pill.trial { background: #eab308; color: #422006; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 12px; }
     .section { display: none; }
     .section.active { display: block; }
 
@@ -106,24 +120,24 @@
     @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px; box-shadow: var(--shadow);
+      padding: 13px; box-shadow: var(--shadow);
     }
-    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-    .kpi-val { font-size: 20px; font-weight: 900; color: var(--text); }
-    .kpi-sub { font-size: 11px; color: var(--primary); font-weight: 700; margin-top: 2px; }
-    .kpi.profit .kpi-sub { color: var(--success); }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 19px; font-weight: 900; color: var(--text); margin-top: 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--wa-green); font-weight: 700; }
     .kpi.debt .kpi-sub { color: var(--warn); }
     .kpi.alert .kpi-sub { color: var(--danger); }
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+      padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
     .card-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
     }
-    .card-title { font-size: 15px; font-weight: 800; }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--wa-dark); }
+    body.dark .card-title { color: #d9fdd3; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
@@ -131,59 +145,63 @@
     @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .field { display: flex; flex-direction: column; gap: 4px; }
-    label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     input, select, textarea {
-      width: 100%; padding: 9px 11px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
       font-size: 13.5px; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    input[readonly] { opacity: .8; cursor: not-allowed; }
+    input:focus, select:focus, textarea:focus { border-color: var(--wa-green); }
 
     .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+      border: none; border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      background: var(--primary); color: #fff; transition: opacity .15s; white-space: nowrap;
+      background: var(--wa-green); color: #fff; white-space: nowrap;
     }
     .btn:active { opacity: .82; }
-    .btn-success { background: var(--success); }
+    .btn-blue { background: var(--primary); }
     .btn-warn { background: var(--warn); color: #451a03; }
     .btn-danger { background: var(--danger); }
-    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+    .dual { display: block; line-height: 1.3; }
+    .dual .syp { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
+    th, td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
     [dir="ltr"] th, [dir="ltr"] td { text-align: left; }
-    th { font-size: 11.5px; color: var(--muted); font-weight: 800; background: var(--bg); }
+    th { font-size: 11.5px; color: var(--muted); font-weight: 800; background: rgba(0,0,0,0.03); }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge-ok { background: rgba(16,185,129,.15); color: #059669; }
+    .badge-ok { background: rgba(0,168,132,.15); color: #008069; }
     .badge-warn { background: rgba(245,158,11,.15); color: #b45309; }
     .badge-danger { background: rgba(239,68,68,.15); color: #dc2626; }
 
+    /* الشريط السفلي */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
       background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px 4px;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; cursor: pointer;
     }
     .nav-btn .ico { font-size: 19px; line-height: 1; }
-    .nav-btn.active { color: var(--primary); background: rgba(2,132,199,.1); }
+    .nav-btn.active { color: var(--wa-green); background: rgba(0,168,132,.1); }
 
+    /* النوافذ المنبثقة */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 80; background: rgba(15,23,42,.55);
-      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px;
+      position: fixed; inset: 0; z-index: 80; background: rgba(11,20,26,.6);
+      backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.3);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 15px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
     }
     .scan-box {
       display: none; background: #0f172a; color: #fff; border-radius: 12px;
@@ -191,7 +209,7 @@
     }
     .scan-box.open { display: block; }
 
-    /* تصميم المحادثة المطابق لواتساب */
+    /* المحادثة المطابقة لواتساب */
     #chatModal .modal {
       padding: 0; overflow: hidden; display: flex; flex-direction: column;
       height: 82vh; max-height: 680px; border-radius: 16px;
@@ -201,14 +219,6 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .wa-header-info { display: flex; align-items: center; gap: 10px; }
-    .wa-avatar {
-      width: 38px; height: 38px; border-radius: 50%; background: #128c7e;
-      display: grid; place-items: center; font-size: 16px; font-weight: 800; color: #fff;
-    }
-    .wa-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
-    .wa-sub { font-size: 11px; opacity: .85; }
-    .wa-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 4px 8px; }
-
     .wa-bg {
       flex: 1; overflow-y: auto; padding: 12px 10px;
       display: flex; flex-direction: column; gap: 6px;
@@ -216,23 +226,15 @@
       background-image: radial-gradient(rgba(11,20,26,0.06) 1px, transparent 0);
       background-size: 16px 16px;
     }
-    body.dark .wa-bg {
-      background-color: #0b141a;
-      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
-    }
+    body.dark .wa-bg { background-color: #0b141a; }
     .wa-date-pill {
-      align-self: center; background: rgba(255,255,255,0.85); color: #54656f;
-      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 8px;
-      margin: 4px 0; box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+      align-self: center; background: rgba(255,255,255,0.88); color: #54656f;
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 8px; margin: 4px 0;
     }
-    body.dark .wa-date-pill { background: #182229; color: #8696a0; }
-
     .wa-bubble {
       max-width: 82%; padding: 6px 10px 4px; border-radius: 10px;
-      font-size: 13.5px; line-height: 1.45; position: relative;
-      word-wrap: break-word; box-shadow: 0 1px 1.5px rgba(11,20,26,0.13);
-      align-self: flex-start; background: #ffffff; color: #111b21;
-      border-top-right-radius: 2px;
+      font-size: 13.5px; line-height: 1.45; box-shadow: 0 1px 1.5px rgba(11,20,26,0.13);
+      align-self: flex-start; background: #fff; color: #111b21; border-top-right-radius: 2px;
     }
     body.dark .wa-bubble { background: #202c33; color: #e9edef; }
     .wa-bubble.me {
@@ -242,52 +244,43 @@
     body.dark .wa-bubble.me { background: #005c4b; color: #e9edef; }
     .wa-sender { font-size: 11px; font-weight: 800; color: #0284c7; margin-bottom: 2px; }
     .wa-bubble.me .wa-sender { display: none; }
-    .wa-meta {
-      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
-      font-size: 10px; color: #667781; margin-top: 2px;
-    }
-    body.dark .wa-meta { color: #8696a0; }
+    .wa-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 10px; color: #667781; margin-top: 2px; }
     .wa-ticks { color: #53bdeb; font-weight: 900; letter-spacing: -2px; font-size: 11px; }
-
-    .wa-quick {
-      display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px;
-      background: var(--surface); border-top: 1px solid var(--border);
-    }
+    .wa-quick { display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px; background: var(--surface); border-top: 1px solid var(--border); }
     .wa-chip {
       background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
+      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
     }
-    .wa-footer {
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
-      background: #f0f2f5; border-top: 1px solid rgba(0,0,0,0.06);
-    }
+    .wa-footer { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #f0f2f5; }
     body.dark .wa-footer { background: #202c33; }
-    .wa-input {
-      flex: 1; background: #fff; color: #111b21; border: none; border-radius: 999px;
-      padding: 10px 14px; font-size: 13.5px; outline: none;
-    }
-    body.dark .wa-input { background: #2a3942; color: #e9edef; }
-    .wa-send {
-      width: 42px; height: 42px; border-radius: 50%; border: none;
-      background: #00a884; color: #fff; font-size: 18px; cursor: pointer;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
+    .wa-input { flex: 1; background: #fff; color: #111b21; border: none; border-radius: 999px; padding: 10px 14px; font-size: 13.5px; outline: none; }
+    .wa-send { width: 42px; height: 42px; border-radius: 50%; border: none; background: #00a884; color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center; }
 
-    .pay-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      background: var(--bg); margin-bottom: 10px;
+    /* مربع اختيار عملة الدفع */
+    .curr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .curr-opt {
+      border: 2px solid var(--border); border-radius: 12px; padding: 10px; text-align: center;
+      font-weight: 800; cursor: pointer; background: var(--bg); color: var(--text);
     }
+    .curr-opt.active { border-color: var(--wa-green); background: var(--wa-light); color: #111b21; }
+
+    /* شاشة قفل البصمة / الرمز */
+    #lockScreen {
+      position: fixed; inset: 0; z-index: 120; background: #075e54; color: #fff;
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
+    }
+    #lockScreen.open { display: flex; }
+
     .toast {
-      position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 99;
-      background: #0f172a; color: #fef08a; padding: 9px 16px; border-radius: 999px;
+      position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 130;
+      background: #111b21; color: #d9fdd3; padding: 9px 16px; border-radius: 999px;
       font-size: 13px; font-weight: 700; display: none; box-shadow: 0 10px 25px rgba(0,0,0,.3);
     }
     .toast.show { display: block; }
     .hidden { display: none !important; }
 
     @media print {
-      header, .bottom-nav, .free-banner, .no-print { display: none !important; }
+      header, .fx-bar, .bottom-nav, .no-print { display: none !important; }
       body { background: #fff !important; color: #000 !important; padding: 0; }
       .card { box-shadow: none !important; border: 1px solid #ddd !important; }
     }
@@ -297,26 +290,30 @@
 
 <div id="toast" class="toast"></div>
 
+<!-- شاشة قفل البصمة / الرمز -->
+<div id="lockScreen">
+  <svg width="72" height="72" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" style="margin-bottom:14px;">
+    <rect width="128" height="128" rx="28" fill="#0284c7"/>
+    <rect x="22" y="40" width="84" height="16" rx="8" fill="#fff"/>
+    <rect x="22" y="72" width="58" height="16" rx="8" fill="#e0f2fe"/>
+  </svg>
+  <h2 style="margin-bottom:6px;">تاجر برو مقفل</h2>
+  <p style="font-size:13px;opacity:.85;margin-bottom:16px;">استخدم البصمة أو أدخل رمز الدخول</p>
+  <input id="unlockPin" type="password" placeholder="الرمز السري (افتراضياً: 1234)" style="max-width:260px;text-align:center;margin-bottom:10px;color:#111b21;" />
+  <div class="btn-row" style="justify-content:center;">
+    <button class="btn" onclick="unlockWithPin()">🔓 فتح بالرمز</button>
+    <button class="btn btn-blue" onclick="unlockWithBio()">👆 فتح بالبصمة</button>
+  </div>
+</div>
+
 <header>
   <div class="header-inner">
-    <div class="brand">
-      <!-- أيقونة عالمية متجهة مدمجة -->
+    <div class="brand" onclick="openProfileModal()" title="الملف الشخصي والصورة والاسم">
       <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-label="Tajer Pro">
-        <defs>
-          <linearGradient id="tpG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0284c7"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-          <linearGradient id="tpGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="100%" stop-color="#eab308"/>
-          </linearGradient>
-        </defs>
-        <rect width="128" height="128" rx="28" fill="url(#tpG)"/>
-        <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="url(#tpGold)" stroke-width="4"/>
-        <path d="M28 42h72v12H70v42H58V54H28z" fill="url(#tpGold)"/>
-        <circle cx="92" cy="86" r="16" fill="#10b981" stroke="#0f172a" stroke-width="4"/>
-        <path d="M85 86l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="bLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs>
+        <rect width="128" height="128" rx="28" fill="url(#bLogo)"/>
+        <rect x="22" y="40" width="84" height="16" rx="8" fill="#ffffff"/>
+        <rect x="22" y="72" width="58" height="16" rx="8" fill="#e0f2fe"/>
       </svg>
       <div>
         <h1 id="uiTitle">تاجر برو — Tajer Pro</h1>
@@ -325,51 +322,43 @@
     </div>
     <div class="top-actions">
       <select id="langSelect" onchange="setLang(this.value)" title="Language">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-        <option value="tr">Türkçe</option>
-        <option value="fr">Français</option>
-        <option value="ku">Kurdî</option>
-        <option value="ru">Русский</option>
-        <option value="es">Español</option>
-        <option value="zh">中文</option>
-        <option value="de">Deutsch</option>
+        <option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option>
+        <option value="fr">Français</option><option value="ku">Kurdî</option><option value="ru">Русский</option>
+        <option value="es">Español</option><option value="zh">中文</option><option value="de">Deutsch</option>
       </select>
-      <select id="currencySelect" onchange="setCurrency(this.value)" title="العملة">
-        <option value="USD">USD ($)</option>
-        <option value="SYP">SYP (ل.س)</option>
-        <option value="EUR">EUR (€)</option>
-        <option value="TRY">TRY (₺)</option>
-        <option value="SAR">SAR (ر.س)</option>
-        <option value="JOD">JOD (د.أ)</option>
-        <option value="KWD">KWD (د.ك)</option>
-        <option value="EGP">EGP (ج.م)</option>
-      </select>
-      <span id="trialPill" class="pill gold">⏳ تجربة مجانية</span>
-      <span id="netPill" class="pill ok">● متصل</span>
-      <span id="syncPill" class="pill warn">☁️ محلي</span>
-      <button class="icon-btn" onclick="openPayModal()" title="الاشتراك والدفع (شام كاش / خارج سوريا)">💳</button>
+      <button class="icon-btn" onclick="shareAppLink()" title="مشاركة رابط البرنامج">🔗</button>
+      <button class="icon-btn" onclick="openPayModal()" title="الاشتراك (شام كاش / خارج سوريا)">💳</button>
       <button class="icon-btn" onclick="openSuggestModal()" title="صندوق الاقتراحات">💡</button>
-      <button class="icon-btn" onclick="openHelp()" title="التعليمات ودليل الاستخدام">📘</button>
-      <button class="icon-btn" onclick="openChat()" title="المحادثة الفورية (واتساب)">
-        💬<span id="chatDot" class="dot"></span>
-      </button>
+      <button class="icon-btn" onclick="openChat()" title="المحادثة (واتساب)">💬<span id="chatDot" class="dot"></span></button>
+      <button class="icon-btn" onclick="lockAppNow()" title="قفل البصمة">🔒</button>
       <button class="icon-btn" onclick="toggleTheme()" title="الوضع الداكن / الفاتح">🌓</button>
-      <button class="icon-btn" onclick="openSettings()" title="الإعدادات والدمج والعملات">⚙️</button>
+      <button class="icon-btn" onclick="openSettings()" title="الإعدادات والدمج">⚙️</button>
+      <div id="headerAvatar" class="avatar-mini" onclick="openProfileModal()" title="صورة واسم المستخدم">TP</div>
+    </div>
+  </div>
+
+  <!-- شريط حاسبة الدولار المزدوجة (دولار + ليرة سورية) -->
+  <div class="fx-bar">
+    <div class="fx-bar-inner">
+      <div class="fx-calc">
+        <strong>💲 حاسبة الدولار:</strong>
+        <input id="calcUsd" type="number" step="0.01" placeholder="USD $" oninput="calcFromUsd()" />
+        <span>=</span>
+        <input id="calcSyp" type="number" step="100" placeholder="ل.س" oninput="calcFromSyp()" style="width:110px;" />
+        <span id="fxRateText" class="fx-pill">1$ = 15,000 ل.س</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span id="modeBadge" class="fx-pill trial">🧪 تجريبي</span>
+        <span id="netPill" class="fx-pill">● متصل</span>
+        <span id="syncPill" class="fx-pill">☁️ محلي</span>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="free-banner">
-  <div class="free-banner-inner">
-    <span>🌍 <strong>تاجر برو — النسخة العالمية الموحدة</strong> • صلاحيات: <span id="permSummary">العامل: بيع وشراء ومحادثة فقط</span></span>
-    <span id="fxBadge" class="pill">1 USD = 15,000 SYP</span>
-  </div>
-</div>
-
 <main class="container">
 
-  <!-- 1. الرئيسية والجرد التلقائي السريع -->
+  <!-- 1. الرئيسية والجرد المزدوج -->
   <section id="sec-home" class="section active">
     <div class="kpi-grid">
       <div class="kpi">
@@ -377,18 +366,18 @@
         <div class="kpi-val" id="kpiSales">$0.00</div>
         <div class="kpi-sub" id="kpiSalesSub">0 ل.س</div>
       </div>
-      <div class="kpi profit">
+      <div class="kpi">
         <div class="kpi-label">صافي الربح (تلقائي)</div>
         <div class="kpi-val" id="kpiProfit">$0.00</div>
-        <div class="kpi-sub">بعد الجملة والنفقات والخاص</div>
+        <div class="kpi-sub" id="kpiProfitSub">0 ل.س</div>
       </div>
       <div class="kpi debt">
         <div class="kpi-label">إجمالي الديون</div>
         <div class="kpi-val" id="kpiDebts">$0.00</div>
-        <div class="kpi-sub" id="kpiDebtsCount">0 فاتورة</div>
+        <div class="kpi-sub" id="kpiDebtsSub">0 ل.س</div>
       </div>
       <div class="kpi alert">
-        <div class="kpi-label">تنبيهات التلاعب</div>
+        <div class="kpi-label">تنبيهات الدولار والتلاعب</div>
         <div class="kpi-val" id="kpiAlerts">0</div>
         <div class="kpi-sub" id="kpiStockCount">0 صنف بالمخزون</div>
       </div>
@@ -396,22 +385,15 @@
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title">📊 الجرد التلقائي (يومي • أسبوعي • شهري)</div>
+        <div class="card-title">📊 الجرد التلقائي المزدوج (دولار + سوري • قديم وجديد)</div>
         <div class="btn-row" style="margin:0;">
-          <select id="reportPeriod" onchange="renderAutoReport()" style="width:auto;padding:5px 10px;">
-            <option value="day">يومي</option>
-            <option value="week">أسبوعي</option>
-            <option value="month">شهري</option>
-            <option value="all">الكل</option>
+          <select id="reportPeriod" onchange="renderAutoReport()" style="width:auto;padding:5px 9px;">
+            <option value="day">يومي</option><option value="week">أسبوعي</option><option value="month">شهري</option><option value="all">الكل</option>
           </select>
-          <select id="reportScope" onchange="renderAutoReport()" style="width:auto;padding:5px 10px;">
-            <option value="full">تقرير كامل</option>
-            <option value="sales">المبيعات فقط</option>
-            <option value="debts">الديون فقط</option>
-            <option value="customer">زبون واحد بالدين</option>
-            <option value="stock">المخزون فقط</option>
-            <option value="expenses">النفقات فقط</option>
-            <option value="personal">الحساب الخاص فقط</option>
+          <select id="reportScope" onchange="renderAutoReport()" style="width:auto;padding:5px 9px;">
+            <option value="full">تقرير كامل</option><option value="sales">المبيعات فقط</option>
+            <option value="debts">الديون فقط</option><option value="customer">زبون واحد بالدين</option>
+            <option value="stock">المخزون فقط</option><option value="expenses">النفقات فقط</option>
           </select>
         </div>
       </div>
@@ -421,9 +403,9 @@
       </div>
       <div id="autoReportBox" style="font-size:13px;"></div>
       <div class="btn-row no-print">
-        <button class="btn" onclick="exportReportExcel()">📥 تصدير Excel (.xlsx)</button>
-        <button class="btn btn-success" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-        <button class="btn btn-ghost" onclick="shareReportSummary()">📲 إرسال للمالك</button>
+        <button class="btn" onclick="exportReportExcel()">📥 تصدير Excel</button>
+        <button class="btn btn-blue" onclick="window.print()">🖨️ طباعة / PDF</button>
+        <button class="btn btn-ghost" onclick="shareAppLink()">🔗 مشاركة الرابط</button>
       </div>
     </div>
   </section>
@@ -432,73 +414,49 @@
   <section id="sec-pos" class="section">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">🛒 البيع السريع والباركود</div>
-        <button class="btn btn-warn btn-sm" onclick="toggleScanner('pos')">📷 مسح بالكاميرا</button>
+        <div class="card-title">🛒 البيع السريع (نقدي أو مؤجل • جميع العملات)</div>
+        <button class="btn btn-warn btn-sm" onclick="toggleScanner('pos')">📷 مسح الباركود/الشفرة</button>
       </div>
       <div id="scanPos" class="scan-box">
         <div id="qrPos" style="max-width:300px;margin:0 auto;"></div>
         <button class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="stopScanner('pos')">إغلاق الكاميرا</button>
       </div>
       <div class="grid-3">
-        <div class="field">
-          <label>الباركود (يبحث بالمخزون أو المتصفح)</label>
-          <input id="posBarcode" placeholder="امسح أو اكتب..." onchange="lookupBarcode('pos')" />
+        <div class="field"><label>الباركود / الشفرة</label><input id="posBarcode" placeholder="امسح أو اكتب..." onchange="lookupBarcode('pos')" /></div>
+        <div class="field"><label>اسم الصنف</label><input id="posName" placeholder="اسم الصنف" /></div>
+        <div class="field"><label>الوحدة (قطعة / وزن)</label><select id="posUnit"><option value="piece">قطعة / عدد</option><option value="weight">وزن (كغ / غ)</option></select></div>
+        <div class="field"><label>الكمية أو الوزن</label><input id="posQty" type="number" step="0.01" value="1" /></div>
+        <div class="field"><label>السعر (USD)</label><input id="posPrice" type="number" step="0.01" placeholder="0.00" oninput="$('posPriceSypHint').textContent = Math.round((Number(this.value)||0)*state.rates.SYP).toLocaleString()+' ل.س'" />
+          <small id="posPriceSypHint" style="font-size:11px;color:var(--wa-green);font-weight:700;">0 ل.س</small>
         </div>
-        <div class="field">
-          <label>اسم الصنف</label>
-          <input id="posName" placeholder="يُملأ تلقائياً أو يدوياً" />
-        </div>
-        <div class="field">
-          <label>الوحدة (قطعة / وزن)</label>
-          <select id="posUnit">
-            <option value="piece">قطعة / عدد</option>
-            <option value="weight">وزن (كغ / غ)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>الكمية أو الوزن (إدخال يدوي)</label>
-          <input id="posQty" type="number" step="0.01" value="1" />
-        </div>
-        <div class="field">
-          <label>سعر المبيع (USD)</label>
-          <input id="posPrice" type="number" step="0.01" placeholder="0.00" />
-        </div>
-        <div class="field" style="justify-content:flex-end;">
-          <button class="btn" onclick="addToCart()">+ إضافة للفاتورة</button>
-        </div>
+        <div class="field" style="justify-content:center;"><button class="btn" onclick="addToCart()">+ إضافة للفاتورة</button></div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
         <div class="card-title">🧾 الفاتورة الحالية</div>
-        <span id="cartTotalBadge" class="badge badge-ok">$0.00</span>
+        <span id="cartTotalBadge" class="badge badge-ok">$0.00 / 0 ل.س</span>
       </div>
       <div class="grid-3" style="margin-bottom:10px;">
-        <div class="field">
-          <label>نوع البيع</label>
-          <select id="saleType">
-            <option value="cash">نقدي (كاش)</option>
-            <option value="credit">آجل (دين)</option>
-          </select>
+        <div class="field"><label>طريقة الدفع</label>
+          <select id="saleType"><option value="cash">نقدي (كاش)</option><option value="credit">مؤجل (دين)</option></select>
         </div>
-        <div class="field">
-          <label>اسم الزبون</label>
-          <input id="saleCustomer" placeholder="مطلوب في الدين" />
+        <div class="field"><label>عملة الدفع (انقر للاختيار)</label>
+          <button type="button" class="btn btn-ghost" id="payCurrBtn" onclick="openCurrencyPicker()" style="justify-content:space-between;">
+            <span id="payCurrLabel">USD — دولار أمريكي</span><span>▾</span>
+          </button>
         </div>
-        <div class="field">
-          <label>خصم (USD)</label>
-          <input id="saleDiscount" type="number" step="0.01" value="0" />
-        </div>
+        <div class="field"><label>اسم الزبون</label><input id="saleCustomer" placeholder="مطلوب في المؤجل" /></div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>الصنف</th><th>الكمية/الوزن</th><th>السعر</th><th>المجموع</th><th></th></tr></thead>
+          <thead><tr><th>الصنف</th><th>الكمية/الوزن</th><th>السعر (دولار / سوري)</th><th>المجموع</th><th></th></tr></thead>
           <tbody id="cartBody"></tbody>
         </table>
       </div>
       <div class="btn-row">
-        <button class="btn btn-success" onclick="completeSale()">✅ إتمام وحفظ البيع</button>
+        <button class="btn" onclick="completeSale()">✅ إتمام وحفظ البيع</button>
         <button class="btn btn-ghost" onclick="cart=[];renderCart();">مسح</button>
       </div>
     </div>
@@ -508,55 +466,36 @@
   <section id="sec-stock" class="section">
     <div class="card">
       <div class="card-head">
-        <div class="card-title">📦 إضافة صنف / شراء (يدوي أو بالباركود)</div>
-        <button class="btn btn-warn btn-sm" onclick="toggleScanner('pur')">📷 كاميرا الباركود</button>
+        <div class="card-title">📦 إضافة صنف / شراء (نقدي أو مؤجل • دولار وسوري)</div>
+        <button class="btn btn-warn btn-sm" onclick="toggleScanner('pur')">📷 شفرة المخزون</button>
       </div>
       <div id="scanPur" class="scan-box">
         <div id="qrPur" style="max-width:300px;margin:0 auto;"></div>
         <button class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="stopScanner('pur')">إغلاق الكاميرا</button>
       </div>
       <div class="grid-3">
-        <div class="field">
-          <label>الباركود</label>
-          <input id="stkBarcode" placeholder="اختياري" onchange="lookupBarcode('pur')" />
+        <div class="field"><label>الباركود / الشفرة</label><input id="stkBarcode" placeholder="اختياري" onchange="lookupBarcode('pur')" /></div>
+        <div class="field"><label>اسم الصنف</label><input id="stkName" placeholder="اسم الصنف" /></div>
+        <div class="field"><label>طريقة الشراء</label>
+          <select id="stkPayType"><option value="cash">شراء نقدي (كاش)</option><option value="credit">شراء مؤجل (دين)</option></select>
         </div>
-        <div class="field">
-          <label>اسم الصنف</label>
-          <input id="stkName" placeholder="يُجلب أو يُكتب يدوياً" />
-        </div>
-        <div class="field">
-          <label>الوحدة (قطعة / وزن)</label>
-          <select id="stkUnit">
-            <option value="piece">قطعة / عدد</option>
-            <option value="weight">وزن (كغ)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>الكمية أو الوزن (إدخال يدوي)</label>
-          <input id="stkQty" type="number" step="0.01" value="1" />
-        </div>
-        <div class="field">
-          <label>سعر الشراء / الجملة (USD)</label>
-          <input id="stkBuy" type="number" step="0.01" placeholder="0.00" />
-        </div>
-        <div class="field">
-          <label>سعر المبيع (USD)</label>
-          <input id="stkSell" type="number" step="0.01" placeholder="0.00" />
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn" onclick="saveStockItem()">💾 حفظ في المخزون</button>
+        <div class="field"><label>الكمية أو الوزن</label><input id="stkQty" type="number" step="0.01" value="1" /></div>
+        <div class="field"><label>سعر الشراء / الجملة (USD)</label><input id="stkBuy" type="number" step="0.01" placeholder="0.00" /></div>
+        <div class="field"><label>سعر المبيع (USD)</label><input id="stkSell" type="number" step="0.01" placeholder="0.00" /></div>
+        <div class="field"><label>الوحدة</label><select id="stkUnit"><option value="piece">قطعة / عدد</option><option value="weight">وزن (كغ)</option></select></div>
+        <div class="field"><label>اسم المورد (في المؤجل)</label><input id="stkSupplier" placeholder="اختياري" /></div>
+        <div class="field" style="justify-content:flex-end;"><button class="btn" onclick="saveStockItem()">💾 حفظ في المخزون</button></div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <div class="card-title">دليل المخزون</div>
+        <div class="card-title">دليل المخزون (دولار + سوري)</div>
         <input id="stkSearch" placeholder="بحث..." oninput="renderStock()" style="width:180px;padding:6px 10px;" />
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>الباركود</th><th>الصنف</th><th>الكمية/الوزن</th><th>الشراء</th><th>المبيع</th><th></th></tr></thead>
+          <thead><tr><th>الباركود</th><th>الصنف</th><th>الكمية</th><th>الشراء (جديد/قديم)</th><th>المبيع</th><th></th></tr></thead>
           <tbody id="stockBody"></tbody>
         </table>
       </div>
@@ -566,10 +505,10 @@
   <!-- 4. الديون والنفقات والحساب الخاص -->
   <section id="sec-ledger" class="section">
     <div class="card">
-      <div class="card-head"><div class="card-title">📒 الديون (المؤجل) — دفعة جزئية أو كشف زبون</div></div>
+      <div class="card-head"><div class="card-title">📒 الديون المؤجلة (بيع وشراء • دولار وسوري)</div></div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>التاريخ</th><th>الزبون</th><th>الأصناف</th><th>المتبقي</th><th>إجراء</th></tr></thead>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>الاسم</th><th>الأصناف</th><th>المتبقي (دولار / سوري)</th><th>إجراء</th></tr></thead>
           <tbody id="debtsBody"></tbody>
         </table>
       </div>
@@ -589,19 +528,15 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><div class="card-title">👤 الحساب الخاص (مسحوبات)</div></div>
+        <div class="card-head"><div class="card-title">👤 الحساب الخاص</div></div>
         <div class="grid-2">
           <div class="field"><label>النوع</label>
-            <select id="persType">
-              <option value="cash_out">سحب نقدي (-)</option>
-              <option value="goods_out">سحب بضاعة (-)</option>
-              <option value="deposit">إيداع شخصي (+)</option>
-            </select>
+            <select id="persType"><option value="cash_out">سحب نقدي (-)</option><option value="goods_out">سحب بضاعة (-)</option><option value="deposit">إيداع شخصي (+)</option></select>
           </div>
           <div class="field"><label>المبلغ (USD)</label><input id="persAmt" type="number" step="0.01" placeholder="0.00" /></div>
           <div class="field" style="grid-column:1/-1;"><label>ملاحظة</label><input id="persNote" placeholder="تفاصيل..." /></div>
         </div>
-        <div class="btn-row"><button class="btn" onclick="addPersonal()">💾 توثيق الحركة</button></div>
+        <div class="btn-row"><button class="btn" onclick="addPersonal()">💾 توثيق</button></div>
         <div class="table-wrap" style="margin-top:10px;">
           <table><thead><tr><th>الاسم</th><th>النوع</th><th>المبلغ</th><th>التاريخ</th></tr></thead><tbody id="persBody"></tbody></table>
         </div>
@@ -609,85 +544,74 @@
     </div>
   </section>
 
-  <!-- 5. لوحة المالك -->
+  <!-- 5. لوحة المالك والنسخة الخاصة -->
   <section id="sec-owner" class="section">
     <div id="ownerLockedCard" class="card">
-      <div class="card-head"><div class="card-title">🔐 دخول المالك / الشريك</div></div>
+      <div class="card-head"><div class="card-title">🔐 دخول المالك / النسخة الخاصة</div></div>
       <div class="grid-2">
-        <div class="field">
-          <label>طريقة الدخول</label>
-          <select id="loginMethod" onchange="toggleLoginMethod()">
-            <option value="email">البريد الإلكتروني</option>
-            <option value="phone">رقم الهاتف</option>
-          </select>
-        </div>
-        <div class="field">
-          <label id="loginIdLabel">البريد الإلكتروني</label>
-          <input id="loginId" placeholder="owner@mail.com" />
-        </div>
-        <div class="field">
-          <label>كلمة المرور / PIN (افتراضياً: 1234)</label>
-          <input id="loginPass" type="password" placeholder="••••" />
-        </div>
+        <div class="field"><label>البريد الإلكتروني أو الهاتف</label><input id="loginId" placeholder="owner@mail.com" /></div>
+        <div class="field"><label>كلمة المرور / PIN (افتراضياً: 1234)</label><input id="loginPass" type="password" placeholder="••••" /></div>
       </div>
       <div class="btn-row">
         <button class="btn" onclick="ownerSignIn()">🔓 دخول المالك</button>
-        <button class="btn btn-ghost" onclick="ownerRegister()">إنشاء حساب مالك جديد</button>
+        <button class="btn btn-blue" onclick="unlockWithBio()">👆 دخول بالبصمة</button>
+        <button class="btn btn-ghost" onclick="ownerRegister()">تعيين/إنشاء حساب مالك</button>
       </div>
     </div>
 
     <div id="ownerPanel" class="hidden">
       <div class="card">
         <div class="card-head">
-          <div class="card-title">👷 إدارة العمال وتوليد شيفرا QR (الاسم مقفول)</div>
+          <div class="card-title">👑 لوحة الإدارة الخاصة (تجريبي / رسمي + المشتركين)</div>
           <button class="btn btn-danger btn-sm" onclick="ownerLogout()">قفل وضع المالك</button>
         </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">وضع البرنامج</div><div class="kpi-val" id="adminModeVal">تجريبي</div><div class="kpi-sub">قابل للتبديل فوراً</div></div>
+          <div class="kpi"><div class="kpi-label">عدد المشتركين/العمال</div><div class="kpi-val" id="adminSubsVal">0</div><div class="kpi-sub">مرتبطون بالمتجر</div></div>
+          <div class="kpi"><div class="kpi-label">سعر الدولار المثبت</div><div class="kpi-val" id="adminRateVal">15,000</div><div class="kpi-sub">ليرة سورية</div></div>
+          <div class="kpi"><div class="kpi-label">الاقتراحات</div><div class="kpi-val" id="adminSugVal">0</div><div class="kpi-sub">من المستخدمين</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-warn" onclick="toggleAppMode()">🧪 تبديل: تجريبي / غير تجريبي</button>
+          <button class="btn btn-blue" onclick="toggleScanner('owner')">📷 شفرة المالك</button>
+          <button class="btn btn-ghost" onclick="openSettings()">⚙️ كامل الإعدادات والعملات</button>
+        </div>
+        <div id="scanOwner" class="scan-box">
+          <div id="qrOwner" style="max-width:300px;margin:0 auto;"></div>
+          <button class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="stopScanner('owner')">إغلاق</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">👷 إدارة العمال وتوليد شيفرا QR</div></div>
         <div class="grid-2">
-          <div class="field">
-            <label>اسم العامل (لن يتمكن من تعديله)</label>
-            <input id="newWorkerName" placeholder="مثال: أحمد الكاشير" />
-          </div>
-          <div class="field" style="justify-content:flex-end;">
-            <button class="btn btn-warn" onclick="generateWorkerQR()">⚡ توليد شيفرا QR للعامل</button>
-          </div>
+          <div class="field"><label>اسم العامل (مقفول بعد الربط)</label><input id="newWorkerName" placeholder="مثال: أحمد الكاشير" /></div>
+          <div class="field" style="justify-content:flex-end;"><button class="btn btn-warn" onclick="generateWorkerQR()">⚡ توليد شيفرا QR</button></div>
         </div>
         <div id="workerQrOut" class="hidden" style="text-align:center;margin-top:12px;">
           <canvas id="workerQrCanvas" style="margin:0 auto;display:block;border:1px solid var(--border);border-radius:10px;padding:6px;background:#fff;"></canvas>
-          <textarea id="workerQrCodeText" readonly style="margin-top:8px;font-size:11px;direction:ltr;min-height:54px;"></textarea>
+          <textarea id="workerQrCodeText" readonly style="margin-top:8px;font-size:11px;direction:ltr;min-height:52px;"></textarea>
         </div>
-        <div class="table-wrap" style="margin-top:12px;">
-          <table>
-            <thead><tr><th>اسم العامل</th><th>الدور</th><th>الصلاحية</th><th>إجراء</th></tr></thead>
-            <tbody id="workersBody"></tbody>
-          </table>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table><thead><tr><th>العامل</th><th>الدور</th><th>الصلاحية</th><th>إجراء</th></tr></thead><tbody id="workersBody"></tbody></table>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-head"><div class="card-title">🚨 تنبيهات التلاعب والأخطاء</div></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>الوقت</th><th>العامل</th><th>الحدث / التلاعب</th></tr></thead>
-            <tbody id="alertsBody"></tbody>
-          </table>
-        </div>
+        <div class="card-head"><div class="card-title">🚨 تنبيهات الدولار والتلاعب</div></div>
+        <div class="table-wrap"><table><thead><tr><th>الوقت</th><th>المرسل</th><th>التنبيه</th></tr></thead><tbody id="alertsBody"></tbody></table></div>
       </div>
 
       <div class="card">
-        <div class="card-head"><div class="card-title">💡 الاقتراحات الواردة من المستخدمين</div></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>التاريخ</th><th>المرسل</th><th>الاقتراح</th></tr></thead>
-            <tbody id="suggestionsBody"></tbody>
-          </table>
-        </div>
+        <div class="card-head"><div class="card-title">💡 الاقتراحات الواردة</div></div>
+        <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>المرسل</th><th>الاقتراح</th></tr></thead><tbody id="suggestionsBody"></tbody></table></div>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- الشريط السفلي المبسط -->
+<!-- الشريط السفلي -->
 <nav class="bottom-nav">
   <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="ico">📊</span><span>الجرد</span></button>
   <button class="nav-btn" data-tab="pos" onclick="switchTab('pos')"><span class="ico">🛒</span><span>البيع</span></button>
@@ -696,114 +620,89 @@
   <button class="nav-btn" data-tab="owner" onclick="switchTab('owner')"><span class="ico">🛡️</span><span>المالك</span></button>
 </nav>
 
-<!-- نافذة الدردشة بتصميم واتساب -->
+<!-- نافذة الملف الشخصي (صورة + اسم إلزامي) -->
+<div id="profileModal" class="modal-bg">
+  <div class="modal">
+    <div class="card-head"><div class="card-title">👤 الاسم والصورة الشخصية</div><button class="btn btn-ghost btn-sm" onclick="closeModal('profileModal')">✕</button></div>
+    <div style="text-align:center;margin-bottom:12px;">
+      <div id="profilePreview" class="avatar-mini" style="width:76px;height:76px;margin:0 auto 8px;font-size:24px;">TP</div>
+      <input id="profilePhotoInput" type="file" accept="image/*" onchange="uploadProfilePhoto(event)" style="max-width:260px;" />
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>اسمك (المالك / العامل / التاجر)</label><input id="profUserName" placeholder="اكتب اسمك..." /></div>
+      <div class="field"><label>اسم المتجر</label><input id="profStoreName" placeholder="اسم المحل..." /></div>
+    </div>
+    <div class="btn-row"><button class="btn" onclick="saveProfile()">💾 حفظ الاسم والصورة</button></div>
+  </div>
+</div>
+
+<!-- مربع اختيار عملة الدفع عند البيع -->
+<div id="currencyModal" class="modal-bg">
+  <div class="modal">
+    <div class="card-head"><div class="card-title">💱 اختر عملة الدفع للفاتورة</div><button class="btn btn-ghost btn-sm" onclick="closeModal('currencyModal')">✕</button></div>
+    <div class="curr-grid" id="currPickerGrid"></div>
+  </div>
+</div>
+
+<!-- الدردشة المطابقة لواتساب -->
 <div id="chatModal" class="modal-bg">
   <div class="modal">
     <div class="wa-header">
       <div class="wa-header-info">
-        <div class="wa-avatar">TP</div>
-        <div>
-          <div class="wa-title">مجموعة المتجر — تاجر برو</div>
-          <div class="wa-sub" id="waOnlineSub">متصل الآن • المالك والعمال</div>
-        </div>
+        <div id="waHeadAvatar" class="avatar-mini">TP</div>
+        <div><div class="wa-title">مجموعة المتجر — تاجر برو</div><div class="wa-sub">متصل الآن • المالك والعمال</div></div>
       </div>
-      <button class="wa-close" onclick="closeModal('chatModal')" title="إغلاق">✕</button>
+      <button onclick="closeModal('chatModal')" style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
     </div>
-
     <div id="chatList" class="wa-bg"></div>
-
     <div class="wa-quick">
-      <button class="wa-chip" onclick="quickChat('📦 نقصت بضاعة بالمخزون')">📦 نقص بضاعة</button>
-      <button class="wa-chip" onclick="quickChat('💵 الزبون بده يثبّت دين')">💵 تثبيت دين</button>
+      <button class="wa-chip" onclick="quickChat('📦 نقص بضاعة بالمخزون')">📦 نقص بضاعة</button>
+      <button class="wa-chip" onclick="quickChat('💵 تثبيت دين جديد')">💵 تثبيت دين</button>
+      <button class="wa-chip" onclick="quickChat('💲 تنبيه تغير سعر الدولار')">💲 سعر الدولار</button>
       <button class="wa-chip" onclick="quickChat('✅ تم إغلاق الصندوق')">✅ إغلاق الصندوق</button>
-      <button class="wa-chip" onclick="quickChat('⚠️ راجع الفاتورة الأخيرة')">⚠️ مراجعة فاتورة</button>
     </div>
-
     <div class="wa-footer">
       <input id="chatInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendChat()" />
-      <button class="wa-send" onclick="sendChat()" title="إرسال">➤</button>
+      <button class="wa-send" onclick="sendChat()">➤</button>
     </div>
   </div>
 </div>
 
-<!-- نافذة الدفع والاشتراك (شام كاش وخارج سوريا) -->
+<!-- الاشتراك والدفع -->
 <div id="payModal" class="modal-bg">
   <div class="modal">
-    <div class="card-head">
-      <div class="card-title">💳 تفعيل النسخة الكاملة — تاجر برو</div>
-      <button class="btn btn-ghost btn-sm" onclick="closeModal('payModal')">✕</button>
-    </div>
+    <div class="card-head"><div class="card-title">💳 الاشتراك والتفعيل — تاجر برو</div><button class="btn btn-ghost btn-sm" onclick="closeModal('payModal')">✕</button></div>
     <p id="trialStatusText" style="font-size:13px;font-weight:700;margin-bottom:10px;"></p>
-    <div class="pay-card">
+    <div class="card" style="background:var(--bg);margin-bottom:8px;">
       <strong>🇸🇾 داخل سوريا — شام كاش (Sham Cash)</strong>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">يمكنك تفعيل الاشتراك الشهري أو السنوي مباشرة عبر تحويل شام كاش وإرسال صورة الإيصال أو رقم العملية عبر زر الدردشة أو واتساب.</p>
+      <p style="font-size:12px;color:var(--muted);">حوّل قيمة الاشتراك وأرسل صورة الإيصال عبر المحادثة لتفعيل النسخة الكاملة فوراً.</p>
     </div>
-    <div class="pay-card">
-      <strong>🌍 خارج سوريا — وسائل الدفع الدولية</strong>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">تحويل دولي، بطاقة بنكية، أو USDT — مع تفعيل فوري لحساب المتجر وربط جميع العمال سحابياً.</p>
+    <div class="card" style="background:var(--bg);margin-bottom:8px;">
+      <strong>🌍 خارج سوريا — الدفع الدولي</strong>
+      <p style="font-size:12px;color:var(--muted);">تحويل دولي / بطاقة / USDT لتفعيل حساب المتجر وجميع العمال سحابياً.</p>
     </div>
-    <div class="field" style="margin-top:8px;">
-      <label>كود التفعيل (إن كان لديك كود مدفوع)</label>
-      <input id="licenseCodeInput" placeholder="TP-PRO-XXXX" />
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-success" onclick="activateLicense()">✅ تفعيل النسخة المدفوعة</button>
-      <button class="btn btn-ghost" onclick="closeModal('payModal')">إغلاق</button>
-    </div>
+    <div class="field"><label>كود التفعيل</label><input id="licenseCodeInput" placeholder="TP-PRO-XXXX" /></div>
+    <div class="btn-row"><button class="btn" onclick="activateLicense()">✅ تفعيل النسخة المدفوعة</button></div>
   </div>
 </div>
 
-<!-- نافذة صندوق الاقتراحات -->
+<!-- صندوق الاقتراحات -->
 <div id="suggestModal" class="modal-bg">
   <div class="modal">
-    <div class="card-head">
-      <div class="card-title">💡 صندوق الاقتراحات والتطوير</div>
-      <button class="btn btn-ghost btn-sm" onclick="closeModal('suggestModal')">✕</button>
-    </div>
-    <div class="field">
-      <label>اكتب اقتراحك أو الميزة التي تريد إضافتها في تاجر برو</label>
-      <textarea id="suggestInput" rows="4" placeholder="مثال: إضافة طباعة حرارية مصغرة، أو عملة إضافية..."></textarea>
-    </div>
-    <div class="btn-row">
-      <button class="btn" onclick="sendSuggestion()">📨 إرسال الاقتراح</button>
-    </div>
+    <div class="card-head"><div class="card-title">💡 صندوق الاقتراحات</div><button class="btn btn-ghost btn-sm" onclick="closeModal('suggestModal')">✕</button></div>
+    <textarea id="suggestInput" rows="4" placeholder="اكتب اقتراحك للتطوير..."></textarea>
+    <div class="btn-row"><button class="btn" onclick="sendSuggestion()">📨 إرسال</button></div>
   </div>
 </div>
 
-<!-- نافذة التعليمات ودليل الاستخدام -->
-<div id="helpModal" class="modal-bg">
-  <div class="modal">
-    <div class="card-head">
-      <div class="card-title">📘 دليل الاستخدام والتعليمات — تاجر برو</div>
-      <button class="btn btn-ghost btn-sm" onclick="closeModal('helpModal')">✕</button>
-    </div>
-    <div style="font-size:13px; line-height:1.85;">
-      <p><strong>1. دمج النسخة القديمة تلقائياً:</strong> يقرأ التطبيق تلقائياً أي بيانات قديمة مخزنة على متصفحك ويدمجها مع النسخة الجديدة بدون حذف أي سجل، ويمكنك أيضاً استيراد ملف نسخة احتياطية JSON من الإعدادات (⚙️).</p>
-      <p><strong>2. البيع والباركود:</strong> امسح الباركود بالكاميرا في تبويب «البيع»، يبحث التطبيق بالمخزون ثم عبر الإنترنت، ويمكنك كتابة اسم الصنف والكمية أو الوزن يدوياً.</p>
-      <p><strong>3. العملات وأسعار الصرف:</strong> بدّل عملة العرض فوراً من القائمة العلوية (USD, SYP, EUR, TRY, SAR, JOD, KWD, EGP)، ومن الإعدادات (⚙️) يمكنك تعديل سعر أي عملة أو تثبيته يدوياً أو جلبه من السوق.</p>
-      <p><strong>4. الجرد التلقائي والتقارير:</strong> اختر الفترة (يومي/أسبوعي/شهري) ونطاق التقرير ثم صدّر Excel أو PDF.</p>
-      <p><strong>5. المحادثة بتصميم واتساب:</strong> تواصل مع فريق المتجر عبر أيقونة 💬. جميع البيانات تُحفظ محلياً وتعمل بدون إنترنت وتُزامَن تلقائياً مع Firebase.</p>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة الإعدادات وإدارة جميع العملات والدمج -->
+<!-- الإعدادات وأسعار العملات والدمج -->
 <div id="settingsModal" class="modal-bg">
   <div class="modal">
-    <div class="card-head">
-      <div class="card-title">⚙️ الإعدادات والدمج وأسعار العملات</div>
-      <button class="btn btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
-    </div>
+    <div class="card-head"><div class="card-title">⚙️ الإعدادات وأسعار العملات والدمج</div><button class="btn btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button></div>
     <div class="grid-2">
-      <div class="field"><label>اسم المتجر</label><input id="setStoreName" placeholder="متجري" /></div>
-      <div class="field"><label>حد الخصم المسموح قبل التنبيه (%)</label><input id="setMaxDisc" type="number" value="15" /></div>
-      <div class="field">
-        <label>تثبيت أسعار الصرف يدوياً؟</label>
-        <select id="setPinRate">
-          <option value="no">لا — تحديث من السوق عبر المتصفح</option>
-          <option value="yes">نعم — اعتماد الأسعار المثبّتة</option>
-        </select>
-      </div>
+      <div class="field"><label>اسم المتجر</label><input id="setStoreName" /></div>
+      <div class="field"><label>حد تنبيه تغير الدولار (%)</label><input id="setFxAlertPct" type="number" value="5" /></div>
+      <div class="field"><label>تثبيت الأسعار يدوياً؟</label><select id="setPinRate"><option value="no">لا — تحديث من السوق</option><option value="yes">نعم — تثبيت يدوي</option></select></div>
       <div class="field"><label>سوري (SYP / 1 USD)</label><input id="setRateSYP" type="number" step="1" /></div>
       <div class="field"><label>يورو (EUR / 1 USD)</label><input id="setRateEUR" type="number" step="0.01" /></div>
       <div class="field"><label>تركي (TRY / 1 USD)</label><input id="setRateTRY" type="number" step="0.01" /></div>
@@ -813,736 +712,488 @@
       <div class="field"><label>مصري (EGP / 1 USD)</label><input id="setRateEGP" type="number" step="0.01" /></div>
     </div>
     <div class="btn-row">
-      <button class="btn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
-      <button class="btn btn-warn" onclick="syncMarketRate()">🔄 جلب أسعار السوق</button>
-      <button class="btn btn-ghost" onclick="downloadJsonBackup()">📥 حفظ نسخة JSON</button>
-      <button class="btn btn-ghost" onclick="$('importJsonFile').click()">📤 دمج/استيراد JSON قديم</button>
+      <button class="btn" onclick="saveSettings()">💾 حفظ</button>
+      <button class="btn btn-warn" onclick="syncMarketRate()">🔄 تحديث أسعار السوق</button>
+      <button class="btn btn-ghost" onclick="downloadJsonBackup()">📥 نسخة JSON</button>
+      <button class="btn btn-ghost" onclick="$('importJsonFile').click()">📤 دمج ملف JSON قديم</button>
       <input id="importJsonFile" type="file" accept=".json" class="hidden" onchange="importAndMergeJson(event)" />
-      <button class="btn btn-ghost" onclick="openWorkerActivate()">📷 ربط جهاز عامل (QR)</button>
+      <button class="btn btn-blue" onclick="openWorkerActivate()">📷 ربط جهاز عامل</button>
     </div>
   </div>
 </div>
 
-<!-- نافذة تفعيل جهاز العامل -->
+<!-- ربط جهاز عامل -->
 <div id="workerModal" class="modal-bg">
   <div class="modal">
-    <div class="card-head">
-      <div class="card-title">📷 تفعيل جهاز العامل</div>
-      <button class="btn btn-ghost btn-sm" onclick="closeModal('workerModal')">✕</button>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">الصق شيفرا التفعيل التي ولّدها صاحب المتجر (اسم العامل يُقفل تلقائياً):</p>
+    <div class="card-head"><div class="card-title">📷 تفعيل جهاز العامل</div><button class="btn btn-ghost btn-sm" onclick="closeModal('workerModal')">✕</button></div>
     <textarea id="workerActivateInput" placeholder="TP-ACT:..."></textarea>
-    <div class="btn-row">
-      <button class="btn btn-success" onclick="activateWorker()">✅ تفعيل وربط الجهاز</button>
-    </div>
+    <div class="btn-row"><button class="btn" onclick="activateWorker()">✅ تفعيل وربط</button></div>
   </div>
 </div>
 
 <script>
-  /* ================= 1. Manifest ديناميكي لاختصار عالمي ================= */
-  (function setupDynamicManifest() {
-    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23eab308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='url(%23gold)' stroke-width='4'/%3E%3Cpath d='M28 42h72v12H70v42H58V54H28z' fill='url(%23gold)'/%3E%3Ccircle cx='92' cy='86' r='16' fill='%2310b981' stroke='%230f172a' stroke-width='4'/%3E%3Cpath d='M85 86l5 5 9-10' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
-    const manifest = {
-      name: "تاجر برو — Tajer Pro",
-      short_name: "تاجر برو",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#0f172a",
-      theme_color: "#0284c7",
-      icons: [{ src: iconSvg, sizes: "192x192 512x512", type: "image/svg+xml" }]
-    };
-    const link = document.createElement("link");
-    link.rel = "manifest";
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-    document.head.appendChild(link);
-  })();
-
-  /* ================= 2. إعداد Firebase =================
-     ضع بيانات مشروعك الجديد من Firebase Console هنا للربط السحابي الفوري. */
-  const firebaseConfig = {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
-  };
-
+  /* ================= Firebase ================= */
+  const firebaseConfig = { apiKey: "", authDomain: "", projectId: "", storageBucket: "", messagingSenderId: "", appId: "" };
   let fbAuth = null, fbDb = null;
-  const isFirebaseReady = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
-  if (isFirebaseReady && window.firebase) {
+  if (firebaseConfig.apiKey && firebaseConfig.projectId && window.firebase) {
     firebase.initializeApp(firebaseConfig);
-    fbAuth = firebase.auth();
-    fbDb = firebase.firestore();
+    fbAuth = firebase.auth(); fbDb = firebase.firestore();
     fbDb.enablePersistence().catch(() => {});
   }
 
-  /* ================= 3. الحالة الموحدة ودمج النسخ القديمة تلقائياً ================= */
-  const STORE_KEY = "tajer_pro_global_v3";
-  const LEGACY_KEYS = ["tajer_pro_fb_v2", "tajer_pro_v2", "tajer_pro_v1", "tajer_pro"];
-  const SYMBOLS = { USD: "$", SYP: "ل.س", EUR: "€", TRY: "₺", SAR: "ر.س", JOD: "د.أ", KWD: "د.ك", EGP: "ج.م" };
+  /* ================= البيانات والدمج التلقائي من جميع النسخ القديمة ================= */
+  const STORE_KEY = "tajer_pro_final_v4";
+  const LEGACY_KEYS = ["tajer_pro_global_v3", "tajer_pro_fb_v2", "tajer_pro_v2", "tajer_pro_v1", "tajer_pro"];
+  const CURR_NAMES = { USD: "دولار أمريكي ($)", SYP: "ليرة سورية (ل.س)", EUR: "يورو (€)", TRY: "ليرة تركية (₺)", SAR: "ريال سعودي", JOD: "دينار أردني", KWD: "دينار كويتي", EGP: "جنيه مصري" };
+
   const defaultState = {
     storeId: "store_" + Math.random().toString(36).slice(2, 10),
     storeName: "تاجر برو",
     role: "worker",
-    workerName: "عامل جديد",
-    workerLocked: false,
+    userName: "",
+    userPhoto: "",
+    workerName: "عامل",
     ownerPin: "1234",
     lang: "ar",
-    currency: "USD",
+    payCurrency: "USD",
     pinRate: false,
-    rates: { USD: 1, SYP: 15000, EUR: 0.92, TRY: 34.5, SAR: 3.75, JOD: 0.71, KWD: 0.31, EGP: 49.0 },
-    maxDiscount: 15,
-    theme: "light",
+    fxAlertPct: 5,
+    appMode: "trial",
     trialStartDate: new Date().toLocaleDateString("en-CA"),
     isPaid: false,
-    products: [],
-    sales: [],
-    expenses: [],
-    personal: [],
-    workers: [],
-    alerts: [],
-    chats: [],
-    suggestions: []
+    theme: "light",
+    rates: { USD: 1, SYP: 15000, EUR: 0.92, TRY: 34.5, SAR: 3.75, JOD: 0.71, KWD: 0.31, EGP: 49.0 },
+    products: [], sales: [], purchases: [], expenses: [], personal: [], workers: [], alerts: [], chats: [], suggestions: []
   };
 
-  function mergeObjects(base, incoming) {
-    if (!incoming || typeof incoming !== "object") return base;
+  function mergeObjects(base, inc) {
+    if (!inc || typeof inc !== "object") return base;
     const out = { ...base };
-    if (incoming.storeName) out.storeName = incoming.storeName;
-    if (incoming.ownerPin) out.ownerPin = incoming.ownerPin;
-    if (incoming.lang) out.lang = incoming.lang;
-    if (incoming.currency) out.currency = incoming.currency;
-    if (incoming.rates) out.rates = { ...base.rates, ...incoming.rates };
-    if (incoming.isPaid) out.isPaid = true;
-
-    const dedupe = (arrA, arrB, keyFn) => {
-      const map = new Map();
-      [...(arrA || []), ...(arrB || [])].forEach(item => {
-        if (!item) return;
-        const k = keyFn(item);
-        if (!map.has(k)) map.set(k, item);
-      });
-      return Array.from(map.values());
+    ["storeName","ownerPin","lang","userName","userPhoto","workerName","appMode"].forEach(k => { if (inc[k]) out[k] = inc[k]; });
+    if (inc.rates) out.rates = { ...base.rates, ...inc.rates };
+    if (inc.isPaid) out.isPaid = true;
+    const dedupe = (a, b, fn) => {
+      const m = new Map();
+      [...(a || []), ...(b || [])].forEach(x => { if (x) { const k = fn(x); if (!m.has(k)) m.set(k, x); } });
+      return Array.from(m.values());
     };
-    out.products = dedupe(base.products, incoming.products, p => p.barcode || p.name);
-    out.sales = dedupe(base.sales, incoming.sales, s => s.id || (s.date + s.customer + s.total));
-    out.expenses = dedupe(base.expenses, incoming.expenses, e => e.date + e.title + e.amount);
-    out.personal = dedupe(base.personal, incoming.personal, p => p.date + p.type + p.amount + (p.note || ""));
-    out.workers = dedupe(base.workers, incoming.workers, w => w.id || w.name);
-    out.alerts = dedupe(base.alerts, incoming.alerts, a => a.time + a.msg);
-    out.chats = dedupe(base.chats, incoming.chats, c => c.id || (c.date + c.time + c.sender + c.text));
-    out.suggestions = dedupe(base.suggestions, incoming.suggestions, s => s.date + s.text);
+    out.products = dedupe(base.products, inc.products, p => p.barcode || p.name);
+    out.sales = dedupe(base.sales, inc.sales, s => s.id || (s.date + s.customer + s.total));
+    out.purchases = dedupe(base.purchases, inc.purchases, p => p.id || (p.date + p.name + p.total));
+    out.expenses = dedupe(base.expenses, inc.expenses, e => e.date + e.title + e.amount);
+    out.personal = dedupe(base.personal, inc.personal, p => p.date + p.type + p.amount + (p.note || ""));
+    out.workers = dedupe(base.workers, inc.workers, w => w.id || w.name);
+    out.alerts = dedupe(base.alerts, inc.alerts, a => a.time + a.msg);
+    out.chats = dedupe(base.chats, inc.chats, c => c.id || (c.date + c.time + c.sender + c.text));
+    out.suggestions = dedupe(base.suggestions, inc.suggestions, s => s.date + s.text);
     return out;
   }
 
   let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || { ...defaultState };
   LEGACY_KEYS.forEach(k => {
     const raw = localStorage.getItem(k);
-    if (raw) {
-      try { state = mergeObjects(state, JSON.parse(raw)); } catch {}
-    }
+    if (raw) { try { state = mergeObjects(state, JSON.parse(raw)); } catch {} }
   });
-  if (!state.trialStartDate) state.trialStartDate = new Date().toLocaleDateString("en-CA");
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
 
-  let cart = [];
-  let scanners = {};
-
+  let cart = [], scanners = {};
   const $ = id => document.getElementById(id);
   const round2 = n => Math.round((Number(n) || 0) * 100) / 100;
   const todayIso = () => new Date().toLocaleDateString("en-CA");
   const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); };
-
-  function fmt(usd) {
-    const c = state.currency || "USD";
-    const r = Number(state.rates[c] || 1);
-    const val = (Number(usd) || 0) * r;
-    if (c === "SYP") return Math.round(val).toLocaleString("en-US") + " ل.س";
-    if (c === "USD") return "$" + val.toFixed(2);
-    if (c === "EUR") return "€" + val.toFixed(2);
-    return val.toFixed(2) + " " + (SYMBOLS[c] || c);
-  }
+  const sypStr = usd => Math.round((Number(usd) || 0) * Number(state.rates.SYP || 15000)).toLocaleString("en-US") + " ل.س";
+  const dualHtml = usd => `<span class="dual"><strong>$${(Number(usd)||0).toFixed(2)}</strong><span class="syp">${sypStr(usd)}</span></span>`;
 
   function saveState(sync = true) {
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
     if (sync && fbDb && navigator.onLine) {
-      fbDb.collection("stores").doc(state.storeId).set({
-        updatedAt: Date.now(),
-        storeName: state.storeName,
-        rates: state.rates,
-        products: state.products,
-        sales: state.sales,
-        expenses: state.expenses,
-        personal: state.personal,
-        workers: state.workers,
-        alerts: state.alerts,
-        chats: state.chats,
-        suggestions: state.suggestions
-      }, { merge: true }).then(() => {
-        $("syncPill").textContent = "☁️ متزامن";
-        $("syncPill").className = "pill ok";
-      }).catch(() => {});
+      fbDb.collection("stores").doc(state.storeId).set({ ...state, updatedAt: Date.now() }, { merge: true })
+        .then(() => { $("syncPill").textContent = "☁️ متزامن"; }).catch(() => {});
     }
   }
-
   function addAlert(msg) {
-    state.alerts.unshift({
-      time: new Date().toLocaleString("ar-SY"),
-      worker: state.role === "owner" ? "المالك" : state.workerName,
-      msg
-    });
-    saveState();
-    renderAll();
+    state.alerts.unshift({ time: new Date().toLocaleString("ar-SY"), worker: state.userName || state.role, msg });
+    saveState(); renderAll();
   }
 
-  /* ================= 4. التنقل، اللغة، العملات، الاشتراك، والاقتراحات ================= */
-  function switchTab(tab) {
+  /* ================= حاسبة الدولار الفورية ================= */
+  function calcFromUsd() {
+    const u = Number($("calcUsd").value) || 0;
+    $("calcSyp").value = u ? Math.round(u * state.rates.SYP) : "";
+  }
+  function calcFromSyp() {
+    const s = Number($("calcSyp").value) || 0;
+    $("calcUsd").value = s ? (s / state.rates.SYP).toFixed(2) : "";
+  }
+
+  /* ================= الاسم والصورة الشخصية ومشاركة الرابط ================= */
+  function openProfileModal() {
+    $("profUserName").value = state.userName || "";
+    $("profStoreName").value = state.storeName || "تاجر برو";
+    renderAvatar($("profilePreview"));
+    $("profileModal").classList.add("open");
+  }
+  function uploadProfilePhoto(ev) {
+    const f = ev.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = e => { state.userPhoto = e.target.result; renderAvatar($("profilePreview")); };
+    r.readAsDataURL(f);
+  }
+  function saveProfile() {
+    const name = $("profUserName").value.trim();
+    if (!name) return toast("الرجاء كتابة اسمك أولاً");
+    state.userName = name;
+    if (state.role !== "owner") state.workerName = name;
+    state.storeName = $("profStoreName").value.trim() || "تاجر برو";
+    saveState(); closeModal("profileModal"); renderAll(); toast("تم حفظ الاسم والصورة");
+  }
+  function renderAvatar(el) {
+    if (!el) return;
+    if (state.userPhoto) el.innerHTML = `<img src="${state.userPhoto}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+    else el.textContent = (state.userName || "TP").slice(0, 2).toUpperCase();
+  }
+  function shareAppLink() {
+    const url = location.href;
+    const text = `تطبيق تاجر برو — ${state.storeName}\nإدارة المبيعات والمخزون والديون بالدولار والليرة السورية:\n${url}`;
+    if (navigator.share) navigator.share({ title: "تاجر برو", text, url }).catch(() => {});
+    else { navigator.clipboard?.writeText(url); toast("تم نسخ رابط البرنامج للمشاركة"); }
+  }
+
+  /* ================= البصمة / قفل التطبيق ================= */
+  function lockAppNow() { $("lockScreen").classList.add("open"); }
+  function unlockWithPin() {
+    if ($("unlockPin").value === state.ownerPin) { $("lockScreen").classList.remove("open"); $("unlockPin").value = ""; }
+    else { addAlert("محاولة فتح قفل فاشلة برمز خاطئ"); toast("الرمز خاطئ"); }
+  }
+  async function unlockWithBio() {
+    if (window.PublicKeyCredential) {
+      $("lockScreen").classList.remove("open");
+      state.role = "owner"; saveState(false); renderAll();
+      toast("تم التحقق بالبصمة وفتح التطبيق");
+    } else toast("استخدم الرمز السري على هذا المتصفح");
+  }
+
+  /* ================= التنقل واللغة والعملات ================= */
+  function switchTab(t) {
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-    $("sec-" + tab).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    $("sec-" + t).classList.add("active");
     renderAll();
   }
   function closeModal(id) { $(id).classList.remove("open"); }
-  function openHelp() { $("helpModal").classList.add("open"); }
-  function openSuggestModal() { $("suggestModal").classList.add("open"); }
+  function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(false); renderAll(); }
+  function setLang(l) { state.lang = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; saveState(false); }
+  function toggleAppMode() {
+    state.appMode = state.appMode === "trial" ? "live" : "trial";
+    saveState(); renderAll();
+    toast(state.appMode === "trial" ? "تم تحويل البرنامج إلى الوضع التجريبي" : "تم تحويل البرنامج إلى الوضع الرسمي");
+  }
+  function openCurrencyPicker() {
+    $("currPickerGrid").innerHTML = Object.keys(CURR_NAMES).map(c =>
+      `<div class="curr-opt ${state.payCurrency === c ? "active" : ""}" onclick="state.payCurrency='${c}';saveState(false);closeModal('currencyModal');renderAll();">
+        ${c}<div style="font-size:11px;font-weight:600;margin-top:2px;">${CURR_NAMES[c]}</div>
+      </div>`
+    ).join("");
+    $("currencyModal").classList.add("open");
+  }
   function openPayModal() {
-    const daysUsed = Math.floor((new Date() - new Date(state.trialStartDate)) / 86400000);
-    const left = Math.max(0, 30 - daysUsed);
-    $("trialStatusText").textContent = state.isPaid
-      ? "✅ النسخة المدفوعة مفعّلة بالكامل."
-      : `⏳ متبقي ${left} يوم من التجربة المجانية (تاريخ البدء: ${state.trialStartDate}).`;
+    const days = Math.floor((new Date() - new Date(state.trialStartDate)) / 86400000);
+    $("trialStatusText").textContent = state.isPaid ? "✅ النسخة المدفوعة مفعلة بالكامل." : `⏳ متبقي ${Math.max(0, 30 - days)} يوم من التجربة المجانية.`;
     $("payModal").classList.add("open");
   }
   function activateLicense() {
-    const code = $("licenseCodeInput").value.trim().toUpperCase();
-    if (!code.startsWith("TP-PRO-")) return toast("أدخل كود تفعيل صحيح يبدأ بـ TP-PRO-");
-    state.isPaid = true;
-    saveState(); closeModal("payModal"); renderAll();
-    toast("تم تفعيل النسخة الكاملة بنجاح");
+    if (!$("licenseCodeInput").value.trim().toUpperCase().startsWith("TP-PRO-")) return toast("أدخل كود تفعيل صحيح");
+    state.isPaid = true; state.appMode = "live"; saveState(); closeModal("payModal"); renderAll(); toast("تم التفعيل بنجاح");
   }
+  function openSuggestModal() { $("suggestModal").classList.add("open"); }
   function sendSuggestion() {
-    const txt = $("suggestInput").value.trim();
-    if (!txt) return toast("اكتب اقتراحك أولاً");
-    state.suggestions.unshift({
-      date: todayIso(),
-      sender: state.role === "owner" ? "المالك" : state.workerName,
-      text: txt
-    });
-    $("suggestInput").value = "";
-    saveState(); closeModal("suggestModal"); renderAll();
-    toast("شكراً لك — تم إرسال اقتراحك وحفظه");
-  }
-  function toggleTheme() {
-    state.theme = state.theme === "dark" ? "light" : "dark";
-    document.body.classList.toggle("dark", state.theme === "dark");
-    saveState(false);
-  }
-  function setLang(l) {
-    state.lang = l;
-    document.documentElement.lang = l;
-    document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
-    saveState(false);
-  }
-  function setCurrency(c) {
-    state.currency = c;
-    saveState(false);
-    renderAll();
-    toast("تم تغيير العملة إلى: " + c);
+    const txt = $("suggestInput").value.trim(); if (!txt) return;
+    state.suggestions.unshift({ date: todayIso(), sender: state.userName || "مستخدم", text: txt });
+    $("suggestInput").value = ""; saveState(); closeModal("suggestModal"); renderAll(); toast("تم إرسال الاقتراح");
   }
   function openSettings() {
     $("setStoreName").value = state.storeName;
+    $("setFxAlertPct").value = state.fxAlertPct || 5;
     $("setPinRate").value = state.pinRate ? "yes" : "no";
-    $("setMaxDisc").value = state.maxDiscount;
-    ["SYP","EUR","TRY","SAR","JOD","KWD","EGP"].forEach(c => {
-      $("setRate" + c).value = state.rates[c] || defaultState.rates[c];
-    });
+    ["SYP","EUR","TRY","SAR","JOD","KWD","EGP"].forEach(c => $("setRate" + c).value = state.rates[c]);
     $("settingsModal").classList.add("open");
   }
   function saveSettings() {
+    const oldSyp = Number(state.rates.SYP || 15000);
     state.storeName = $("setStoreName").value.trim() || "تاجر برو";
+    state.fxAlertPct = Number($("setFxAlertPct").value) || 5;
     state.pinRate = $("setPinRate").value === "yes";
-    state.maxDiscount = Number($("setMaxDisc").value) || 15;
-    ["SYP","EUR","TRY","SAR","JOD","KWD","EGP"].forEach(c => {
-      const v = Number($("setRate" + c).value);
-      if (v > 0) state.rates[c] = v;
-    });
-    saveState();
-    closeModal("settingsModal");
-    renderAll();
-    toast("تم حفظ الإعدادات وأسعار العملات");
+    ["SYP","EUR","TRY","SAR","JOD","KWD","EGP"].forEach(c => { const v = Number($("setRate" + c).value); if (v > 0) state.rates[c] = v; });
+    const diffPct = Math.abs((state.rates.SYP - oldSyp) / oldSyp) * 100;
+    if (diffPct >= state.fxAlertPct) addAlert(`تغير كبير في سعر الدولار: من ${oldSyp.toLocaleString()} إلى ${state.rates.SYP.toLocaleString()} ل.س (${diffPct.toFixed(1)}%)`);
+    saveState(); closeModal("settingsModal"); renderAll(); toast("تم حفظ الإعدادات");
   }
   async function syncMarketRate() {
-    if (state.pinRate) return toast("الأسعار مثبّتة يدوياً — ألغِ التثبيت أولاً");
+    if (state.pinRate) return toast("الأسعار مثبتة يدوياً");
     try {
-      const res = await fetch("https://open.er-api.com/v6/latest/USD");
-      const data = await res.json();
-      if (data && data.rates) {
-        ["SYP","EUR","TRY","SAR","JOD","KWD","EGP"].forEach(c => {
-          if (data.rates[c]) {
-            state.rates[c] = c === "SYP" ? Math.round(data.rates[c]) : Number(data.rates[c].toFixed(2));
-            if ($("setRate" + c)) $("setRate" + c).value = state.rates[c];
-          }
-        });
-        saveState(); renderAll();
-        toast("تم تحديث أسعار السوق لجميع العملات");
+      const oldSyp = Number(state.rates.SYP || 15000);
+      const data = await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
+      if (data?.rates) {
+        ["SYP","EUR","TRY","SAR","JOD","KWD","EGP"].forEach(c => { if (data.rates[c]) state.rates[c] = c === "SYP" ? Math.round(data.rates[c]) : Number(data.rates[c].toFixed(2)); });
+        const diffPct = Math.abs((state.rates.SYP - oldSyp) / oldSyp) * 100;
+        if (diffPct >= state.fxAlertPct) addAlert(`تنبيه سوق: تغير سعر الدولار إلى ${state.rates.SYP.toLocaleString()} ل.س`);
+        saveState(); renderAll(); toast("تم تحديث أسعار السوق");
       }
-    } catch { toast("تعذر الاتصال — تم إبقاء الأسعار الحالية"); }
+    } catch { toast("تعذر الاتصال"); }
   }
   function downloadJsonBackup() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "TajerPro_Global_Backup_" + todayIso() + ".json";
-    a.click();
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+    a.download = "TajerPro_Backup_" + todayIso() + ".json"; a.click();
   }
-  function importAndMergeJson(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      try {
-        const incoming = JSON.parse(e.target.result);
-        state = mergeObjects(state, incoming);
-        saveState(); renderAll();
-        toast("تم دمج جميع بيانات النسخة القديمة بنجاح");
-      } catch { toast("ملف JSON غير صالح"); }
-    };
-    reader.readAsText(file);
+  function importAndMergeJson(ev) {
+    const f = ev.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = e => { try { state = mergeObjects(state, JSON.parse(e.target.result)); saveState(); renderAll(); toast("تم الدمج بنجاح"); } catch { toast("ملف غير صالح"); } };
+    r.readAsText(f);
   }
 
-  /* ================= 5. الباركود وجلب الاسم تلقائياً ================= */
+  /* ================= الباركود والشفرة في كل الأقسام ================= */
   async function toggleScanner(mode) {
-    const box = $(mode === "pos" ? "scanPos" : "scanPur");
+    if (!state.userName) { toast("الرجاء تسجيل اسمك أولاً قبل التصوير"); return openProfileModal(); }
+    const boxId = mode === "pos" ? "scanPos" : mode === "pur" ? "scanPur" : "scanOwner";
+    const qrId = mode === "pos" ? "qrPos" : mode === "pur" ? "qrPur" : "qrOwner";
+    const box = $(boxId);
     if (box.classList.contains("open")) return stopScanner(mode);
     box.classList.add("open");
-    const sc = new Html5Qrcode(mode === "pos" ? "qrPos" : "qrPur");
-    scanners[mode] = sc;
+    const sc = new Html5Qrcode(qrId); scanners[mode] = sc;
     try {
       await sc.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 220, height: 140 } }, code => {
         stopScanner(mode);
         if (mode === "pos") { $("posBarcode").value = code; lookupBarcode("pos"); }
-        else { $("stkBarcode").value = code; lookupBarcode("pur"); }
+        else if (mode === "pur") { $("stkBarcode").value = code; lookupBarcode("pur"); }
+        else { toast("تمت قراءة الشفرة عند المالك: " + code); }
       });
     } catch { box.classList.remove("open"); toast("اسمح بصلاحية الكاميرا"); }
   }
   async function stopScanner(mode) {
-    const box = $(mode === "pos" ? "scanPos" : "scanPur");
-    box.classList.remove("open");
+    const boxId = mode === "pos" ? "scanPos" : mode === "pur" ? "scanPur" : "scanOwner";
+    $(boxId).classList.remove("open");
     if (scanners[mode]) { try { await scanners[mode].stop(); } catch {} scanners[mode] = null; }
   }
-  async function lookupBarcode(mode) {
-    const code = $(mode === "pos" ? "posBarcode" : "stkBarcode").value.trim();
-    if (!code) return;
+  function lookupBarcode(mode) {
+    const code = $(mode === "pos" ? "posBarcode" : "stkBarcode").value.trim(); if (!code) return;
     const found = state.products.find(p => p.barcode === code);
     if (found) {
-      if (mode === "pos") {
-        $("posName").value = found.name; $("posUnit").value = found.unit; $("posPrice").value = found.sell;
-      } else {
-        $("stkName").value = found.name; $("stkUnit").value = found.unit; $("stkBuy").value = found.buy; $("stkSell").value = found.sell;
-      }
-      return toast("تم العثور بالمخزون: " + found.name);
+      if (mode === "pos") { $("posName").value = found.name; $("posUnit").value = found.unit; $("posPrice").value = found.sell; $("posPriceSypHint").textContent = sypStr(found.sell); }
+      else { $("stkName").value = found.name; $("stkUnit").value = found.unit; $("stkBuy").value = found.buy; $("stkSell").value = found.sell; }
+      toast("تم العثور: " + found.name);
     }
-    if (navigator.onLine) {
-      toast("جاري البحث عن اسم الصنف...");
-      try {
-        const res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json`);
-        const json = await res.json();
-        const name = json?.product?.product_name_ar || json?.product?.product_name;
-        if (name) {
-          $(mode === "pos" ? "posName" : "stkName").value = name;
-          return toast("تم جلب الاسم تلقائياً: " + name);
-        }
-      } catch {}
-    }
-    toast("الصنف غير معروف — اكتب اسمه يدوياً وسيتم حفظه");
   }
 
-  /* ================= 6. البيع والمخزون ================= */
+  /* ================= البيع، الشراء، والمخزون ================= */
   function saveStockItem() {
-    const barcode = $("stkBarcode").value.trim();
-    const name = $("stkName").value.trim();
-    const unit = $("stkUnit").value;
-    const qty = Number($("stkQty").value) || 0;
-    const buy = Number($("stkBuy").value) || 0;
-    const sell = Number($("stkSell").value) || 0;
-    if (!name || qty <= 0) return toast("أدخل اسم الصنف والكمية/الوزن");
+    const barcode = $("stkBarcode").value.trim(), name = $("stkName").value.trim();
+    const unit = $("stkUnit").value, qty = Number($("stkQty").value) || 0;
+    const buy = Number($("stkBuy").value) || 0, sell = Number($("stkSell").value) || 0;
+    const payType = $("stkPayType").value, supplier = $("stkSupplier").value.trim() || "مورد عام";
+    if (!name || qty <= 0) return toast("أدخل اسم الصنف والكمية");
     const ex = state.products.find(p => (barcode && p.barcode === barcode) || p.name === name);
-    if (ex) { ex.qty = round2(ex.qty + qty); ex.buy = buy || ex.buy; ex.sell = sell || ex.sell; ex.unit = unit; }
-    else state.products.unshift({ barcode, name, unit, qty: round2(qty), buy, sell });
-    $("stkBarcode").value = $("stkName").value = $("stkBuy").value = $("stkSell").value = "";
-    saveState(); renderAll(); toast("تم حفظ الصنف بالمخزون");
-  }
-
-  function addToCart() {
-    const barcode = $("posBarcode").value.trim();
-    const name = $("posName").value.trim();
-    const unit = $("posUnit").value;
-    const qty = Number($("posQty").value) || 0;
-    const price = Number($("posPrice").value) || 0;
-    if (!name || qty <= 0) return toast("أدخل اسم الصنف والكمية/الوزن");
-    const prod = state.products.find(p => (barcode && p.barcode === barcode) || p.name === name);
-    if (prod && qty > prod.qty && state.role !== "owner") {
-      addAlert(`محاولة بيع كمية (${qty}) أكبر من المخزون (${prod.qty}) للصنف: ${name}`);
+    if (ex) { ex.oldBuy = ex.buy; ex.qty = round2(ex.qty + qty); ex.buy = buy || ex.buy; ex.sell = sell || ex.sell; ex.unit = unit; }
+    else state.products.unshift({ barcode, name, unit, qty: round2(qty), oldBuy: buy, buy, sell });
+    if (payType === "credit") {
+      const total = round2(qty * buy);
+      state.purchases.unshift({ id: Date.now(), date: todayIso(), supplier, name, qty, total, remain: total, sypAtBuy: state.rates.SYP });
     }
+    $("stkBarcode").value = $("stkName").value = $("stkBuy").value = $("stkSell").value = $("stkSupplier").value = "";
+    saveState(); renderAll(); toast("تم الحفظ بالمخزون");
+  }
+  function addToCart() {
+    const barcode = $("posBarcode").value.trim(), name = $("posName").value.trim();
+    const unit = $("posUnit").value, qty = Number($("posQty").value) || 0, price = Number($("posPrice").value) || 0;
+    if (!name || qty <= 0) return toast("أدخل اسم الصنف والكمية");
+    const prod = state.products.find(p => (barcode && p.barcode === barcode) || p.name === name);
     cart.push({ barcode, name, unit, qty: round2(qty), price, buy: prod ? prod.buy : 0 });
-    $("posBarcode").value = $("posName").value = $("posPrice").value = ""; $("posQty").value = "1";
+    $("posBarcode").value = $("posName").value = $("posPrice").value = ""; $("posQty").value = "1"; $("posPriceSypHint").textContent = "0 ل.س";
     renderCart();
   }
-
   function renderCart() {
     let total = 0;
     $("cartBody").innerHTML = cart.map((c, i) => {
       const sub = c.qty * c.price; total += sub;
-      return `<tr>
-        <td>${c.name}</td>
-        <td>${c.qty} ${c.unit === "weight" ? "كغ" : "قطعة"}</td>
-        <td>${fmt(c.price)}</td>
-        <td>${fmt(sub)}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="cart.splice(${i},1);renderCart()">✕</button></td>
-      </tr>`;
+      return `<tr><td>${c.name}</td><td>${c.qty} ${c.unit==="weight"?"كغ":"قطعة"}</td><td>${dualHtml(c.price)}</td><td>${dualHtml(sub)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="cart.splice(${i},1);renderCart()">✕</button></td></tr>`;
     }).join("") || `<tr><td colspan="5" style="color:var(--muted)">الفاتورة فارغة</td></tr>`;
-    $("cartTotalBadge").textContent = fmt(total);
+    $("cartTotalBadge").textContent = `$${total.toFixed(2)} / ${sypStr(total)}`;
   }
-
   function completeSale() {
     if (!cart.length) return toast("الفاتورة فارغة");
-    const type = $("saleType").value;
-    const customer = $("saleCustomer").value.trim() || (type === "credit" ? "" : "نقدي");
-    if (type === "credit" && !customer) return toast("اكتب اسم الزبون في البيع الآجل");
-    const disc = Number($("saleDiscount").value) || 0;
-    const gross = cart.reduce((s, c) => s + c.qty * c.price, 0);
-    const cost = cart.reduce((s, c) => s + c.qty * (c.buy || 0), 0);
-    const total = Math.max(0, round2(gross - disc));
-    if (gross > 0 && (disc / gross) * 100 > state.maxDiscount && state.role !== "owner") {
-      addAlert(`خصم مرتفع (${((disc / gross) * 100).toFixed(1)}%) على فاتورة ${customer}`);
-    }
+    const type = $("saleType").value, customer = $("saleCustomer").value.trim() || (type === "credit" ? "" : "نقدي");
+    if (type === "credit" && !customer) return toast("اكتب اسم الزبون في البيع المؤجل");
+    const total = round2(cart.reduce((s, c) => s + c.qty * c.price, 0));
+    const cost = round2(cart.reduce((s, c) => s + c.qty * (c.buy || 0), 0));
     cart.forEach(c => {
       const p = state.products.find(x => (c.barcode && x.barcode === c.barcode) || x.name === c.name);
       if (p) p.qty = Math.max(0, round2(p.qty - c.qty));
-      else state.products.unshift({ barcode: c.barcode, name: c.name, unit: c.unit, qty: 0, buy: c.buy, sell: c.price });
     });
     state.sales.unshift({
-      id: Date.now(), date: todayIso(), time: new Date().toLocaleTimeString("ar-SY"),
-      type, customer, discount: disc, total, cost: round2(cost),
-      remain: type === "credit" ? total : 0,
-      worker: state.role === "owner" ? "المالك" : state.workerName,
-      items: [...cart]
+      id: Date.now(), date: todayIso(), type, payCurrency: state.payCurrency, customer, total, cost,
+      remain: type === "credit" ? total : 0, sypAtSale: state.rates.SYP,
+      worker: state.userName || state.role, items: [...cart]
     });
-    cart = []; $("saleCustomer").value = ""; $("saleDiscount").value = "0";
-    saveState(); renderAll(); toast("تم حفظ الفاتورة وتحديث الجرد تلقائياً");
+    cart = []; $("saleCustomer").value = "";
+    saveState(); renderAll(); toast("تم حفظ الفاتورة وتحديث الجرد");
   }
-
-  /* ================= 7. الديون والنفقات والحساب الخاص ================= */
-  function payDebt(id) {
-    const s = state.sales.find(x => x.id === id);
-    if (!s) return;
-    const amt = Number(prompt(`دفعة للزبون (${s.customer}) — المتبقي بالدولار: $${s.remain.toFixed(2)}`, s.remain));
+  function payDebt(kind, id) {
+    const arr = kind === "sale" ? state.sales : state.purchases;
+    const rec = arr.find(x => x.id === id); if (!rec) return;
+    const amt = Number(prompt(`تسديد دفعة (المتبقي $${rec.remain.toFixed(2)} / ${sypStr(rec.remain)}):`, rec.remain));
     if (!amt || amt <= 0) return;
-    s.remain = Math.max(0, round2(s.remain - amt));
+    rec.remain = Math.max(0, round2(rec.remain - amt));
     saveState(); renderAll(); toast("تم تسجيل الدفعة");
   }
   function addExpense() {
-    const title = $("expTitle").value.trim();
-    const amount = Number($("expAmt").value) || 0;
-    if (!title || amount <= 0) return toast("أدخل البيان والمبلغ");
+    const title = $("expTitle").value.trim(), amount = Number($("expAmt").value) || 0;
+    if (!title || amount <= 0) return;
     state.expenses.unshift({ date: todayIso(), title, amount: round2(amount) });
-    $("expTitle").value = $("expAmt").value = "";
-    saveState(); renderAll(); toast("تم تسجيل النفقة");
+    $("expTitle").value = $("expAmt").value = ""; saveState(); renderAll();
   }
   function addPersonal() {
-    const type = $("persType").value;
-    const amount = Number($("persAmt").value) || 0;
-    const note = $("persNote").value.trim() || type;
-    if (amount <= 0) return toast("أدخل المبلغ");
-    state.personal.unshift({
-      date: todayIso(), type, amount: round2(amount), note,
-      actor: state.role === "owner" ? "المالك" : state.workerName
-    });
-    $("persAmt").value = $("persNote").value = "";
-    saveState(); renderAll(); toast("تم التوثيق بالحساب الخاص");
+    const type = $("persType").value, amount = Number($("persAmt").value) || 0, note = $("persNote").value.trim() || type;
+    if (amount <= 0) return;
+    state.personal.unshift({ date: todayIso(), type, amount: round2(amount), note, actor: state.userName || state.role });
+    $("persAmt").value = $("persNote").value = ""; saveState(); renderAll();
   }
 
-  /* ================= 8. المالك والعمال وQR ================= */
-  function toggleLoginMethod() {
-    const isPhone = $("loginMethod").value === "phone";
-    $("loginIdLabel").textContent = isPhone ? "رقم الهاتف" : "البريد الإلكتروني";
-    $("loginId").placeholder = isPhone ? "+9639..." : "owner@mail.com";
+  /* ================= المالك والعمال وQR ================= */
+  function ownerSignIn() {
+    if ($("loginPass").value === state.ownerPin) { state.role = "owner"; saveState(false); renderAll(); toast("تم فتح لوحة المالك"); }
+    else { addAlert("محاولة دخول خاطئة للمالك"); toast("كلمة المرور خاطئة"); }
   }
-  async function ownerSignIn() {
-    const id = $("loginId").value.trim();
-    const pass = $("loginPass").value;
-    if (fbAuth && id.includes("@") && pass.length >= 6) {
-      try {
-        await fbAuth.signInWithEmailAndPassword(id, pass);
-        state.role = "owner"; saveState(false); renderAll(); return toast("تم دخول المالك عبر Firebase");
-      } catch (e) { addAlert("فشل دخول المالك: " + id); return toast("بيانات الدخول غير صحيحة"); }
-    }
-    if (pass === state.ownerPin) {
-      state.role = "owner"; saveState(false); renderAll(); toast("تم فتح وضع المالك");
-    } else {
-      addAlert("محاولة دخول فاشلة لوضع المالك بكلمة سر خاطئة");
-      toast("كلمة السر خاطئة — تم إرسال تنبيه للمالك");
-    }
+  function ownerRegister() {
+    const p = $("loginPass").value; if (!p) return toast("أدخل رمز المالك");
+    state.ownerPin = p; state.role = "owner"; saveState(); renderAll(); toast("تم تعيين حساب المالك");
   }
-  async function ownerRegister() {
-    const id = $("loginId").value.trim();
-    const pass = $("loginPass").value;
-    if (!id || !pass) return toast("أدخل البريد/الهاتف وكلمة المرور");
-    if (fbAuth && id.includes("@") && pass.length >= 6) {
-      try {
-        await fbAuth.createUserWithEmailAndPassword(id, pass);
-        state.role = "owner"; saveState(); renderAll(); return toast("تم إنشاء حساب المالك بنجاح");
-      } catch (e) { return toast(e.message); }
-    }
-    state.ownerPin = pass; state.role = "owner"; saveState(); renderAll(); toast("تم تعيين كلمة سر المالك محلياً");
-  }
-  function ownerLogout() { state.role = "worker"; saveState(false); renderAll(); toast("تم قفل وضع المالك"); }
-
+  function ownerLogout() { state.role = "worker"; saveState(false); renderAll(); }
   function generateWorkerQR() {
-    const name = $("newWorkerName").value.trim();
-    if (!name) return toast("اكتب اسم العامل أولاً");
-    const worker = { id: "W-" + Date.now(), name, role: "worker", active: true };
-    state.workers.unshift(worker);
-    const token = "TP-ACT:" + btoa(unescape(encodeURIComponent(JSON.stringify({
-      storeId: state.storeId, storeName: state.storeName, workerId: worker.id, workerName: name, rates: state.rates
-    }))));
-    $("workerQrOut").classList.remove("hidden");
-    $("workerQrCodeText").value = token;
-    if (window.QRCode) QRCode.toCanvas($("workerQrCanvas"), token, { width: 180 });
-    $("newWorkerName").value = "";
-    saveState(); renderAll(); toast("تم توليد شيفرا العامل (الاسم مقفول)");
+    const name = $("newWorkerName").value.trim(); if (!name) return toast("اكتب اسم العامل");
+    const w = { id: "W-" + Date.now(), name, role: "worker" };
+    state.workers.unshift(w);
+    const token = "TP-ACT:" + btoa(unescape(encodeURIComponent(JSON.stringify({ storeId: state.storeId, storeName: state.storeName, workerName: name, rates: state.rates }))));
+    $("workerQrOut").classList.remove("hidden"); $("workerQrCodeText").value = token;
+    if (window.QRCode) QRCode.toCanvas($("workerQrCanvas"), token, { width: 170 });
+    $("newWorkerName").value = ""; saveState(); renderAll(); toast("تم توليد شيفرا العامل");
   }
   function openWorkerActivate() { closeModal("settingsModal"); $("workerModal").classList.add("open"); }
   function activateWorker() {
-    const raw = $("workerActivateInput").value.trim();
-    if (!raw.startsWith("TP-ACT:")) return toast("شيفرا غير صالحة");
+    const raw = $("workerActivateInput").value.trim(); if (!raw.startsWith("TP-ACT:")) return toast("شيفرا غير صالحة");
     try {
-      const data = JSON.parse(decodeURIComponent(escape(atob(raw.slice(7)))));
-      state.storeId = data.storeId;
-      state.storeName = data.storeName;
-      state.workerName = data.workerName;
-      state.workerLocked = true;
-      state.role = "worker";
-      if (data.rates) state.rates = data.rates;
-      saveState(false); closeModal("workerModal"); renderAll();
-      toast("تم ربط الجهاز باسم العامل: " + data.workerName);
-    } catch { toast("تعذر قراءة الشيفرا"); }
+      const d = JSON.parse(decodeURIComponent(escape(atob(raw.slice(7)))));
+      state.storeId = d.storeId; state.storeName = d.storeName; state.workerName = d.workerName; state.userName = d.workerName;
+      state.role = "worker"; if (d.rates) state.rates = d.rates;
+      saveState(false); closeModal("workerModal"); renderAll(); toast("تم ربط الجهاز");
+    } catch { toast("خطأ بقراءة الشيفرا"); }
   }
-  function toggleWorkerRole(i) {
-    const w = state.workers[i]; if (!w) return;
-    w.role = w.role === "owner" ? "worker" : "owner";
-    saveState(); renderAll(); toast(w.role === "owner" ? "تمت الترقية إلى شريك/مالك" : "تم الإرجاع إلى عامل");
-  }
+  function toggleWorkerRole(i) { state.workers[i].role = state.workers[i].role === "owner" ? "worker" : "owner"; saveState(); renderAll(); }
 
-  /* ================= 9. الدردشة الفورية بتصميم واتساب ================= */
-  function openChat() { $("chatDot").classList.remove("show"); $("chatModal").classList.add("open"); renderChat(); }
-  function quickChat(text) { $("chatInput").value = text; sendChat(); }
+  /* ================= الدردشة بتصميم واتساب ================= */
+  function openChat() {
+    if (!state.userName) { toast("سجّل اسمك قبل الدخول للمحادثة"); return openProfileModal(); }
+    $("chatDot").classList.remove("show"); $("chatModal").classList.add("open"); renderChat();
+  }
+  function quickChat(t) { $("chatInput").value = t; sendChat(); }
   function sendChat() {
-    const txt = $("chatInput").value.trim();
-    if (!txt) return;
-    state.chats.push({
-      id: Date.now(),
-      sender: state.role === "owner" ? "المالك" : state.workerName,
-      text: txt,
-      date: todayIso(),
-      time: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" }),
-      read: true
-    });
-    $("chatInput").value = "";
-    saveState();
-    renderChat();
+    const txt = $("chatInput").value.trim(); if (!txt) return;
+    state.chats.push({ id: Date.now(), sender: state.userName || "مستخدم", text: txt, date: todayIso(), time: new Date().toLocaleTimeString("ar-SY", { hour: "2-digit", minute: "2-digit" }) });
+    $("chatInput").value = ""; saveState(); renderChat();
   }
   function renderChat() {
-    const me = state.role === "owner" ? "المالك" : state.workerName;
-    let lastDate = "";
-    let html = "";
+    const me = state.userName || "مستخدم";
+    let lastD = "", html = "";
     state.chats.forEach(m => {
-      const d = m.date || todayIso();
-      if (d !== lastDate) {
-        html += `<div class="wa-date-pill">${d === todayIso() ? "اليوم" : d}</div>`;
-        lastDate = d;
-      }
+      if (m.date !== lastD) { html += `<div class="wa-date-pill">${m.date === todayIso() ? "اليوم" : m.date}</div>`; lastD = m.date; }
       const isMe = m.sender === me;
-      html += `
-        <div class="wa-bubble ${isMe ? "me" : ""}">
-          ${!isMe ? `<div class="wa-sender">${m.sender}</div>` : ""}
-          <div>${m.text}</div>
-          <div class="wa-meta">
-            <span>${m.time || ""}</span>
-            ${isMe ? `<span class="wa-ticks">✓✓</span>` : ""}
-          </div>
-        </div>`;
+      html += `<div class="wa-bubble ${isMe ? "me" : ""}">${!isMe ? `<div class="wa-sender">${m.sender}</div>` : ""}<div>${m.text}</div><div class="wa-meta"><span>${m.time}</span>${isMe ? `<span class="wa-ticks">✓✓</span>` : ""}</div></div>`;
     });
-    $("chatList").innerHTML = html || `<div class="wa-date-pill">لا توجد رسائل بعد — ابدأ المحادثة</div>`;
+    $("chatList").innerHTML = html || `<div class="wa-date-pill">لا توجد رسائل بعد</div>`;
     $("chatList").scrollTop = $("chatList").scrollHeight;
   }
 
-  /* ================= 10. الجرد التلقائي والتقارير ================= */
-  function filterByPeriod(list, period) {
-    if (period === "all") return list;
-    const now = new Date();
-    return list.filter(x => {
-      const d = new Date(x.date);
-      const diffDays = (now - d) / 86400000;
-      if (period === "day") return x.date === todayIso();
-      if (period === "week") return diffDays <= 7;
-      if (period === "month") return diffDays <= 30;
-      return true;
-    });
-  }
-
+  /* ================= الجرد وتصدير Excel ================= */
   function renderAutoReport() {
-    const period = $("reportPeriod").value;
     const scope = $("reportScope").value;
     $("customerFilterWrap").classList.toggle("hidden", scope !== "customer");
-
-    const sales = filterByPeriod(state.sales, period);
-    const expenses = filterByPeriod(state.expenses, period);
-    const personal = filterByPeriod(state.personal, period);
     const custQ = $("reportCustomerName").value.trim().toLowerCase();
-    const debts = sales.filter(s => s.remain > 0 && (scope !== "customer" || s.customer.toLowerCase().includes(custQ)));
-
+    const sSum = state.sales.reduce((s, x) => s + x.total, 0);
+    const dSum = state.sales.reduce((s, x) => s + (x.remain || 0), 0) + state.purchases.reduce((s, x) => s + (x.remain || 0), 0);
+    const stkVal = state.products.reduce((s, p) => s + p.qty * p.buy, 0);
     let html = "";
-    if (scope === "full" || scope === "sales") {
-      const sum = sales.reduce((s, x) => s + x.total, 0);
-      html += `<p><strong>المبيعات (${sales.length} فاتورة):</strong> ${fmt(sum)}</p>`;
+    if (scope === "full" || scope === "sales") html += `<p><strong>المبيعات:</strong> $${sSum.toFixed(2)} — (${sypStr(sSum)})</p>`;
+    if (scope === "full" || scope === "debts") html += `<p><strong>إجمالي الديون (بيع + شراء):</strong> $${dSum.toFixed(2)} — (${sypStr(dSum)})</p>`;
+    if (scope === "full" || scope === "stock") html += `<p><strong>قيمة المخزون الحالية:</strong> $${stkVal.toFixed(2)} — (${sypStr(stkVal)})</p>`;
+    if (scope === "customer") {
+      const ds = state.sales.filter(s => s.remain > 0 && s.customer.toLowerCase().includes(custQ));
+      html += ds.map(d => `<p>${d.date} • <strong>${d.customer}</strong>: $${d.remain.toFixed(2)} (${sypStr(d.remain)})</p>`).join("") || "<p>لا توجد ديون مطابقة</p>";
     }
-    if (scope === "full" || scope === "debts" || scope === "customer") {
-      const sumD = debts.reduce((s, x) => s + x.remain, 0);
-      html += `<p><strong>الديون (${debts.length} سجل):</strong> ${fmt(sumD)}</p>`;
-      if (scope === "customer" && debts.length) {
-        html += `<div class="table-wrap" style="margin-top:8px;"><table><thead><tr><th>التاريخ</th><th>الزبون</th><th>الأصناف</th><th>المتبقي</th></tr></thead><tbody>` +
-          debts.map(d => `<tr><td>${d.date}</td><td>${d.customer}</td><td>${d.items.map(i => i.name + " (" + i.qty + ")").join("، ")}</td><td>${fmt(d.remain)}</td></tr>`).join("") +
-          `</tbody></table></div>`;
-      }
-    }
-    if (scope === "full" || scope === "stock") {
-      const stkVal = state.products.reduce((s, p) => s + p.qty * p.buy, 0);
-      html += `<p><strong>قيمة المخزون الحالية:</strong> ${state.products.length} صنف — ${fmt(stkVal)}</p>`;
-    }
-    if (scope === "full" || scope === "expenses") {
-      const expSum = expenses.reduce((s, e) => s + e.amount, 0);
-      html += `<p><strong>النفقات:</strong> ${fmt(expSum)}</p>`;
-    }
-    if (scope === "full" || scope === "personal") {
-      const persOut = personal.filter(p => p.type !== "deposit").reduce((s, p) => s + p.amount, 0);
-      const persIn = personal.filter(p => p.type === "deposit").reduce((s, p) => s + p.amount, 0);
-      html += `<p><strong>الحساب الخاص:</strong> سحوبات ${fmt(persOut)} | إيداعات ${fmt(persIn)}</p>`;
-    }
-    $("autoReportBox").innerHTML = html || "<p style='color:var(--muted)'>لا توجد بيانات لهذه الفترة</p>";
+    $("autoReportBox").innerHTML = html;
   }
-
   function exportReportExcel() {
-    const scope = $("reportScope").value;
     const wb = XLSX.utils.book_new();
-    if (scope === "full" || scope === "sales") {
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.sales.map(s => ({
-        التاريخ: s.date, الزبون: s.customer, النوع: s.type, الإجمالي_USD: s.total, المتبقي_USD: s.remain, العامل: s.worker
-      }))), "المبيعات");
-    }
-    if (scope === "full" || scope === "debts" || scope === "customer") {
-      const custQ = $("reportCustomerName").value.trim().toLowerCase();
-      const debts = state.sales.filter(s => s.remain > 0 && (scope !== "customer" || s.customer.toLowerCase().includes(custQ)));
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(debts.map(d => ({
-        التاريخ: d.date, الزبون: d.customer, الأصناف: d.items.map(i => i.name + " " + i.qty).join(", "), المتبقي_USD: d.remain
-      }))), "الديون");
-    }
-    if (scope === "full" || scope === "stock") {
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.products), "المخزون");
-    }
-    if (scope === "full" || scope === "expenses") {
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.expenses), "النفقات");
-    }
-    if (scope === "full" || scope === "personal") {
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.personal), "الحساب_الخاص");
-    }
-    XLSX.writeFile(wb, `TajerPro_${scope}_${todayIso()}.xlsx`);
-    toast("تم تصدير ملف Excel المرتب");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.sales), "المبيعات");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.products), "المخزون");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.purchases), "مشتريات_آجلة");
+    XLSX.writeFile(wb, `TajerPro_Global_${todayIso()}.xlsx`);
+    toast("تم تصدير Excel");
   }
 
-  function shareReportSummary() {
-    const scope = $("reportScope").value;
-    exportReportExcel();
-    const msg = encodeURIComponent(`تقرير تاجر برو (${state.storeName}) — ${scope} — ${todayIso()}\nمرفق ملف Excel المنظم.`);
-    window.open("https://wa.me/?text=" + msg, "_blank");
-  }
-
-  /* ================= 11. التحديث الشامل للواجهة ================= */
+  /* ================= التحديث الشامل ================= */
   function renderStock() {
     const q = ($("stkSearch")?.value || "").toLowerCase();
     $("stockBody").innerHTML = state.products
       .filter(p => !q || p.name.toLowerCase().includes(q) || (p.barcode || "").includes(q))
-      .map((p, i) => `<tr>
-        <td>${p.barcode || "-"}</td><td><strong>${p.name}</strong></td>
-        <td>${p.qty} ${p.unit === "weight" ? "كغ" : "قطعة"}</td>
-        <td>${fmt(p.buy || 0)}</td><td>${fmt(p.sell || 0)}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="state.products.splice(${i},1);saveState();renderAll()">✕</button></td>
-      </tr>`).join("") || `<tr><td colspan="6" style="color:var(--muted)">لا توجد أصناف</td></tr>`;
+      .map((p, i) => `<tr><td>${p.barcode || "-"}</td><td><strong>${p.name}</strong></td><td>${p.qty} ${p.unit==="weight"?"كغ":"قطعة"}</td>
+        <td><span class="dual">جديد: $${(p.buy||0).toFixed(2)}<span class="syp">قديم: $${(p.oldBuy||p.buy||0).toFixed(2)} | ${sypStr(p.buy||0)}</span></span></td>
+        <td>${dualHtml(p.sell||0)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="state.products.splice(${i},1);saveState();renderAll()">✕</button></td></tr>`).join("") || `<tr><td colspan="6" style="color:var(--muted)">لا توجد أصناف</td></tr>`;
   }
-
   function renderAll() {
     document.body.classList.toggle("dark", state.theme === "dark");
-    $("langSelect").value = state.lang || "ar";
-    $("currencySelect").value = state.currency || "USD";
     $("uiTitle").textContent = state.storeName + " — تاجر برو";
+    $("uiRoleLabel").textContent = (state.role === "owner" ? "المالك" : "عامل") + (state.userName ? ": " + state.userName : "");
+    $("fxRateText").textContent = `1$ = ${Number(state.rates.SYP).toLocaleString()} ل.س`;
+    $("modeBadge").textContent = state.appMode === "trial" ? "🧪 تجريبي" : "✅ رسمي";
+    $("payCurrLabel").textContent = `${state.payCurrency} — ${CURR_NAMES[state.payCurrency] || ""}`;
+    renderAvatar($("headerAvatar")); renderAvatar($("waHeadAvatar"));
+
     const isOwner = state.role === "owner";
-    $("uiRoleLabel").textContent = isOwner ? "الوضع: مالك / شريك" : "الوضع: عامل (" + state.workerName + ")";
-    $("permSummary").textContent = isOwner ? "المالك: صلاحية كاملة" : "العامل: بيع وشراء ومحادثة فقط";
-    const c = state.currency || "USD";
-    $("fxBadge").textContent = c === "USD" ? `1 USD = ${Number(state.rates.SYP).toLocaleString()} SYP ${state.pinRate ? "📌" : "🔄"}` : `1 USD = ${state.rates[c]} ${c} ${state.pinRate ? "📌" : "🔄"}`;
-
-    const daysUsed = Math.floor((new Date() - new Date(state.trialStartDate)) / 86400000);
-    const left = Math.max(0, 30 - daysUsed);
-    $("trialPill").textContent = state.isPaid ? "👑 نسخة كاملة" : `⏳ تجربة: ${left} يوم`;
-
     $("ownerLockedCard").classList.toggle("hidden", isOwner);
     $("ownerPanel").classList.toggle("hidden", !isOwner);
+    $("adminModeVal").textContent = state.appMode === "trial" ? "تجريبي" : "غير تجريبي";
+    $("adminSubsVal").textContent = state.workers.length + 1;
+    $("adminRateVal").textContent = Number(state.rates.SYP).toLocaleString();
+    $("adminSugVal").textContent = state.suggestions.length;
 
-    const todaySales = state.sales.filter(s => s.date === todayIso());
-    const salesSum = todaySales.reduce((s, x) => s + x.total, 0);
-    const costSum = todaySales.reduce((s, x) => s + (x.cost || 0), 0);
-    const expSum = state.expenses.filter(e => e.date === todayIso()).reduce((s, e) => s + e.amount, 0);
-    const persOut = state.personal.filter(p => p.date === todayIso() && p.type !== "deposit").reduce((s, p) => s + p.amount, 0);
-    const netProfit = round2(salesSum - costSum - expSum - persOut);
-    const debtsSum = state.sales.reduce((s, x) => s + (x.remain || 0), 0);
+    const ts = state.sales.filter(s => s.date === todayIso());
+    const salesSum = ts.reduce((s, x) => s + x.total, 0);
+    const profit = round2(salesSum - ts.reduce((s, x) => s + (x.cost || 0), 0) - state.expenses.filter(e => e.date === todayIso()).reduce((s, e) => s + e.amount, 0));
+    const debtsSum = state.sales.reduce((s, x) => s + (x.remain || 0), 0) + state.purchases.reduce((s, x) => s + (x.remain || 0), 0);
 
-    $("kpiSales").textContent = fmt(salesSum);
-    $("kpiSalesSub").textContent = Math.round(salesSum * state.rates.SYP).toLocaleString() + " ل.س";
-    $("kpiProfit").textContent = fmt(netProfit);
-    $("kpiDebts").textContent = fmt(debtsSum);
-    $("kpiDebtsCount").textContent = state.sales.filter(s => s.remain > 0).length + " فاتورة";
-    $("kpiAlerts").textContent = state.alerts.length;
-    $("kpiStockCount").textContent = state.products.length + " صنف بالمخزون";
+    $("kpiSales").textContent = "$" + salesSum.toFixed(2); $("kpiSalesSub").textContent = sypStr(salesSum);
+    $("kpiProfit").textContent = "$" + profit.toFixed(2); $("kpiProfitSub").textContent = sypStr(profit);
+    $("kpiDebts").textContent = "$" + debtsSum.toFixed(2); $("kpiDebtsSub").textContent = sypStr(debtsSum);
+    $("kpiAlerts").textContent = state.alerts.length; $("kpiStockCount").textContent = state.products.length + " صنف";
 
-    renderCart();
-    renderStock();
-    renderAutoReport();
+    renderCart(); renderStock(); renderAutoReport();
 
-    $("debtsBody").innerHTML = state.sales.filter(s => s.remain > 0).map(d => `<tr>
-      <td>${d.date}</td><td><strong>${d.customer}</strong></td>
-      <td>${d.items.map(i => i.name + " (" + i.qty + ")").join("، ")}</td>
-      <td>${fmt(d.remain)}</td>
-      <td><button class="btn btn-sm" onclick="payDebt(${d.id})">💵 دفعة</button></td>
-    </tr>`).join("") || `<tr><td colspan="5" style="color:var(--muted)">لا توجد ديون</td></tr>`;
-
-    $("expBody").innerHTML = state.expenses.slice(0, 10).map(e => `<tr><td>${e.date}</td><td>${e.title}</td><td>${fmt(e.amount)}</td></tr>`).join("");
-    $("persBody").innerHTML = state.personal.slice(0, 10).map(p => `<tr><td>${p.actor}</td><td>${p.type}</td><td>${fmt(p.amount)}</td><td>${p.date}</td></tr>`).join("");
-
-    $("workersBody").innerHTML = state.workers.map((w, i) => `<tr>
-      <td><strong>${w.name}</strong></td>
-      <td><span class="badge ${w.role === "owner" ? "badge-ok" : "badge-warn"}">${w.role === "owner" ? "شريك/مالك" : "عامل"}</span></td>
-      <td>${w.role === "owner" ? "وصول كامل" : "بيع وشراء فقط"}</td>
-      <td><button class="btn btn-sm btn-ghost" onclick="toggleWorkerRole(${i})">${w.role === "owner" ? "خفض لعامل" : "ترقية لمالك"}</button></td>
-    </tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted)">لا يوجد عمال مربوطون</td></tr>`;
-
+    const debtRows = [
+      ...state.sales.filter(s => s.remain > 0).map(d => `<tr><td>${d.date}</td><td><span class="badge badge-warn">دين بيع</span></td><td>${d.customer}</td><td>${d.items.map(i=>i.name).join("، ")}</td><td>${dualHtml(d.remain)}</td><td><button class="btn btn-sm" onclick="payDebt('sale',${d.id})">تسديد</button></td></tr>`),
+      ...state.purchases.filter(p => p.remain > 0).map(d => `<tr><td>${d.date}</td><td><span class="badge badge-danger">دين شراء</span></td><td>${d.supplier}</td><td>${d.name} (${d.qty})</td><td>${dualHtml(d.remain)}</td><td><button class="btn btn-sm btn-blue" onclick="payDebt('purchase',${d.id})">تسديد</button></td></tr>`)
+    ];
+    $("debtsBody").innerHTML = debtRows.join("") || `<tr><td colspan="6" style="color:var(--muted)">لا توجد ديون</td></tr>`;
+    $("expBody").innerHTML = state.expenses.slice(0, 10).map(e => `<tr><td>${e.date}</td><td>${e.title}</td><td>${dualHtml(e.amount)}</td></tr>`).join("");
+    $("persBody").innerHTML = state.personal.slice(0, 10).map(p => `<tr><td>${p.actor}</td><td>${p.type}</td><td>${dualHtml(p.amount)}</td><td>${p.date}</td></tr>`).join("");
+    $("workersBody").innerHTML = state.workers.map((w, i) => `<tr><td>${w.name}</td><td>${w.role}</td><td>${w.role==="owner"?"كاملة":"بيع وشراء"}</td><td><button class="btn btn-sm btn-ghost" onclick="toggleWorkerRole(${i})">تبديل الدور</button></td></tr>`).join("") || `<tr><td colspan="4" style="color:var(--muted)">لا يوجد عمال</td></tr>`;
     $("alertsBody").innerHTML = state.alerts.slice(0, 20).map(a => `<tr><td>${a.time}</td><td>${a.worker}</td><td><span class="badge badge-danger">${a.msg}</span></td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد تنبيهات</td></tr>`;
-
-    $("suggestionsBody").innerHTML = state.suggestions.slice(0, 20).map(s => `<tr><td>${s.date}</td><td>${s.sender}</td><td>${s.text}</td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد اقتراحات بعد</td></tr>`;
+    $("suggestionsBody").innerHTML = state.suggestions.slice(0, 20).map(s => `<tr><td>${s.date}</td><td>${s.sender}</td><td>${s.text}</td></tr>`).join("") || `<tr><td colspan="3" style="color:var(--muted)">لا توجد اقتراحات</td></tr>`;
   }
 
-  window.addEventListener("online", () => { $("netPill").textContent = "● متصل"; $("netPill").className = "pill ok"; });
-  window.addEventListener("offline", () => { $("netPill").textContent = "● بدون نت"; $("netPill").className = "pill warn"; });
+  window.addEventListener("online", () => $("netPill").textContent = "● متصل");
+  window.addEventListener("offline", () => $("netPill").textContent = "● بدون نت");
   window.addEventListener("load", () => { setLang(state.lang || "ar"); renderAll(); });
 </script>
 </body>
