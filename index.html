@@ -1581,10 +1581,14 @@
       const phone = (appState.setup.phoneNumber || '').replace(/[^\d]/g, '');
       if (phone) {
         const msg = encodeURIComponent(
-          `🚨 رسالة تحذيرية للمالك — تاجر برو:\n` +
-          `النوع: ${catLabel}\n` +
-          `العامل / المنفّذ: ${workerName}\n` +
-          `الرسالة: ${alertText}\n` +
+          `🚨 رسالة تحذيرية للمالك — تاجر برو:
+` +
+          `النوع: ${catLabel}
+` +
+          `العامل / المنفّذ: ${workerName}
+` +
+          `الرسالة: ${alertText}
+` +
           `التفاصيل: ${cleanErr}`
         );
         window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
@@ -1634,9 +1638,12 @@
     const phone = (appState.setup.phoneNumber || '').replace(/[^\d]/g, '');
     if (manualSend && phone) {
       const msg = encodeURIComponent(
-        `🚨 رسالة تحذيرية للمالك — تاجر برو:\n` +
-        `النوع: ${catLabel}\n` +
-        `العامل: ${workerName}\n` +
+        `🚨 رسالة تحذيرية للمالك — تاجر برو:
+` +
+        `النوع: ${catLabel}
+` +
+        `العامل: ${workerName}
+` +
         `التحذير: ${txt}`
       );
       window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
@@ -1851,8 +1858,10 @@
     renderAll();
 
     const text = encodeURIComponent(
-      `تحديث كلمة سر المالك — تاجر برو:\n` +
-      `كلمة سر المالك الجديدة: ${newOwnerPass}\n` +
+      `تحديث كلمة سر المالك — تاجر برو:
+` +
+      `كلمة سر المالك الجديدة: ${newOwnerPass}
+` +
       `تم تحديث رمز العاملين تلقائياً إلى: ${appState.workerAccessCode}`
     );
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
@@ -2427,7 +2436,8 @@
   function recordPartialDebtPayment(idx) {
     const d = appState.creditSales[idx];
     if (!d) return;
-    const rawPay = prompt(`تسجيل دفعة جزئية للزبون (${d.customer}) — الدين الحالي: $${roundTwo(d.totalUsd || 0).toFixed(2)} (${Math.round(d.totalSyp || 0).toLocaleString()} ل.س)\nأدخل مبلغ الدفعة بعملة الفاتورة (${d.curr || 'USD'}):`);
+    const rawPay = prompt(`تسجيل دفعة جزئية للزبون (${d.customer}) — الدين الحالي: $${roundTwo(d.totalUsd || 0).toFixed(2)} (${Math.round(d.totalSyp || 0).toLocaleString()} ل.س)
+أدخل مبلغ الدفعة بعملة الفاتورة (${d.curr || 'USD'}):`);
     if (rawPay === null) return;
     const payAmt = parseFloat(rawPay);
     if (!payAmt || payAmt <= 0) return alert('أدخل مبلغاً صحيحاً أكبر من الصفر.');
@@ -3122,10 +3132,14 @@
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(dailyDebtsRows), 'ديون_اليوم_مجدولة');
 
     const msg = encodeURIComponent(
-      `واتساب إكسل اليومي المجدول بالتاريخ (${todayIso}):\n` +
-      `الملف الجاهز في مجلد الملفات/التنزيلات: ${fileName}\n` +
-      `مبيعات اليوم: $${roundTwo(sumSellUsd).toFixed(2)} (${Math.round(sumSellSyp).toLocaleString()} ل.س)\n` +
-      `جملة المباع اليوم: $${roundTwo(sumWholesaleUsd).toFixed(2)} (${Math.round(sumWholesaleSyp).toLocaleString()} ل.س)\n` +
+      `واتساب إكسل اليومي المجدول بالتاريخ (${todayIso}):
+` +
+      `الملف الجاهز في مجلد الملفات/التنزيلات: ${fileName}
+` +
+      `مبيعات اليوم: $${roundTwo(sumSellUsd).toFixed(2)} (${Math.round(sumSellSyp).toLocaleString()} ل.س)
+` +
+      `جملة المباع اليوم: $${roundTwo(sumWholesaleUsd).toFixed(2)} (${Math.round(sumWholesaleSyp).toLocaleString()} ل.س)
+` +
       `يرجى إرفاق ملف Excel من مجلد التنزيلات في هذه المحادثة.`
     );
     writeWorkbookAndTryShare(wb, fileName, msg);
@@ -3187,11 +3201,16 @@
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appState.expenses), 'النفقات');
 
     const msg = openWhatsapp ? encodeURIComponent(
-      `النسخة الكاملة المجدولة بالتاريخ — تاجر برو (${todayIso}):\n` +
-      `الملف الجاهز في مجلد الملفات/التنزيلات: ${fileName}\n` +
-      `مجموع سعر المبيعات: $${roundTwo(totalSellUsd).toFixed(2)} (${Math.round(totalSellSyp).toLocaleString()} ل.س)\n` +
-      `مجموع سعر الجملة لما قد بيع: $${roundTwo(totalWholesaleSoldUsd).toFixed(2)} (${Math.round(totalWholesaleSoldSyp).toLocaleString()} ل.س)\n` +
-      `الديون بالاسم والأصناف: ${appState.creditSales.length} سجل | المبيعات: ${appState.sales.length} سجل.\n` +
+      `النسخة الكاملة المجدولة بالتاريخ — تاجر برو (${todayIso}):
+` +
+      `الملف الجاهز في مجلد الملفات/التنزيلات: ${fileName}
+` +
+      `مجموع سعر المبيعات: $${roundTwo(totalSellUsd).toFixed(2)} (${Math.round(totalSellSyp).toLocaleString()} ل.س)
+` +
+      `مجموع سعر الجملة لما قد بيع: $${roundTwo(totalWholesaleSoldUsd).toFixed(2)} (${Math.round(totalWholesaleSoldSyp).toLocaleString()} ل.س)
+` +
+      `الديون بالاسم والأصناف: ${appState.creditSales.length} سجل | المبيعات: ${appState.sales.length} سجل.
+` +
       `يرجى إرفاق ملف Excel من مجلد التنزيلات في هذه المحادثة.`
     ) : null;
 
