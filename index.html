@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>تاجر برو — النسخة المدمجة</title>
+  <title>تاجر برو — v1.2</title>
   <style>
     :root {
       --bg: #f4f7f6;
@@ -32,6 +32,7 @@
       padding: 12px 16px; border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: var(--primary); }
+    .ver-tag { font-size: 11px; background: var(--primary-soft); color: var(--primary); padding: 2px 7px; border-radius: 6px; font-weight: 700; }
     .top-actions { display: flex; gap: 6px; align-items: center; }
     .role-badge {
       background: var(--primary-soft); color: var(--primary);
@@ -128,8 +129,7 @@
 
     /* النماذج */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .form-grid.full { grid-template-columns: 1fr; }
-    input.field, select.field {
+    input.field {
       width: 100%; border: 1px solid var(--border); border-radius: 10px;
       padding: 8px 10px; font-size: 13px; outline: none; background: #fff;
     }
@@ -156,14 +156,14 @@
     }
     .nav-btn.active { color: var(--primary); font-weight: 800; }
 
-    .owner-only.hidden { display: none !important; }
+    .owner-only.hidden, .pro-only.hidden { display: none !important; }
     .barcode-box { text-align: center; padding: 10px; background: #f8fafc; border-radius: 12px; border: 1px dashed var(--border); margin-top: 8px; }
   </style>
 </head>
 <body>
 
   <header class="topbar">
-    <div class="brand">🏪 تاجر برو</div>
+    <div class="brand">🏪 تاجر برو <span class="ver-tag">v1.2</span></div>
     <div class="top-actions">
       <button class="role-badge" id="modeToggle" onclick="toggleSimpleMode()">بسيط</button>
       <button class="role-badge" id="roleToggle" onclick="toggleRole()">المالك</button>
@@ -175,7 +175,7 @@
     <section id="page-home" class="page active">
       <div class="kpi-card">
         <div class="kpi-head">
-          <span class="kpi-label">مبيعات اليوم</span>
+          <span class="kpi-label">مبيعات اليوم (النقدية)</span>
           <span class="sync-pill" id="syncStatus">محلي • محفوظ</span>
         </div>
         <div class="kpi-main" id="dailyTotal">0 ل.س</div>
@@ -183,7 +183,7 @@
         <div class="kpi-grid">
           <div class="kpi-mini"><span>الفواتير</span><strong id="orderCount">0 فاتورة</strong></div>
           <div class="kpi-mini"><span>الديون</span><strong class="debt-text" id="debtTotal">0 ل.س</strong></div>
-          <div class="kpi-mini owner-only"><span>الأرباح التقديرية</span><strong class="ok-text" id="profitTotal">0 ل.س</strong></div>
+          <div class="kpi-mini owner-only"><span>صافي الربح</span><strong class="ok-text" id="profitTotal">0 ل.س</strong></div>
           <div class="kpi-mini owner-only"><span>المصاريف</span><strong class="debt-text" id="expenseTotal">0 ل.س</strong></div>
         </div>
       </div>
@@ -284,6 +284,10 @@
       <div class="simple-card owner-only">
         <h3>الأمان والنسخ الاحتياطي</h3>
         <div class="row">
+          <span>رقم الإصدار</span>
+          <strong>v1.2 (آمن ومحدّث)</strong>
+        </div>
+        <div class="row">
           <span>رمز PIN للمالك</span>
           <button class="icon-btn" onclick="changePin()">تغيير PIN</button>
         </div>
@@ -308,7 +312,8 @@
     <div style="font-size:13px; font-weight:700;" id="cartSummary">السلة: 0 أصناف</div>
     <div style="display:flex; gap:6px;">
       <button class="btn-danger" onclick="clearCart()">مسح</button>
-      <button class="btn-primary" onclick="checkout()">إتمام</button>
+      <button class="icon-btn" onclick="checkout('debt')">آجل</button>
+      <button class="btn-primary" onclick="checkout('cash')">نقدي</button>
     </div>
   </div>
 
@@ -321,8 +326,10 @@
   </nav>
 
   <script>
+    const APP_VERSION = 'v1.2';
     const STORAGE_KEY = 'tajer_pro_merged_v1';
     const DEFAULT_STATE = {
+      version: APP_VERSION,
       isOwner: true,
       simpleMode: false,
       ownerPin: '1234',
@@ -346,23 +353,43 @@
     let state = loadState();
     let cart = [];
 
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? { ...DEFAULT_STATE, ...JSON.parse(saved) } : structuredClone(DEFAULT_STATE);
+        if (!saved) return cloneObj(DEFAULT_STATE);
+        const parsed = JSON.parse(saved);
+        return { ...cloneObj(DEFAULT_STATE), ...parsed, version: APP_VERSION };
       } catch {
-        return structuredClone(DEFAULT_STATE);
+        return cloneObj(DEFAULT_STATE);
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      document.getElementById('syncStatus').textContent = 'محلي • تم الحفظ';
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const timeStr = new Date().toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('syncStatus').textContent = `محلي • حُفظ ${timeStr}`;
+      } catch {
+        document.getElementById('syncStatus').textContent = 'تعذر الحفظ المحلي';
+      }
     }
 
     function logAudit(msg) {
-      state.audit.unshift({ time: new Date().toLocaleTimeString('ar-SY'), msg });
-      if (state.audit.length > 40) state.audit.pop();
+      state.audit.unshift({ time: new Date().toLocaleTimeString('ar-SY'), msg: String(msg) });
+      if (state.audit.length > 50) state.audit.pop();
     }
 
     function fmt(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
@@ -391,20 +418,21 @@
     function toggleSimpleMode() {
       state.simpleMode = !state.simpleMode;
       saveState();
-      applyPermissions();
+      renderAll();
     }
 
     function changePin() {
       const next = prompt('أدخل رمز PIN الجديد (4 أرقام أو أكثر):');
-      if (!next || next.length < 4) return;
-      state.ownerPin = next;
+      if (!next || next.trim().length < 4) return;
+      state.ownerPin = next.trim();
       logAudit('تحديث رمز PIN');
       saveState();
       alert('تم تحديث رمز PIN بنجاح');
     }
 
     function renderKPIs() {
-      const totalSales = state.orders.reduce((s, o) => s + o.total, 0);
+      const cashOrders = state.orders.filter(o => o.type !== 'debt');
+      const totalSales = cashOrders.reduce((s, o) => s + o.total, 0);
       const totalProfit = state.orders.reduce((s, o) => s + (o.profit || 0), 0);
       const totalDebt = state.debts.reduce((s, d) => s + d.amount, 0);
       const totalExp = state.expenses.reduce((s, e) => s + e.amount, 0);
@@ -421,15 +449,17 @@
 
     function renderCategories() {
       const cats = ['الكل', ...new Set(state.products.map(p => p.cat))];
-      document.getElementById('categoryChips').innerHTML = cats.map(c =>
-        `<button class="chip ${state.currentCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+      const box = document.getElementById('categoryChips');
+      box.innerHTML = cats.map(c =>
+        `<button class="chip ${state.currentCategory === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
       ).join('');
-    }
-
-    function setCategory(cat) {
-      state.currentCategory = cat;
-      renderCategories();
-      renderItems();
+      box.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          state.currentCategory = btn.getAttribute('data-cat');
+          renderCategories();
+          renderItems();
+        };
+      });
     }
 
     function renderItems() {
@@ -442,7 +472,7 @@
       document.getElementById('itemsList').innerHTML = list.map(p => `
         <div class="item-card">
           <div class="item-info">
-            <h4>${p.name}</h4>
+            <h4>${escapeHtml(p.name)}</h4>
             <p class="${p.stock <= 5 ? 'low-stock' : ''}">
               المتوفر: ${p.stock}${p.stock <= 5 ? ' (منخفض)' : ''}
               ${state.isOwner ? ` • التكلفة: ${fmt(p.cost)}` : ''}
@@ -453,7 +483,7 @@
               <strong>${fmt(p.price)} ل.س</strong>
               <span>($${(p.price / usdRate).toFixed(2)})</span>
             </div>
-            <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+            <button class="add-btn" onclick="addToCart(${Number(p.id)})">+</button>
           </div>
         </div>
       `).join('');
@@ -488,16 +518,36 @@
       document.getElementById('cartSummary').textContent = `السلة: ${cart.length} أصناف (${fmt(sum)} ل.س)`;
     }
 
-    function checkout() {
+    function checkout(type) {
       if (!cart.length) return;
       const total = cart.reduce((s, i) => s + i.price, 0);
       const profit = cart.reduce((s, i) => s + (i.price - i.cost), 0);
+
+      let customer = '';
+      if (type === 'debt') {
+        customer = (prompt('اسم الزبون لتسجيل الفاتورة كدين:') || '').trim();
+        if (!customer) return;
+        state.debts.unshift({ id: Date.now(), name: customer, amount: total });
+      }
+
       cart.forEach(ci => {
         const prod = state.products.find(p => p.id === ci.id);
         if (prod) prod.stock = Math.max(0, prod.stock - 1);
       });
-      state.orders.unshift({ time: new Date().toLocaleTimeString('ar-SY'), count: cart.length, total, profit });
-      logAudit(`فاتورة جديدة بقيمة ${fmt(total)} ل.س`);
+
+      state.orders.unshift({
+        time: new Date().toLocaleTimeString('ar-SY'),
+        count: cart.length,
+        total,
+        profit,
+        type,
+        customer
+      });
+
+      logAudit(type === 'debt'
+        ? `فاتورة آجلة (${customer}) بقيمة ${fmt(total)} ل.س`
+        : `فاتورة نقدية بقيمة ${fmt(total)} ل.س`);
+
       cart = [];
       saveState();
       updateCartUI();
@@ -522,7 +572,7 @@
     function renderStock() {
       document.getElementById('stockList').innerHTML = state.products.map(p => `
         <div class="row">
-          <span>${p.name} ${p.barcode ? `<small style="color:var(--muted)">(${p.barcode})</small>` : ''}</span>
+          <span>${escapeHtml(p.name)} ${p.barcode ? `<small style="color:var(--muted)">(${escapeHtml(p.barcode)})</small>` : ''}</span>
           <strong class="${p.stock <= 5 ? 'low-stock' : ''}">${p.stock} قطعة</strong>
         </div>
       `).join('');
@@ -551,10 +601,10 @@
       document.getElementById('debtsList').innerHTML = state.debts.length
         ? state.debts.map(d => `
           <div class="row">
-            <span>${d.name}</span>
+            <span>${escapeHtml(d.name)}</span>
             <div style="display:flex; align-items:center; gap:8px;">
               <strong class="debt-text">${fmt(d.amount)} ل.س</strong>
-              <button class="icon-btn" onclick="payDebt(${d.id})">سداد</button>
+              <button class="icon-btn" onclick="payDebt(${Number(d.id)})">سداد</button>
             </div>
           </div>`).join('')
         : '<p style="font-size:12px; color:var(--muted);">لا توجد ديون مسجلة.</p>';
@@ -574,17 +624,21 @@
 
     function renderExpenses() {
       document.getElementById('expensesList').innerHTML = state.expenses.length
-        ? state.expenses.map(e => `<div class="row"><span>${e.title} • ${e.time}</span><strong class="debt-text">${fmt(e.amount)} ل.س</strong></div>`).join('')
+        ? state.expenses.map(e => `<div class="row"><span>${escapeHtml(e.title)} • ${escapeHtml(e.time)}</span><strong class="debt-text">${fmt(e.amount)} ل.س</strong></div>`).join('')
         : '<p style="font-size:12px; color:var(--muted);">لا توجد مصاريف اليوم.</p>';
     }
 
     function renderOrdersAndAudit() {
       document.getElementById('ordersList').innerHTML = state.orders.length
-        ? state.orders.map(o => `<div class="row"><span>فاتورة (${o.count} أصناف) • ${o.time}</span><strong>${fmt(o.total)} ل.س</strong></div>`).join('')
+        ? state.orders.map(o => `
+          <div class="row">
+            <span>فاتورة ${o.type === 'debt' ? 'آجلة' : 'نقدية'} (${o.count} أصناف)${o.customer ? ' • ' + escapeHtml(o.customer) : ''} • ${escapeHtml(o.time)}</span>
+            <strong class="${o.type === 'debt' ? 'debt-text' : ''}">${fmt(o.total)} ل.س</strong>
+          </div>`).join('')
         : '<p style="font-size:13px; color:var(--muted);">لا توجد فواتير مسجلة بعد.</p>';
 
       document.getElementById('auditList').innerHTML = state.audit.length
-        ? state.audit.slice(0, 10).map(a => `<div class="row"><span>${a.msg}</span><small style="color:var(--muted)">${a.time}</small></div>`).join('')
+        ? state.audit.slice(0, 15).map(a => `<div class="row"><span>${escapeHtml(a.msg)}</span><small style="color:var(--muted)">${escapeHtml(a.time)}</small></div>`).join('')
         : '<p style="font-size:12px; color:var(--muted);">لا يوجد سجل بعد.</p>';
     }
 
@@ -616,7 +670,7 @@
       }
       document.getElementById('workerBarcodeBox').innerHTML = `
         <svg width="${x + 10}" height="62" viewBox="0 0 ${x + 10} 62">${bars}</svg>
-        <div style="font-size:12px; font-weight:700; margin-top:4px;">${code}</div>
+        <div style="font-size:12px; font-weight:700; margin-top:4px;">${escapeHtml(code)}</div>
       `;
       logAudit(`توليد باركود للعامل: ${code}`);
       saveState();
@@ -636,7 +690,7 @@
       const r = new FileReader();
       r.onload = () => {
         try {
-          state = { ...DEFAULT_STATE, ...JSON.parse(r.result) };
+          state = { ...cloneObj(DEFAULT_STATE), ...JSON.parse(r.result), version: APP_VERSION };
           saveState();
           renderAll();
           alert('تم استيراد النسخة الاحتياطية بنجاح');
@@ -646,7 +700,8 @@
     }
 
     function exportCSV() {
-      const rows = [['الوقت', 'عدد الأصناف', 'الإجمالي (ل.س)'], ...state.orders.map(o => [o.time, o.count, o.total])];
+      const rows = [['الوقت', 'النوع', 'الزبون', 'عدد الأصناف', 'الإجمالي (ل.س)'],
+        ...state.orders.map(o => [o.time, o.type === 'debt' ? 'آجل' : 'نقدي', o.customer || '', o.count, o.total])];
       const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
